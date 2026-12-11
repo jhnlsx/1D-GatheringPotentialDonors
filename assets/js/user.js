@@ -7,6 +7,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('userWelcome').textContent = 'Welcome, ' + account.name.split(' ')[0];
   $('userInitials').textContent = account.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
 
+  async function loadAccountProfile() {
+    const data = await BL.api('account.php?action=profile');
+    $('userFullName').value = data.profile.full_name || '';
+    $('userPhone').value = data.profile.phone || '';
+  }
+
   async function loadRequests() {
     const data = await BL.api('requests.php?action=list');
     const requests = data.requests;
@@ -29,6 +35,36 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     $('notificationList').innerHTML = data.notifications.map(n => '<article class="notification-item ' + (n.is_read ? '' : 'unread') + '"><span class="notification-dot"></span><div><b>' + BL.escapeHtml(n.title) + '</b><p>' + BL.escapeHtml(n.message) + '</p><small>' + BL.formatDate(n.created_at) + '</small>' + (n.is_read ? '' : '<button class="action-button mark-read" data-id="' + n.id + '" type="button">Mark as read</button>') + '</div></article>').join('');
   }
+
+  $('userProfileForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const button = form.querySelector('[type="submit"]');
+    button.disabled = true;
+    try {
+      const values = Object.fromEntries(new FormData(form).entries());
+      const result = await BL.api('account.php?action=profile', {method:'POST', body:values});
+      BL.toast(result.message);
+      $('userName').textContent = values.full_name;
+      $('userWelcome').textContent = 'Welcome, ' + values.full_name.split(' ')[0];
+      await loadAccountProfile();
+    } catch (error) { BL.toast(error.message, 'error'); }
+    finally { button.disabled = false; }
+  });
+
+  $('userPasswordForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const button = form.querySelector('[type="submit"]');
+    button.disabled = true;
+    try {
+      const values = Object.fromEntries(new FormData(form).entries());
+      const result = await BL.api('account.php?action=password', {method:'POST', body:values});
+      BL.toast(result.message);
+      form.reset();
+    } catch (error) { BL.toast(error.message, 'error'); }
+    finally { button.disabled = false; }
+  });
 
   $('requestForm').addEventListener('submit', async event => {
     event.preventDefault();
@@ -57,6 +93,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch (error) { BL.toast(error.message,'error'); }
   });
 
-  try { await Promise.all([loadRequests(),loadNotifications()]); }
+  try { await Promise.all([loadAccountProfile(),loadRequests(),loadNotifications()]); }
   catch (error) { BL.toast(error.message,'error'); }
+
+  // Refresh status and notification data while the user portal remains open.
+  window.setInterval(() => {
+    if (!document.hidden) {
+      loadRequests().catch(() => {});
+      loadNotifications().catch(() => {});
+    }
+  }, 30000);
 });
