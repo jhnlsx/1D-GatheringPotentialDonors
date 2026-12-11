@@ -1,0 +1,6 @@
+Options -Indexes
+DirectoryIndex index.html
+
+<FilesMatch "(^\.|\.env|composer\.(json|lock)|README.*)">
+    Require all denied
+</FilesMatch>
