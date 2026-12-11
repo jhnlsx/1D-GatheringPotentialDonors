@@ -15,6 +15,7 @@
       <a class="active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
       <a href="#my-profile"><span class="nav-icon">♙</span> My profile</a>
       <a href="#availability"><span class="nav-icon">◉</span> Availability</a>
+      <a href="#schedule"><span class="nav-icon">◷</span> Schedule request</a>
       <a href="#history"><span class="nav-icon">▤</span> Donation history</a>
       <a href="#notifications"><span class="nav-icon">✉</span> Notifications</a>
       <a href="#security"><span class="nav-icon">⚙</span> Security</a>
@@ -49,6 +50,21 @@
         <div class="notice-card"><b id="profileName">—</b><p id="profileEmail">—</p><p id="profileLocation">—</p><p id="profileBloodType">Blood type: —</p></div>
       </section>
     </div>
+
+
+    <section class="panel" id="schedule">
+      <div class="panel-head"><div><h2>Request a donation schedule</h2><p>Send your preferred date and facility to the administrator for coordination.</p></div></div>
+      <form id="scheduleRequestForm" class="form-panel">
+        <div class="form-grid">
+          <div class="field"><label for="preferredDate">Preferred date</label><input id="preferredDate" name="preferred_date" type="date" required></div>
+          <div class="field"><label for="preferredFacility">Preferred facility</label><input id="preferredFacility" name="preferred_facility" maxlength="180" required></div>
+          <div class="field full"><label for="scheduleMessage">Additional message (optional)</label><textarea id="scheduleMessage" name="message" maxlength="1000"></textarea></div>
+          <div class="field full"><button class="button button-red button-sm" type="submit">Submit schedule request</button></div>
+        </div>
+      </form>
+      <div class="panel-head section-spacer"><div><h2>My schedule requests</h2><p>See whether your preferred schedule has been reviewed.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>SUBMITTED</th><th>PREFERRED DATE</th><th>FACILITY</th><th>MESSAGE</th><th>STATUS</th></tr></thead><tbody id="scheduleRequestRows"><tr><td colspan="5" class="empty-cell">Loading schedule requests…</td></tr></tbody></table></div>
+    </section>
 
     <section class="panel" id="my-profile">
       <div class="panel-head"><div><h2>Personal information</h2><p>Keep your phone number and location details up to date.</p></div></div>
