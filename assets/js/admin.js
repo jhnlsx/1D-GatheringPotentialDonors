@@ -225,7 +225,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   window.setInterval(() => {
     if (!document.hidden) {
       loadDashboard().catch(() => {});
-      loadRequests().catch(() => {});
+      loadDonors(donorPage).catch(() => {});
+      loadUsers(userPage).catch(() => {});
+      loadRequests(requestPage).catch(() => {});
       loadNotifications().catch(() => {});
       loadActivity().catch(() => {});
       loadDonations().catch(() => {});
