@@ -1,6 +1,13 @@
 document.addEventListener('DOMContentLoaded', async () => {
   const BL = window.BloodLink;
   const $ = id => document.getElementById(id);
+  let donorPage = 1, userPage = 1, requestPage = 1;
+
+  function renderPager(id, info, type) {
+    const page = info?.page || 1;
+    const pages = Math.max(1, info?.pages || 0);
+    $(id).innerHTML = '<button class="action-button" data-pager="' + type + '" data-page="' + Math.max(1,page-1) + '" ' + (page <= 1 ? 'disabled' : '') + '>Previous</button><span>Page ' + page + ' of ' + pages + ' · ' + (info?.total || 0) + ' records</span><button class="action-button" data-pager="' + type + '" data-page="' + Math.min(pages,page+1) + '" ' + (page >= pages ? 'disabled' : '') + '>Next</button>';
+  }
   const account = await BL.requireRole('admin');
   if (!account) return;
   $('adminName').textContent = account.name;
@@ -20,9 +27,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('bloodTypeChart').innerHTML = labels.map(label => '<div class="chart-bar"><b>' + (counts[label]||0) + '</b><i style="height:' + Math.max(3,((counts[label]||0)/max)*100) + '%"></i><small>' + label + '</small></div>').join('');
   }
 
-  async function loadDonors() {
-    const params = new URLSearchParams({action:'donors',search:$('donorSearch').value,blood_type:$('donorBlood').value,availability:$('donorAvailability').value});
+  async function loadDonors(page = 1) {
+    donorPage = page;
+    const params = new URLSearchParams({action:'donors',search:$('donorSearch').value,blood_type:$('donorBlood').value,availability:$('donorAvailability').value,page:String(page)});
     const d = await BL.api('admin.php?' + params.toString());
+    renderPager('donorPagination', d.pagination, 'donor');
     if (!d.donors.length) {
       $('donorRows').innerHTML = '<tr><td colspan="7" class="empty-cell">No donor records match your filters.</td></tr>';
       return;
@@ -30,9 +39,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('donorRows').innerHTML = d.donors.map(x => '<tr><td>' + BL.escapeHtml(x.full_name) + '</td><td>' + BL.escapeHtml(x.email) + '</td><td>' + BL.escapeHtml(x.phone) + '</td><td>' + BL.escapeHtml(x.blood_type) + '</td><td>' + BL.escapeHtml(x.municipality) + ', ' + BL.escapeHtml(x.province) + '</td><td><span class="status-pill ' + BL.escapeHtml(x.availability) + '">' + BL.escapeHtml(x.availability.replaceAll('_',' ')) + '</span></td><td><select class="availability-edit" data-id="' + x.donor_id + '" aria-label="Set donor availability"><option value="available" ' + (x.availability==='available'?'selected':'') + '>Available</option><option value="temporarily_unavailable" ' + (x.availability==='temporarily_unavailable'?'selected':'') + '>Temporary</option><option value="unavailable" ' + (x.availability==='unavailable'?'selected':'') + '>Unavailable</option></select> <button class="action-button save-donor-status" data-id="' + x.donor_id + '" type="button">Save</button></td></tr>').join('');
   }
 
-  async function loadUsers() {
-    const params = new URLSearchParams({action:'users',search:$('userSearch').value});
+  async function loadUsers(page = 1) {
+    userPage = page;
+    const params = new URLSearchParams({action:'users',search:$('userSearch').value,page:String(page)});
     const d = await BL.api('admin.php?' + params.toString());
+    renderPager('userPagination', d.pagination, 'user');
     if (!d.users.length) {
       $('userRows').innerHTML = '<tr><td colspan="6" class="empty-cell">No registered user accounts found.</td></tr>';
       return;
@@ -40,9 +51,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('userRows').innerHTML = d.users.map(x => '<tr><td>' + BL.escapeHtml(x.full_name) + '</td><td>' + BL.escapeHtml(x.email) + '</td><td>' + BL.escapeHtml(x.phone) + '</td><td><span class="status-pill ' + BL.escapeHtml(x.status) + '">' + BL.escapeHtml(x.status) + '</span></td><td>' + BL.formatDate(x.created_at) + '</td><td><button class="action-button toggle-user" data-id="' + x.id + '" data-status="' + (x.status==='active'?'suspended':'active') + '" type="button">' + (x.status==='active'?'Suspend':'Reactivate') + '</button></td></tr>').join('');
   }
 
-  async function loadRequests() {
-    const params = new URLSearchParams({action:'requests',search:$('requestSearch').value,status:$('requestStatusFilter').value});
+  async function loadRequests(page = 1) {
+    requestPage = page;
+    const params = new URLSearchParams({action:'requests',search:$('requestSearch').value,status:$('requestStatusFilter').value,page:String(page)});
     const d = await BL.api('admin.php?' + params.toString());
+    renderPager('requestPagination', d.pagination, 'request');
     if (!d.requests.length) {
       $('adminRequestRows').innerHTML = '<tr><td colspan="8" class="empty-cell">No blood requests match your filters.</td></tr>';
       return;
@@ -105,21 +118,31 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   $('refreshDashboard').addEventListener('click', async()=>{try{await loadDashboard();BL.toast('Dashboard refreshed.');}catch(e){BL.toast(e.message,'error');}});
-  $('searchDonors').addEventListener('click',()=>loadDonors().catch(e=>BL.toast(e.message,'error')));
-  $('searchUsers').addEventListener('click',()=>loadUsers().catch(e=>BL.toast(e.message,'error')));
-  $('searchRequests').addEventListener('click',()=>loadRequests().catch(e=>BL.toast(e.message,'error')));
+  $('searchDonors').addEventListener('click',()=>loadDonors(1).catch(e=>BL.toast(e.message,'error')));
+  $('searchUsers').addEventListener('click',()=>loadUsers(1).catch(e=>BL.toast(e.message,'error')));
+  $('searchRequests').addEventListener('click',()=>loadRequests(1).catch(e=>BL.toast(e.message,'error')));
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-pager]');
+    if (!button || button.disabled) return;
+    const page = Number(button.dataset.page);
+    const pager = button.dataset.pager;
+    if (pager === 'donor') loadDonors(page).catch(e=>BL.toast(e.message,'error'));
+    if (pager === 'user') loadUsers(page).catch(e=>BL.toast(e.message,'error'));
+    if (pager === 'request') loadRequests(page).catch(e=>BL.toast(e.message,'error'));
+  });
 
   $('donorRows').addEventListener('click',async event=>{
     const button=event.target.closest('.save-donor-status'); if(!button)return;
     const select=document.querySelector('.availability-edit[data-id="' + button.dataset.id + '"]');
-    try{const d=await BL.api('admin.php?action=donor-availability',{method:'POST',body:{donor_id:Number(button.dataset.id),status:select.value}});BL.toast(d.message);await Promise.all([loadDonors(),loadDashboard()]);}
+    try{const d=await BL.api('admin.php?action=donor-availability',{method:'POST',body:{donor_id:Number(button.dataset.id),status:select.value}});BL.toast(d.message);await Promise.all([loadDonors(donorPage),loadDashboard()]);}
     catch(e){BL.toast(e.message,'error');}
   });
 
   $('userRows').addEventListener('click',async event=>{
     const button=event.target.closest('.toggle-user');if(!button)return;
     if(!window.confirm('Change this user account status?'))return;
-    try{const d=await BL.api('admin.php?action=user-status',{method:'POST',body:{user_id:Number(button.dataset.id),status:button.dataset.status}});BL.toast(d.message);await loadUsers();}
+    try{const d=await BL.api('admin.php?action=user-status',{method:'POST',body:{user_id:Number(button.dataset.id),status:button.dataset.status}});BL.toast(d.message);await loadUsers(userPage);}
     catch(e){BL.toast(e.message,'error');}
   });
 
@@ -133,7 +156,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const button=event.target.closest('.save-request-status');if(!button)return;
     const select=document.querySelector('.request-status[data-id="' + button.dataset.id + '"]');
     if(!window.confirm('Save the new status for this blood request?'))return;
-    try{const d=await BL.api('admin.php?action=request-status',{method:'POST',body:{request_id:Number(button.dataset.id),status:select.value}});BL.toast(d.message);await Promise.all([loadRequests(),loadDashboard()]);}
+    try{const d=await BL.api('admin.php?action=request-status',{method:'POST',body:{request_id:Number(button.dataset.id),status:select.value}});BL.toast(d.message);await Promise.all([loadRequests(requestPage),loadDashboard()]);}
     catch(e){BL.toast(e.message,'error');}
   });
 
