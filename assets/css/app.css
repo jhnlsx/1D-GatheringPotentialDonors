@@ -11,3 +11,5 @@
 .table-wrap select{min-width:120px;max-width:155px;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:10px}
 .table-wrap .action-button{margin:2px 0}
 .toolbar .action-button{white-space:nowrap}
+
+.privacy-panel{max-width:900px;margin:0 auto}
