@@ -25,10 +25,13 @@ if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) ||
     exit(1);
 }
 
-$check = $pdo->prepare("SELECT id FROM administrators WHERE email = ?");
-$check->execute([$email]);
+$check = $pdo->prepare(
+    "SELECT email FROM administrators WHERE email = ?
+     UNION SELECT email FROM users WHERE email = ? LIMIT 1"
+);
+$check->execute([$email, $email]);
 if ($check->fetch()) {
-    fwrite(STDERR, "An administrator with this email already exists.\n");
+    fwrite(STDERR, "An account with this email already exists.\n");
     exit(1);
 }
 
