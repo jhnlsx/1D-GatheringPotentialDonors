@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal | BloodLink</title>
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-api-base="../php/api" data-app-root="../">
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="../index.html"><span class="brand-mark">+</span><span><b>BloodLink</b><small>ADMINISTRATION</small></span></a>
+    <p class="sidebar-label">ADMIN MENU</p>
+    <nav class="side-nav">
+      <a class="active" href="#overview"><span class="nav-icon">▦</span> Dashboard</a>
+      <a href="#donors"><span class="nav-icon">♙</span> Donor management</a>
+      <a href="#users"><span class="nav-icon">♟</span> User management</a>
+      <a href="#requests"><span class="nav-icon">▤</span> Blood requests</a>
+      <a href="#donations"><span class="nav-icon">♥</span> Donation records</a>
+      <a href="#notifications"><span class="nav-icon">✉</span> Notifications</a>
+    </nav>
+    <div class="sidebar-bottom"><button type="button" data-logout>↪ Log out</button></div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div><h1>Administrator dashboard</h1><p>Monitor platform activity and manage coordination records.</p></div>
+      <div class="account-chip"><span class="avatar">AD</span><span><b id="adminName">Administrator</b><small>System administrator</small></span></div>
+    </header>
+
+    <section id="overview" class="stats-grid">
+      <div class="stat-card"><span class="stat-icon">♙</span><div><small>Registered donors</small><strong id="totalDonors">0</strong></div></div>
+      <div class="stat-card"><span class="stat-icon">♟</span><div><small>Registered users</small><strong id="totalUsers">0</strong></div></div>
+      <div class="stat-card"><span class="stat-icon">◉</span><div><small>Available donors</small><strong id="availableDonors">0</strong></div></div>
+      <div class="stat-card"><span class="stat-icon">▤</span><div><small>Total blood requests</small><strong id="totalBloodRequests">0</strong></div></div>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel"><div class="panel-head"><div><h2>Donors by blood type</h2><p>Counts from registered donor records.</p></div></div><div class="chart-bars" id="bloodTypeChart"><p class="muted">Loading statistics…</p></div></section>
+      <section class="panel"><div class="panel-head"><div><h2>Request summary</h2><p>Current workflow counts.</p></div></div><div class="notice-card"><b>Pending requests: <span id="pendingCount">0</span></b><p>Requests awaiting administrator review.</p></div><div class="notice-card section-spacer"><b>Fulfilled requests: <span id="fulfilledCount">0</span></b><p>Requests marked as fulfilled by authorized personnel.</p></div><div class="button-row section-spacer"><button class="action-button" type="button" id="refreshDashboard">↻ Refresh data</button></div></section>
+    </div>
+
+    <section class="panel" id="donors">
+      <div class="panel-head"><div><h2>Donor management</h2><p>Search donor accounts and update availability status.</p></div></div>
+      <div class="toolbar"><input id="donorSearch" type="search" placeholder="Search name, email, municipality"><select id="donorBlood"><option value="">All blood types</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select><select id="donorAvailability"><option value="">All availability</option><option value="available">Available</option><option value="temporarily_unavailable">Temporarily unavailable</option><option value="unavailable">Unavailable</option></select><button class="action-button" type="button" id="searchDonors">Search</button></div>
+      <div class="table-wrap"><table><thead><tr><th>DONOR</th><th>EMAIL</th><th>CONTACT</th><th>BLOOD TYPE</th><th>LOCATION</th><th>AVAILABILITY</th><th>UPDATE</th></tr></thead><tbody id="donorRows"><tr><td colspan="7" class="empty-cell">Loading donor records…</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel" id="users">
+      <div class="panel-head"><div><h2>User management</h2><p>Review requester accounts and manage access status.</p></div></div>
+      <div class="toolbar"><input id="userSearch" type="search" placeholder="Search user name or email"><button class="action-button" type="button" id="searchUsers">Search users</button></div>
+      <div class="table-wrap"><table><thead><tr><th>NAME</th><th>EMAIL</th><th>CONTACT</th><th>STATUS</th><th>REGISTERED</th><th>ACTION</th></tr></thead><tbody id="userRows"><tr><td colspan="6" class="empty-cell">Loading user records…</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel" id="requests">
+      <div class="panel-head"><div><h2>Blood request management</h2><p>Review requests and update workflow status.</p></div></div>
+      <div class="toolbar"><input id="requestSearch" type="search" placeholder="Search patient, requester, hospital"><select id="requestStatusFilter"><option value="">All statuses</option><option value="pending">Pending</option><option value="under_review">Under review</option><option value="coordinating">Coordinating</option><option value="fulfilled">Fulfilled</option><option value="rejected">Rejected</option><option value="cancelled">Cancelled</option></select><button class="action-button" type="button" id="searchRequests">Filter</button></div>
+      <div class="table-wrap"><table><thead><tr><th>REQUEST</th><th>PATIENT</th><th>TYPE</th><th>UNITS</th><th>HOSPITAL</th><th>URGENCY</th><th>STATUS</th><th>UPDATE STATUS</th></tr></thead><tbody id="adminRequestRows"><tr><td colspan="8" class="empty-cell">Loading blood requests…</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel" id="donations">
+      <div class="panel-head"><div><h2>Record a donation</h2><p>Only enter donation details confirmed by authorized blood service personnel.</p></div></div>
+      <form id="donationForm" class="form-panel">
+        <div class="form-grid">
+          <div class="field"><label for="donationDonor">Donor record ID</label><input id="donationDonor" name="donor_id" type="number" min="1" required></div>
+          <div class="field"><label for="donationRequest">Related request ID (optional)</label><input id="donationRequest" name="request_id" type="number" min="1"></div>
+          <div class="field"><label for="donationDate">Donation date</label><input id="donationDate" name="donation_date" type="date" required></div>
+          <div class="field"><label for="donationUnits">Units collected</label><input id="donationUnits" name="units_collected" type="number" min="1" max="5" value="1" required></div>
+          <div class="field"><label for="donationFacility">Facility</label><input id="donationFacility" name="facility_name" maxlength="180" required></div>
+          <div class="field"><label for="donationStatus">Record status</label><select id="donationStatus" name="status"><option value="scheduled">Scheduled</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
+          <div class="field full"><button class="button button-red button-sm" type="submit">Save donation record</button></div>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" id="notifications"><div class="panel-head"><div><h2>Administrator notifications</h2><p>System-generated notifications for your account.</p></div></div><div id="notificationList"><p class="muted">Loading notifications…</p></div></section>
+    <footer class="page-footer">© BloodLink · Administrator Portal</footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>
