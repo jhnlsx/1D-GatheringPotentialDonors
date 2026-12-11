@@ -23,6 +23,10 @@ if ($action === 'requests') {
     fwrite($output, "\xEF\xBB\xBF");
     fputcsv($output, ['Request Date', 'Status', 'Urgency', 'Requested Blood Type', 'Number of Requests', 'Total Units Requested']);
     foreach ($rows as $row) {
+        $row = array_map(static function ($value): string {
+            $value = (string)$value;
+            return preg_match('/^[=+\-@\t\r]/', $value) ? "'" . $value : $value;
+        }, $row);
         fputcsv($output, $row);
     }
     fclose($output);
