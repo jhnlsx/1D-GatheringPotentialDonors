@@ -17,6 +17,7 @@
       <a href="#availability"><span class="nav-icon">◉</span> Availability</a>
       <a href="#history"><span class="nav-icon">▤</span> Donation history</a>
       <a href="#notifications"><span class="nav-icon">✉</span> Notifications</a>
+      <a href="#security"><span class="nav-icon">⚙</span> Security</a>
     </nav>
     <div class="sidebar-bottom"><button type="button" data-logout>↪ Log out</button></div>
   </aside>
@@ -71,6 +72,18 @@
     <section class="panel" id="notifications">
       <div class="panel-head"><div><h2>Notifications</h2><p>Recent updates about your account.</p></div></div>
       <div id="notificationList"><p class="muted">Loading notifications…</p></div>
+    </section>
+
+    <section class="panel" id="security">
+      <div class="panel-head"><div><h2>Account security</h2><p>Change your password without leaving your donor portal.</p></div></div>
+      <form id="donorPasswordForm" class="form-panel">
+        <div class="form-grid">
+          <div class="field"><label for="donorCurrentPassword">Current password</label><input id="donorCurrentPassword" name="current_password" type="password" autocomplete="current-password" required></div>
+          <div class="field"><label for="donorNewPassword">New password (10+ characters)</label><input id="donorNewPassword" name="new_password" type="password" minlength="10" autocomplete="new-password" required></div>
+          <div class="field"><label for="donorConfirmPassword">Confirm new password</label><input id="donorConfirmPassword" name="confirm_password" type="password" minlength="10" autocomplete="new-password" required></div>
+          <div class="field"><button class="button button-red button-sm" type="submit">Change password</button></div>
+        </div>
+      </form>
     </section>
     <footer class="page-footer">© BloodLink · Donor Portal</footer>
   </main>
