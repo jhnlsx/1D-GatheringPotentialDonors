@@ -55,6 +55,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'create') {
             'Blood request received',
             'Your blood assistance request #' . $requestId . ' has been submitted and is pending review.');
 
+        $admins = $pdo->query("SELECT id FROM administrators WHERE status = 'active'")->fetchAll(PDO::FETCH_COLUMN);
+        foreach ($admins as $adminId) {
+            create_notification(
+                $pdo,
+                'admin',
+                (int)$adminId,
+                'New blood assistance request',
+                'A new blood assistance request #' . $requestId . ' requires review.'
+            );
+        }
+
         record_activity($pdo, 'user', $account['account_id'],
             'blood_request_submitted', 'blood_request', $requestId);
         $pdo->commit();
