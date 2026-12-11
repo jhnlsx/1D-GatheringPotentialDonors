@@ -71,6 +71,21 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('matchingPanel').scrollIntoView({behavior:'smooth',block:'start'});
   }
 
+  async function loadDonations() {
+    const data = await BL.api('admin.php?action=donations');
+    if (!data.donations.length) {
+      $('donationRows').innerHTML = '<tr><td colspan="7" class="empty-cell">No donation records have been entered yet.</td></tr>';
+      return;
+    }
+    $('donationRows').innerHTML = data.donations.map(d => '<tr><td>' + BL.formatDate(d.donation_date) + '</td><td>' + BL.escapeHtml(d.donor_name) + '</td><td>' + BL.escapeHtml(d.blood_type) + '</td><td>' + d.units_collected + '</td><td>' + BL.escapeHtml(d.facility_name) + '</td><td><span class="status-pill ' + BL.escapeHtml(d.status) + '">' + BL.escapeHtml(d.status) + '</span></td><td>' + BL.escapeHtml(d.recorded_by) + '</td></tr>').join('');
+  }
+
+  async function loadAdminProfile() {
+    const data = await BL.api('account.php?action=profile');
+    $('adminFullName').value = data.profile.full_name || '';
+    $('adminEmail').value = data.profile.email || '';
+  }
+
   async function loadNotifications() {
     const d = await BL.api('notifications.php');
     if (!d.notifications.length) {
@@ -115,6 +130,33 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   $('closeMatching').addEventListener('click',()=>$('matchingPanel').classList.add('hidden'));
   $('refreshActivity').addEventListener('click',()=>loadActivity().catch(e=>BL.toast(e.message,'error')));
+  $('refreshDonations').addEventListener('click',()=>loadDonations().catch(e=>BL.toast(e.message,'error')));
+
+  $('adminProfileForm').addEventListener('submit',async event=>{
+    event.preventDefault();
+    const form=event.currentTarget, button=form.querySelector('[type="submit"]');
+    button.disabled=true;
+    try{
+      const values=Object.fromEntries(new FormData(form).entries());
+      const data=await BL.api('account.php?action=profile',{method:'POST',body:values});
+      BL.toast(data.message);
+      $('adminName').textContent=values.full_name;
+    }catch(e){BL.toast(e.message,'error');}
+    finally{button.disabled=false;}
+  });
+
+  $('adminPasswordForm').addEventListener('submit',async event=>{
+    event.preventDefault();
+    const form=event.currentTarget, button=form.querySelector('[type="submit"]');
+    button.disabled=true;
+    try{
+      const values=Object.fromEntries(new FormData(form).entries());
+      const data=await BL.api('account.php?action=password',{method:'POST',body:values});
+      BL.toast(data.message);
+      form.reset();
+    }catch(e){BL.toast(e.message,'error');}
+    finally{button.disabled=false;}
+  });
 
   $('donationForm').addEventListener('submit',async event=>{
     event.preventDefault();
@@ -131,7 +173,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     catch(e){BL.toast(e.message,'error');}
   });
 
-  try{await Promise.all([loadDashboard(),loadDonors(),loadUsers(),loadRequests(),loadNotifications(),loadActivity()]);}
+  try{await Promise.all([loadDashboard(),loadDonors(),loadUsers(),loadRequests(),loadNotifications(),loadActivity(),loadDonations(),loadAdminProfile()]);}
   catch(error){BL.toast(error.message,'error');}
 
   // Database-backed dashboard refresh.
@@ -141,6 +183,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       loadRequests().catch(() => {});
       loadNotifications().catch(() => {});
       loadActivity().catch(() => {});
+      loadDonations().catch(() => {});
     }
   }, 30000);
 });
