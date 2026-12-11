@@ -71,6 +71,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('matchingPanel').scrollIntoView({behavior:'smooth',block:'start'});
   }
 
+  async function loadScheduleRequests() {
+    const data = await BL.api('admin.php?action=schedule-requests');
+    if (!data.schedule_requests.length) {
+      $('scheduleRequestRows').innerHTML = '<tr><td colspan="8" class="empty-cell">No donor schedule requests have been submitted.</td></tr>';
+      return;
+    }
+    $('scheduleRequestRows').innerHTML = data.schedule_requests.map(r => '<tr><td>' + BL.escapeHtml(r.donor_name) + '</td><td>' + BL.escapeHtml(r.phone) + '</td><td>' + BL.escapeHtml(r.blood_type) + '</td><td>' + BL.formatDate(r.preferred_date) + '</td><td>' + BL.escapeHtml(r.preferred_facility) + '</td><td>' + BL.escapeHtml(r.message || '—') + '</td><td><span class="status-pill ' + BL.escapeHtml(r.status) + '">' + BL.escapeHtml(r.status) + '</span></td><td><select class="schedule-status" data-id="' + r.id + '" aria-label="Review schedule request"><option value="approved" ' + (r.status==='approved'?'selected':'') + '>Approve</option><option value="declined" ' + (r.status==='declined'?'selected':'') + '>Decline</option><option value="cancelled" ' + (r.status==='cancelled'?'selected':'') + '>Cancel</option></select><button class="action-button save-schedule-status" data-id="' + r.id + '" type="button">Save</button></td></tr>').join('');
+  }
+
   async function loadDonations() {
     const data = await BL.api('admin.php?action=donations');
     if (!data.donations.length) {
@@ -131,6 +140,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('closeMatching').addEventListener('click',()=>$('matchingPanel').classList.add('hidden'));
   $('refreshActivity').addEventListener('click',()=>loadActivity().catch(e=>BL.toast(e.message,'error')));
   $('refreshDonations').addEventListener('click',()=>loadDonations().catch(e=>BL.toast(e.message,'error')));
+  $('refreshScheduleRequests').addEventListener('click',()=>loadScheduleRequests().catch(e=>BL.toast(e.message,'error')));
+
+  $('scheduleRequestRows').addEventListener('click',async event=>{
+    const button=event.target.closest('.save-schedule-status');
+    if(!button)return;
+    const select=document.querySelector('.schedule-status[data-id="' + button.dataset.id + '"]');
+    if(!window.confirm('Save the decision for this donor schedule request?'))return;
+    try{
+      const result=await BL.api('admin.php?action=schedule-status',{method:'POST',body:{schedule_request_id:Number(button.dataset.id),status:select.value}});
+      BL.toast(result.message);
+      await Promise.all([loadScheduleRequests(),loadNotifications()]);
+    }catch(error){BL.toast(error.message,'error');}
+  });
 
   $('adminProfileForm').addEventListener('submit',async event=>{
     event.preventDefault();
@@ -173,7 +195,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     catch(e){BL.toast(e.message,'error');}
   });
 
-  try{await Promise.all([loadDashboard(),loadDonors(),loadUsers(),loadRequests(),loadNotifications(),loadActivity(),loadDonations(),loadAdminProfile()]);}
+  try{await Promise.all([loadDashboard(),loadDonors(),loadUsers(),loadRequests(),loadNotifications(),loadActivity(),loadDonations(),loadScheduleRequests(),loadAdminProfile()]);}
   catch(error){BL.toast(error.message,'error');}
 
   // Database-backed dashboard refresh.
@@ -184,6 +206,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       loadNotifications().catch(() => {});
       loadActivity().catch(() => {});
       loadDonations().catch(() => {});
+      loadScheduleRequests().catch(() => {});
     }
   }, 30000);
 });
