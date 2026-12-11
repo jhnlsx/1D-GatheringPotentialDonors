@@ -1,123 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Login - Potential Blood Donor</title>
-
-    <!-- Separate CSS -->
-    <link rel="stylesheet" href="lstyle.css">
-</head>
-
-<body>
-
-    <div class="page">
-
-        <div class="login-card">
-
-            <!-- Header -->
-            <header class="header">
-                <h3>
-                    <span class="blood-drop">♦</span>
-                    Potential Blood Donor
-                </h3>
-
-                <p>Login to your account!</p>
-            </header>
-
-
-            <!-- Login Content -->
-            <main class="login-content">
-
-                <h1>
-                    Welcome <span>Back!</span>
-                </h1>
-
-                <p class="description">
-                    Please login to continue and access your
-                    donor account.
-                </p>
-
-
-                <!-- Login Form -->
-                <form action="#" method="post">
-
-                    <div class="input-group">
-                        <label for="email">Email Address</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Enter your email"
-                            required
-                        >
-                    </div>
-
-
-                    <div class="input-group">
-                        <label for="password">Password</label>
-
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Enter your password"
-                            required
-                        >
-                    </div>
-
-
-                    <div class="form-options">
-
-                        <label class="remember">
-                            <input type="checkbox" name="remember">
-                            <span>Remember me</span>
-                        </label>
-
-                        <a href="fpassword.html" class="forgot">
-                            Forgot Password?
-                        </a>
-
-                    </div>
-
-
-                    <button
-                        type="button"
-                        class="login-btn"
-                        onclick="window.location.href='profile.html'">
-                        Login
-                        </button>
-
-                </form>
-
-
-                <div class="register">
-                    Don't have an account?
-                    <a href="register.html">Register here</a>
-                </div>
-
-            </main>
-
-
-            <!-- Footer -->
-            <footer>
-                <p>
-                    <span>1.</span> Register
-                    <b>────────</b>
-                    <span>2.</span> Complete Profile
-                </p>
-
-                <p>
-                    <span>3.</span> Verification
-                    <b>────────</b>
-                    <span>4.</span> Ready
-                </p>
-            </footer>
-
-        </div>
-
-    </div>
-
-</body>
-</html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Log in | BloodLink</title><link rel="stylesheet" href="assets/css/app.css"></head>
+<body class="auth-page" data-api-base="php/api" data-app-root="./">
+<div class="auth-wrap">
+  <a class="brand auth-brand" href="index.html"><span class="brand-mark">+</span><span><b>BloodLink</b><small>DONOR COORDINATION SYSTEM</small></span></a>
+  <main class="auth-card">
+    <h1>Welcome back</h1>
+    <p class="muted">Log in to access your BloodLink account. Your portal will open according to your registered role.</p>
+    <div class="form-message" id="authMessage" role="status" aria-live="polite"></div>
+    <form id="loginForm">
+      <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="username" required maxlength="190" placeholder="you@example.com"></div>
+      <div class="field"><label for="password">Password</label><input type="password" id="password" name="password" autocomplete="current-password" required></div>
+      <button class="button button-red form-submit" type="submit">Log in securely</button>
+    </form>
+    <p class="auth-bottom">Don't have an account? <a href="register.html">Create one</a></p>
+    <p class="auth-bottom"><a href="index.html">← Back to BloodLink home</a></p>
+  </main>
+</div>
+<script src="assets/js/app.js"></script><script src="assets/js/auth.js"></script>
+</body></html>
