@@ -293,4 +293,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'user-status') {
     json_response(['success' => true, 'message' => 'User account status updated.']);
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'donations') {
+    $stmt = $pdo->query(
+        "SELECT dr.id, dr.donation_date, dr.units_collected, dr.facility_name,
+                dr.status, dr.notes, u.full_name AS donor_name, d.blood_type,
+                d.municipality, a.full_name AS recorded_by
+         FROM donation_records dr
+         INNER JOIN donors d ON d.id = dr.donor_id
+         INNER JOIN users u ON u.id = d.user_id
+         INNER JOIN administrators a ON a.id = dr.recorded_by_admin_id
+         ORDER BY dr.donation_date DESC, dr.id DESC
+         LIMIT 100"
+    );
+    json_response(['success' => true, 'donations' => $stmt->fetchAll()]);
+}
+
 json_response(['success' => false, 'message' => 'Unknown administrator action.'], 404);
