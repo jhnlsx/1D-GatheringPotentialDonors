@@ -72,6 +72,20 @@ document.addEventListener('DOMContentLoaded', async () => {
     finally { button.disabled = false; }
   });
 
+  $('donorPasswordForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const button = form.querySelector('[type="submit"]');
+    button.disabled = true;
+    try {
+      const values = Object.fromEntries(new FormData(form).entries());
+      const result = await BL.api('account.php?action=password', {method:'POST',body:values});
+      BL.toast(result.message);
+      form.reset();
+    } catch (error) { BL.toast(error.message,'error'); }
+    finally { button.disabled = false; }
+  });
+
   $('notificationList').addEventListener('click', async event => {
     const button = event.target.closest('.mark-read');
     if (!button) return;
@@ -83,4 +97,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   try { await Promise.all([loadProfile(),loadHistory(),loadNotifications()]); }
   catch (error) { BL.toast(error.message,'error'); }
+
+  // Refresh profile, history and notifications while the donor portal is open.
+  window.setInterval(() => {
+    if (!document.hidden) {
+      loadProfile().catch(() => {});
+      loadHistory().catch(() => {});
+      loadNotifications().catch(() => {});
+    }
+  }, 30000);
 });
