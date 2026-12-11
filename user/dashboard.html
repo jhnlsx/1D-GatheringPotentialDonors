@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Portal | BloodLink</title>
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-api-base="../php/api" data-app-root="../">
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="../index.html"><span class="brand-mark">+</span><span><b>BloodLink</b><small>USER PORTAL</small></span></a>
+    <p class="sidebar-label">USER MENU</p>
+    <nav class="side-nav">
+      <a class="active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+      <a href="#new-request"><span class="nav-icon">＋</span> Request assistance</a>
+      <a href="#request-history"><span class="nav-icon">▤</span> My requests</a>
+      <a href="#notifications"><span class="nav-icon">✉</span> Notifications</a>
+      <a href="#account-settings"><span class="nav-icon">⚙</span> Account settings</a>
+    </nav>
+    <div class="sidebar-bottom"><button type="button" data-logout>↪ Log out</button></div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <div><h1 id="userWelcome">User dashboard</h1><p>Submit blood assistance requests and follow their progress.</p></div>
+      <div class="account-chip"><span class="avatar" id="userInitials">U</span><span><b id="userName">User</b><small>Registered user</small></span></div>
+    </header>
+
+    <section id="overview" class="stats-grid">
+      <div class="stat-card"><span class="stat-icon">▤</span><div><small>Total requests</small><strong id="totalRequests">0</strong></div></div>
+      <div class="stat-card"><span class="stat-icon">◷</span><div><small>Pending review</small><strong id="pendingRequests">0</strong></div></div>
+      <div class="stat-card"><span class="stat-icon">✚</span><div><small>In coordination</small><strong id="coordinatingRequests">0</strong></div></div>
+      <div class="stat-card"><span class="stat-icon">✓</span><div><small>Fulfilled</small><strong id="fulfilledRequests">0</strong></div></div>
+    </section>
+
+
+    <section class="panel" id="account-settings">
+      <div class="panel-head"><div><h2>Account settings</h2><p>Manage your contact details and account password.</p></div></div>
+      <form id="userProfileForm" class="form-panel">
+        <div class="form-grid">
+          <div class="field"><label for="userFullName">Full name</label><input id="userFullName" name="full_name" maxlength="150" required></div>
+          <div class="field"><label for="userPhone">Contact number</label><input id="userPhone" name="phone" maxlength="30" required></div>
+          <div class="field full"><button class="button button-red button-sm" type="submit">Save account details</button></div>
+        </div>
+      </form>
+      <div class="divider"></div>
+      <form id="userPasswordForm" class="form-panel">
+        <div class="form-grid">
+          <div class="field"><label for="currentPassword">Current password</label><input id="currentPassword" name="current_password" type="password" autocomplete="current-password" required></div>
+          <div class="field"><label for="newPassword">New password (10+ characters)</label><input id="newPassword" name="new_password" type="password" minlength="10" autocomplete="new-password" required></div>
+          <div class="field"><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" name="confirm_password" type="password" minlength="10" autocomplete="new-password" required></div>
+          <div class="field"><button class="button button-red button-sm" type="submit">Change password</button></div>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" id="new-request">
+      <div class="panel-head"><div><h2>Submit blood assistance request</h2><p>Provide complete details for the authorized team to review.</p></div></div>
+      <form id="requestForm" class="form-panel">
+        <div class="form-grid">
+          <div class="field"><label for="patientName">Patient full name</label><input id="patientName" name="patient_name" required maxlength="150"></div>
+          <div class="field"><label for="patientPhone">Contact number</label><input id="patientPhone" name="patient_phone" required maxlength="30"></div>
+          <div class="field"><label for="bloodType">Required blood type</label><select id="bloodType" name="blood_type" required><option value="">Select blood type</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+          <div class="field"><label for="units">Units requested</label><input id="units" name="units_requested" type="number" min="1" max="20" required></div>
+          <div class="field"><label for="hospital">Hospital / facility</label><input id="hospital" name="hospital_name" required maxlength="180"></div>
+          <div class="field"><label for="municipality">Municipality</label><input id="municipality" name="municipality" required maxlength="100"></div>
+          <div class="field"><label for="urgency">Urgency level</label><select id="urgency" name="urgency" required><option value="routine">Routine</option><option value="urgent">Urgent</option><option value="emergency">Emergency</option></select></div>
+          <div class="field full"><label for="notes">Additional details (optional)</label><textarea id="notes" name="notes" maxlength="4000"></textarea></div>
+          <div class="field full"><p class="form-note">Submitting a request does not guarantee blood availability. Contact the hospital or authorized blood service directly for urgent medical needs.</p><button class="button button-red button-sm" type="submit">Submit request</button></div>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" id="request-history">
+      <div class="panel-head"><div><h2>My blood requests</h2><p>Track the status of requests submitted through your account.</p></div><button class="action-button" id="refreshRequests" type="button">↻ Refresh</button></div>
+      <div class="table-wrap"><table><thead><tr><th>REQUEST ID</th><th>PATIENT</th><th>BLOOD TYPE</th><th>UNITS</th><th>HOSPITAL</th><th>URGENCY</th><th>STATUS</th><th>SUBMITTED</th></tr></thead><tbody id="requestRows"><tr><td colspan="8" class="empty-cell">Loading requests…</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel" id="notifications">
+      <div class="panel-head"><div><h2>Notifications</h2><p>Request and account updates.</p></div></div>
+      <div id="notificationList"><p class="muted">Loading notifications…</p></div>
+    </section>
+    <footer class="page-footer">© BloodLink · User Portal</footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/user.js"></script>
+</body>
+</html>

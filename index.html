@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BloodLink connects potential blood donors and supports blood assistance coordination in Occidental Mindoro.">
+  <title>BloodLink | Donor Coordination</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-api-base="php/api" data-app-root="./">
+<header class="public-header">
+  <a class="brand" href="index.html"><span class="brand-mark">+</span><span><b>BloodLink</b><small>DONOR COORDINATION SYSTEM</small></span></a>
+  <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+  <nav class="public-nav" id="publicNav">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="header-actions"><a class="button button-quiet" href="login.html">Log in</a><a class="button button-red" href="register.html">Create account</a></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> CONNECTING DONORS. SUPPORTING COMMUNITIES.</span>
+        <h1>Give hope.<br><em>Be someone's connection.</em></h1>
+        <p>BloodLink helps organize potential donor information, monitor donor availability, and coordinate blood assistance requests in one accessible platform.</p>
+        <div class="hero-actions">
+          <a class="button button-red button-large" href="register.html?role=donor">Become a donor <span>→</span></a>
+          <a class="button button-outline button-large" href="register.html?role=user">I need blood assistance</a>
+        </div>
+        <div class="hero-points"><span>♥ Community coordination</span><span>✚ Donor availability</span><span>⌖ Local information</span></div>
+      </div>
+      <div class="hero-note"><span class="note-icon">♥</span><small>EVERY CONTRIBUTION MATTERS</small><h2>One community.<br>One shared purpose.</h2><p>Potential donors and requesters can stay connected through organized information and updates.</p></div>
+    </div>
+    <div class="hero-location">MAMBURAO · OCCIDENTAL MINDORO · PHILIPPINES</div>
+  </section>
+  <section class="section" id="about">
+    <div class="section-head"><span class="eyebrow red-text">ABOUT BLOODLINK</span><h2>Better coordination starts with<br><em>organized information.</em></h2><p>BloodLink is a web-based system designed to support the gathering of potential blood donors and the coordination of blood assistance requests.</p></div>
+    <div class="feature-grid" id="services">
+      <article class="feature-card"><span class="feature-icon">♙</span><h3>Donor profiles</h3><p>Registered donors can maintain their contact details, blood type information, and municipality.</p></article>
+      <article class="feature-card"><span class="feature-icon">◉</span><h3>Availability updates</h3><p>Donors can update their availability so authorized personnel can coordinate with potential donors.</p></article>
+      <article class="feature-card"><span class="feature-icon">▤</span><h3>Blood assistance requests</h3><p>Users can submit requests and follow their status through their account.</p></article>
+      <article class="feature-card"><span class="feature-icon">✉</span><h3>Notifications</h3><p>Receive account updates and request-status notifications inside the platform.</p></article>
+    </div>
+  </section>
+  <section class="section section-soft" id="how">
+    <div class="section-head"><span class="eyebrow red-text">HOW IT WORKS</span><h2>Three clear steps</h2><p>Each account has its own tools and access permissions.</p></div>
+    <div class="steps-grid">
+      <div class="step-card"><b>01</b><h3>Create an account</h3><p>Register as a potential donor or as a user requesting blood assistance.</p></div>
+      <div class="step-card"><b>02</b><h3>Keep details updated</h3><p>Donors manage their availability; users submit complete request information.</p></div>
+      <div class="step-card"><b>03</b><h3>Follow coordination</h3><p>Authorized administrators review records and update request progress.</p></div>
+    </div>
+  </section>
+  <section class="safety-banner"><span>✚</span><div><b>Medical safety comes first</b><p>BloodLink identifies potential donors only. Compatibility, donor eligibility, screening, and blood collection must be confirmed by qualified medical personnel.</p></div></section>
+  <section class="cta-band"><div><span class="eyebrow">JOIN THE BLOODLINK COMMUNITY</span><h2>Help make donor coordination more organized.</h2><p>Create an account to get started.</p></div><a class="button button-white button-large" href="register.html">Get started →</a></section>
+</main>
+<footer class="public-footer" id="contact">
+  <a class="brand footer-brand" href="index.html"><span class="brand-mark">+</span><span><b>BloodLink</b><small>DONOR COORDINATION SYSTEM</small></span></a>
+  <p>Blood Donor Gathering and Donor Availability Coordination System<br>Mamburao, Occidental Mindoro, Philippines</p>
+  <div><a href="login.html">Log in</a><a href="register.html">Register</a><a href="#about">About</a></div>
+  <small>© <span id="year"></span> BloodLink. All rights reserved.</small>
+</footer>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
