@@ -16,6 +16,7 @@
       <a href="#donors"><span class="nav-icon">♙</span> Donor management</a>
       <a href="#users"><span class="nav-icon">♟</span> User management</a>
       <a href="#requests"><span class="nav-icon">▤</span> Blood requests</a>
+      <a href="#schedule-requests"><span class="nav-icon">◷</span> Schedule requests</a>
       <a href="#donations"><span class="nav-icon">♥</span> Donation records</a>
       <a href="#notifications"><span class="nav-icon">✉</span> Notifications</a>
       <a href="#reports"><span class="nav-icon">▥</span> Reports</a>
@@ -66,6 +67,12 @@
       <div class="panel-head"><div><h2>Potential donor coordination list</h2><p id="matchingSummary">Preliminary records for administrator review.</p></div><button class="action-button" id="closeMatching" type="button">Close</button></div>
       <div class="notice-card"><b>Medical confirmation required</b><p>These are potential records identified by the recorded blood type and municipality only. This is not a compatibility determination. Qualified medical personnel must confirm compatibility, donor eligibility, screening, and collection.</p></div>
       <div class="table-wrap section-spacer"><table><thead><tr><th>DONOR</th><th>CONTACT</th><th>RECORDED BLOOD TYPE</th><th>MUNICIPALITY</th><th>AVAILABILITY</th><th>LAST CONFIRMED</th></tr></thead><tbody id="matchingRows"><tr><td colspan="6" class="empty-cell">Choose a request to find potential donor records.</td></tr></tbody></table></div>
+    </section>
+
+
+    <section class="panel" id="schedule-requests">
+      <div class="panel-head"><div><h2>Donor schedule requests</h2><p>Review preferred dates and respond to donor coordination requests.</p></div><button class="action-button" id="refreshScheduleRequests" type="button">↻ Refresh</button></div>
+      <div class="table-wrap"><table><thead><tr><th>DONOR</th><th>CONTACT</th><th>BLOOD TYPE</th><th>PREFERRED DATE</th><th>FACILITY</th><th>MESSAGE</th><th>STATUS</th><th>REVIEW</th></tr></thead><tbody id="scheduleRequestRows"><tr><td colspan="8" class="empty-cell">Loading schedule requests…</td></tr></tbody></table></div>
     </section>
 
     <section class="panel" id="donations">
