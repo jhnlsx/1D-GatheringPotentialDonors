@@ -39,8 +39,6 @@ if ($action === 'request') {
         if ((int)$recent->fetchColumn() < 3) {
             $token = bin2hex(random_bytes(32));
             $tokenHash = hash('sha256', $token);
-            $expiresAt = date('Y-m-d H:i:s', time() + 1800);
-
             $insert = $pdo->prepare(
                 "INSERT INTO password_resets (account_type, account_id, token_hash, expires_at)
                  VALUES (?, ?, ?, ?)"
