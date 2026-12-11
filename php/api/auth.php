@@ -33,11 +33,16 @@ if ($action === 'register') {
     $password = (string)($data['password'] ?? '');
     $confirm = (string)($data['confirm_password'] ?? '');
     $role = (string)($data['role'] ?? 'donor');
+    $privacyConsent = (string)($data['privacy_consent'] ?? '');
 
     if ($name === '' || mb_strlen($name) > 150 ||
         !filter_var($email, FILTER_VALIDATE_EMAIL) ||
         mb_strlen($email) > 190 || $phone === '' || mb_strlen($phone) > 30) {
         json_response(['success' => false, 'message' => 'Please provide valid name, email, and contact number.'], 422);
+    }
+
+    if (!in_array($privacyConsent, ['1', 'true'], true)) {
+        json_response(['success' => false, 'message' => 'Please review and accept the privacy notice before creating an account.'], 422);
     }
 
     if (!in_array($role, ['donor', 'user'], true)) {
@@ -71,8 +76,8 @@ if ($action === 'register') {
         $pdo->beginTransaction();
 
         $insert = $pdo->prepare(
-            "INSERT INTO users (role, full_name, email, phone, password_hash)
-             VALUES (?, ?, ?, ?, ?)"
+            "INSERT INTO users (role, full_name, email, phone, password_hash, privacy_consent_at)
+             VALUES (?, ?, ?, ?, ?, NOW())"
         );
         $insert->execute([$role, $name, $email, $phone, password_hash($password, PASSWORD_DEFAULT)]);
         $userId = (int)$pdo->lastInsertId();
