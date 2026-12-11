@@ -17,17 +17,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'profile') {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'profile') {
     require_csrf();
-    if ($account['account_type'] === 'admin') {
-        json_response(['success' => false, 'message' => 'Administrator profile editing is not enabled in this version.'], 403);
-    }
-
     $data = request_data();
     $name = trim((string)($data['full_name'] ?? ''));
-    $phone = trim((string)($data['phone'] ?? ''));
-    if ($name === '' || mb_strlen($name) > 150 || $phone === '' || mb_strlen($phone) > 30) {
-        json_response(['success' => false, 'message' => 'Enter a valid name and contact number.'], 422);
+
+    if ($name === '' || mb_strlen($name) > 150) {
+        json_response(['success' => false, 'message' => 'Enter a valid full name.'], 422);
     }
 
+    if ($account['account_type'] === 'admin') {
+        $email = strtolower(trim((string)($data['email'] ?? '')));
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 190) {
+            json_response(['success' => false, 'message' => 'Enter a valid email address.'], 422);
+        }
+        $duplicate = $pdo->prepare(
+            "SELECT id FROM administrators WHERE email = ? AND id <> ?
+             UNION SELECT id FROM users WHERE email = ? LIMIT 1"
+        );
+        $duplicate->execute([$email, $account['account_id'], $email]);
+        if ($duplicate->fetch()) {
+            json_response(['success' => false, 'message' => 'That email address is already in use.'], 409);
+        }
+        $stmt = $pdo->prepare("UPDATE administrators SET full_name = ?, email = ? WHERE id = ?");
+        $stmt->execute([$name, $email, $account['account_id']]);
+        record_activity($pdo, 'admin', $account['account_id'], 'admin_profile_updated', 'admin', $account['account_id']);
+        json_response(['success' => true, 'message' => 'Administrator profile updated.']);
+    }
+
+    $phone = trim((string)($data['phone'] ?? ''));
+    if ($phone === '' || mb_strlen($phone) > 30) {
+        json_response(['success' => false, 'message' => 'Enter a valid contact number.'], 422);
+    }
     $stmt = $pdo->prepare("UPDATE users SET full_name = ?, phone = ? WHERE id = ?");
     $stmt->execute([$name, $phone, $account['account_id']]);
     record_activity($pdo, 'user', $account['account_id'], 'account_profile_updated', 'user', $account['account_id']);
