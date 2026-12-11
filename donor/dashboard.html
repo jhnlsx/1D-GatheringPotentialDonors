@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor Portal | BloodLink</title>
+  <link rel="stylesheet" href="../assets/css/app.css">
+</head>
+<body data-api-base="../php/api" data-app-root="../">
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="../index.html"><span class="brand-mark">+</span><span><b>BloodLink</b><small>DONOR PORTAL</small></span></a>
+    <p class="sidebar-label">DONOR MENU</p>
+    <nav class="side-nav">
+      <a class="active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+      <a href="#my-profile"><span class="nav-icon">♙</span> My profile</a>
+      <a href="#availability"><span class="nav-icon">◉</span> Availability</a>
+      <a href="#history"><span class="nav-icon">▤</span> Donation history</a>
+      <a href="#notifications"><span class="nav-icon">✉</span> Notifications</a>
+    </nav>
+    <div class="sidebar-bottom"><button type="button" data-logout>↪ Log out</button></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+      <div><h1 id="welcomeTitle">Donor dashboard</h1><p>Manage your donor profile and coordination preferences.</p></div>
+      <div class="account-chip"><span class="avatar" id="avatarInitials">D</span><span><b id="accountName">Donor</b><small>Potential donor</small></span></div>
+    </header>
+
+    <section id="overview" class="stats-grid">
+      <div class="stat-card"><span class="stat-icon">♥</span><div><small>Blood type</small><strong id="bloodTypeStat">—</strong></div></div>
+      <div class="stat-card"><span class="stat-icon">◉</span><div><small>Availability</small><strong id="availabilityStat">—</strong></div></div>
+      <div class="stat-card"><span class="stat-icon">▤</span><div><small>Completed donations</small><strong id="completedStat">0</strong></div></div>
+      <div class="stat-card"><span class="stat-icon">◷</span><div><small>Scheduled donations</small><strong id="scheduledStat">0</strong></div></div>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel" id="availability">
+        <div class="panel-head"><div><h2>Donor availability</h2><p>Update your current willingness to be contacted.</p></div></div>
+        <form id="availabilityForm">
+          <div class="field"><label for="availabilitySelect">Current availability</label><select id="availabilitySelect" name="status" required><option value="available">Available for coordination</option><option value="temporarily_unavailable">Temporarily unavailable</option><option value="unavailable">Unavailable</option></select></div>
+          <div class="field"><label for="availabilityNote">Optional note</label><input id="availabilityNote" name="note" maxlength="255" placeholder="Add a short note for authorized personnel"></div>
+          <button class="button button-red button-sm" type="submit">Save availability</button>
+        </form>
+        <p class="form-note">Availability is not confirmation of medical eligibility. Screening and eligibility decisions remain with qualified medical personnel.</p>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Profile summary</h2><p>Your registered information.</p></div></div>
+        <div class="notice-card"><b id="profileName">—</b><p id="profileEmail">—</p><p id="profileLocation">—</p><p id="profileBloodType">Blood type: —</p></div>
+      </section>
+    </div>
+
+    <section class="panel" id="my-profile">
+      <div class="panel-head"><div><h2>Personal information</h2><p>Keep your phone number and location details up to date.</p></div></div>
+      <form id="profileForm" class="form-panel">
+        <div class="form-grid">
+          <div class="field"><label for="fullName">Full name</label><input id="fullName" name="full_name" required maxlength="150"></div>
+          <div class="field"><label for="phone">Contact number</label><input id="phone" name="phone" required maxlength="30"></div>
+          <div class="field full"><label for="address">Address</label><input id="address" name="address" required maxlength="255"></div>
+          <div class="field"><label for="municipality">Municipality</label><input id="municipality" name="municipality" required maxlength="100"></div>
+          <div class="field"><label for="province">Province</label><input id="province" name="province" value="Occidental Mindoro" required maxlength="100"></div>
+          <div class="field full"><button class="button button-red button-sm" type="submit">Save profile changes</button></div>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" id="history">
+      <div class="panel-head"><div><h2>Donation history</h2><p>Only donation records entered by an administrator appear here.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>DATE</th><th>FACILITY</th><th>UNITS</th><th>STATUS</th><th>NOTES</th></tr></thead><tbody id="historyRows"><tr><td colspan="5" class="empty-cell">Loading records…</td></tr></tbody></table></div>
+    </section>
+
+    <section class="panel" id="notifications">
+      <div class="panel-head"><div><h2>Notifications</h2><p>Recent updates about your account.</p></div></div>
+      <div id="notificationList"><p class="muted">Loading notifications…</p></div>
+    </section>
+    <footer class="page-footer">© BloodLink · Donor Portal</footer>
+  </main>
+</div>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/donor.js"></script>
+</body>
+</html>
