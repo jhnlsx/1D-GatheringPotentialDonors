@@ -28,6 +28,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'profile') {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'history') {
+    // Create one database notification for each scheduled donation occurring within the next 3 days.
+    $upcoming = $pdo->prepare(
+        "SELECT id, donation_date, facility_name
+         FROM donation_records
+         WHERE donor_id = ? AND status = 'scheduled'
+           AND donation_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 3 DAY)"
+    );
+    $upcoming->execute([$donorId]);
+    foreach ($upcoming->fetchAll() as $reminder) {
+        $needle = '%#' . $reminder['id'] . '%';
+        $exists = $pdo->prepare(
+            "SELECT id FROM notifications
+             WHERE recipient_type = 'user' AND recipient_id = ?
+               AND title = 'Upcoming donation reminder' AND message LIKE ?
+             LIMIT 1"
+        );
+        $exists->execute([$account['account_id'], $needle]);
+        if (!$exists->fetchColumn()) {
+            create_notification(
+                $pdo,
+                'user',
+                $account['account_id'],
+                'Upcoming donation reminder',
+                'Your scheduled donation record #' . $reminder['id'] . ' is dated ' .
+                $reminder['donation_date'] . ' at ' . $reminder['facility_name'] . '. Please confirm details with the authorized facility.'
+            );
+        }
+    }
     $stmt = $pdo->prepare(
         "SELECT id, donation_date, units_collected, facility_name, status, notes
          FROM donation_records WHERE donor_id = ?
@@ -94,6 +122,55 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'availability') {
 
     record_activity($pdo, 'user', $account['account_id'], 'donor_availability_updated', 'donor', $donorId, $status);
     json_response(['success' => true, 'message' => 'Your availability has been updated.']);
+}
+
+
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'schedule-requests') {
+    $stmt = $pdo->prepare(
+        "SELECT id, preferred_date, preferred_facility, message, status,
+                created_at, reviewed_at
+         FROM donor_schedule_requests
+         WHERE donor_id = ?
+         ORDER BY created_at DESC, id DESC"
+    );
+    $stmt->execute([$donorId]);
+    json_response(['success' => true, 'schedule_requests' => $stmt->fetchAll()]);
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'schedule-request') {
+    require_csrf();
+    $data = request_data();
+    $date = trim((string)($data['preferred_date'] ?? ''));
+    $facility = trim((string)($data['preferred_facility'] ?? ''));
+    $message = trim((string)($data['message'] ?? ''));
+    $dateObject = DateTime::createFromFormat('Y-m-d', $date);
+
+    if (!$dateObject || $dateObject->format('Y-m-d') !== $date ||
+        $date < date('Y-m-d') || $date > date('Y-m-d', strtotime('+1 year')) ||
+        $facility === '' || mb_strlen($facility) > 180 || mb_strlen($message) > 1000) {
+        json_response(['success' => false, 'message' => 'Choose a valid future date and enter a facility name.'], 422);
+    }
+
+    $stmt = $pdo->prepare(
+        "INSERT INTO donor_schedule_requests (donor_id, preferred_date, preferred_facility, message)
+         VALUES (?, ?, ?, ?)"
+    );
+    $stmt->execute([$donorId, $date, $facility, $message !== '' ? $message : null]);
+    $scheduleId = (int)$pdo->lastInsertId();
+
+    $admins = $pdo->query("SELECT id FROM administrators WHERE status = 'active'")->fetchAll(PDO::FETCH_COLUMN);
+    foreach ($admins as $adminId) {
+        create_notification(
+            $pdo,
+            'admin',
+            (int)$adminId,
+            'New donor schedule request',
+            $account['full_name'] . ' submitted donor schedule request #' . $scheduleId . '.'
+        );
+    }
+
+    record_activity($pdo, 'user', $account['account_id'], 'donor_schedule_requested', 'donor_schedule_request', $scheduleId);
+    json_response(['success' => true, 'message' => 'Your schedule request has been submitted for administrator review.'], 201);
 }
 
 json_response(['success' => false, 'message' => 'Unknown donor action.'], 404);
