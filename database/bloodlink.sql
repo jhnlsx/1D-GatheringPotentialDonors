@@ -104,6 +104,23 @@ CREATE TABLE IF NOT EXISTS donation_records (
   INDEX idx_donations_status (status)
 ) ENGINE=InnoDB;
 
+CREATE TABLE IF NOT EXISTS donor_schedule_requests (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  donor_id BIGINT UNSIGNED NOT NULL,
+  preferred_date DATE NOT NULL,
+  preferred_facility VARCHAR(180) NOT NULL,
+  message VARCHAR(1000) NULL,
+  status ENUM('pending','approved','declined','cancelled') NOT NULL DEFAULT 'pending',
+  reviewed_by_admin_id BIGINT UNSIGNED NULL,
+  reviewed_at DATETIME NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_schedule_donor FOREIGN KEY (donor_id) REFERENCES donors(id) ON DELETE RESTRICT,
+  CONSTRAINT fk_schedule_admin FOREIGN KEY (reviewed_by_admin_id) REFERENCES administrators(id) ON DELETE SET NULL,
+  INDEX idx_schedule_status_date (status, preferred_date),
+  INDEX idx_schedule_donor_date (donor_id, preferred_date)
+) ENGINE=InnoDB;
+
 CREATE TABLE IF NOT EXISTS notifications (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   recipient_type ENUM('user','admin') NOT NULL,
