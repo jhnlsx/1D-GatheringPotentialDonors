@@ -37,6 +37,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     rows.innerHTML = data.records.map(r => '<tr><td>' + BL.formatDate(r.donation_date) + '</td><td>' + BL.escapeHtml(r.facility_name) + '</td><td>' + r.units_collected + '</td><td><span class="status-pill ' + BL.escapeHtml(r.status) + '">' + BL.escapeHtml(r.status) + '</span></td><td>' + BL.escapeHtml(r.notes || '—') + '</td></tr>').join('');
   }
 
+  async function loadScheduleRequests() {
+    const data = await BL.api('donor.php?action=schedule-requests');
+    const rows = $('scheduleRequestRows');
+    if (!data.schedule_requests.length) {
+      rows.innerHTML = '<tr><td colspan="5" class="empty-cell">You have not submitted any schedule requests.</td></tr>';
+      return;
+    }
+    rows.innerHTML = data.schedule_requests.map(r => '<tr><td>' + BL.formatDate(r.created_at) + '</td><td>' + BL.formatDate(r.preferred_date) + '</td><td>' + BL.escapeHtml(r.preferred_facility) + '</td><td>' + BL.escapeHtml(r.message || '—') + '</td><td><span class="status-pill ' + BL.escapeHtml(r.status) + '">' + BL.escapeHtml(r.status) + '</span></td></tr>').join('');
+  }
+
   async function loadNotifications() {
     const data = await BL.api('notifications.php');
     if (!data.notifications.length) {
@@ -72,6 +82,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     finally { button.disabled = false; }
   });
 
+  $('scheduleRequestForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const button = form.querySelector('[type="submit"]');
+    button.disabled = true;
+    try {
+      const values = Object.fromEntries(new FormData(form).entries());
+      const result = await BL.api('donor.php?action=schedule-request', {method:'POST',body:values});
+      BL.toast(result.message);
+      form.reset();
+      await loadScheduleRequests();
+      await loadNotifications();
+    } catch (error) { BL.toast(error.message,'error'); }
+    finally { button.disabled = false; }
+  });
+
   $('donorPasswordForm').addEventListener('submit', async event => {
     event.preventDefault();
     const form = event.currentTarget;
@@ -95,7 +121,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch (error) { BL.toast(error.message,'error'); }
   });
 
-  try { await Promise.all([loadProfile(),loadHistory(),loadNotifications()]); }
+  try { await Promise.all([loadProfile(),loadHistory(),loadScheduleRequests()]); await loadNotifications(); }
   catch (error) { BL.toast(error.message,'error'); }
 
   // Refresh profile, history and notifications while the donor portal is open.
@@ -103,6 +129,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!document.hidden) {
       loadProfile().catch(() => {});
       loadHistory().catch(() => {});
+      loadScheduleRequests().catch(() => {});
       loadNotifications().catch(() => {});
     }
   }, 30000);
