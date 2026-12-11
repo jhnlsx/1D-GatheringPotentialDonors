@@ -20,6 +20,7 @@
       <a href="#notifications"><span class="nav-icon">✉</span> Notifications</a>
       <a href="#reports"><span class="nav-icon">▥</span> Reports</a>
       <a href="#activity"><span class="nav-icon">◷</span> Activity logs</a>
+      <a href="#admin-settings"><span class="nav-icon">⚙</span> Account settings</a>
     </nav>
     <div class="sidebar-bottom"><button type="button" data-logout>↪ Log out</button></div>
   </aside>
@@ -84,6 +85,12 @@
 
     <section class="panel" id="notifications"><div class="panel-head"><div><h2>Administrator notifications</h2><p>System-generated notifications for your account.</p></div></div><div id="notificationList"><p class="muted">Loading notifications…</p></div></section>
 
+
+    <section class="panel" id="donation-history">
+      <div class="panel-head"><div><h2>Donation records</h2><p>Latest donation entries maintained by administrators.</p></div><button class="action-button" id="refreshDonations" type="button">↻ Refresh</button></div>
+      <div class="table-wrap"><table><thead><tr><th>DATE</th><th>DONOR</th><th>BLOOD TYPE</th><th>UNITS</th><th>FACILITY</th><th>STATUS</th><th>RECORDED BY</th></tr></thead><tbody id="donationRows"><tr><td colspan="7" class="empty-cell">Loading donation records…</td></tr></tbody></table></div>
+    </section>
+
     <section class="panel" id="reports">
       <div class="panel-head"><div><h2>Reports and exports</h2><p>Download summaries generated from the current database records.</p></div></div>
       <div class="button-row">
@@ -97,6 +104,27 @@
       <div class="panel-head"><div><h2>Recent activity logs</h2><p>Administrative and account activity recorded by BloodLink.</p></div><button class="action-button" id="refreshActivity" type="button">↻ Refresh</button></div>
       <div class="table-wrap"><table><thead><tr><th>DATE</th><th>ACTOR</th><th>ACCOUNT ID</th><th>ACTION</th><th>RECORD</th><th>DETAILS</th></tr></thead><tbody id="activityRows"><tr><td colspan="6" class="empty-cell">Loading activity logs…</td></tr></tbody></table></div>
     </section>
+
+    <section class="panel" id="admin-settings">
+      <div class="panel-head"><div><h2>Administrator account settings</h2><p>Update the administrator profile and password.</p></div></div>
+      <form id="adminProfileForm" class="form-panel">
+        <div class="form-grid">
+          <div class="field"><label for="adminFullName">Full name</label><input id="adminFullName" name="full_name" required maxlength="150"></div>
+          <div class="field"><label for="adminEmail">Email address</label><input id="adminEmail" name="email" type="email" required maxlength="190"></div>
+          <div class="field full"><button class="button button-red button-sm" type="submit">Save profile</button></div>
+        </div>
+      </form>
+      <div class="divider"></div>
+      <form id="adminPasswordForm" class="form-panel">
+        <div class="form-grid">
+          <div class="field"><label for="adminCurrentPassword">Current password</label><input id="adminCurrentPassword" name="current_password" type="password" autocomplete="current-password" required></div>
+          <div class="field"><label for="adminNewPassword">New password (10+ characters)</label><input id="adminNewPassword" name="new_password" type="password" minlength="10" autocomplete="new-password" required></div>
+          <div class="field"><label for="adminConfirmPassword">Confirm new password</label><input id="adminConfirmPassword" name="confirm_password" type="password" minlength="10" autocomplete="new-password" required></div>
+          <div class="field"><button class="button button-red button-sm" type="submit">Change password</button></div>
+        </div>
+      </form>
+    </section>
+
     <footer class="page-footer">© BloodLink · Administrator Portal</footer>
   </main>
 </div>
