@@ -18,6 +18,8 @@
       <a href="#requests"><span class="nav-icon">▤</span> Blood requests</a>
       <a href="#donations"><span class="nav-icon">♥</span> Donation records</a>
       <a href="#notifications"><span class="nav-icon">✉</span> Notifications</a>
+      <a href="#reports"><span class="nav-icon">▥</span> Reports</a>
+      <a href="#activity"><span class="nav-icon">◷</span> Activity logs</a>
     </nav>
     <div class="sidebar-bottom"><button type="button" data-logout>↪ Log out</button></div>
   </aside>
@@ -58,6 +60,13 @@
       <div class="table-wrap"><table><thead><tr><th>REQUEST</th><th>PATIENT</th><th>TYPE</th><th>UNITS</th><th>HOSPITAL</th><th>URGENCY</th><th>STATUS</th><th>UPDATE STATUS</th></tr></thead><tbody id="adminRequestRows"><tr><td colspan="8" class="empty-cell">Loading blood requests…</td></tr></tbody></table></div>
     </section>
 
+
+    <section class="panel hidden" id="matchingPanel">
+      <div class="panel-head"><div><h2>Potential donor coordination list</h2><p id="matchingSummary">Preliminary records for administrator review.</p></div><button class="action-button" id="closeMatching" type="button">Close</button></div>
+      <div class="notice-card"><b>Medical confirmation required</b><p>These are potential records identified by the recorded blood type and municipality only. This is not a compatibility determination. Qualified medical personnel must confirm compatibility, donor eligibility, screening, and collection.</p></div>
+      <div class="table-wrap section-spacer"><table><thead><tr><th>DONOR</th><th>CONTACT</th><th>RECORDED BLOOD TYPE</th><th>MUNICIPALITY</th><th>AVAILABILITY</th><th>LAST CONFIRMED</th></tr></thead><tbody id="matchingRows"><tr><td colspan="6" class="empty-cell">Choose a request to find potential donor records.</td></tr></tbody></table></div>
+    </section>
+
     <section class="panel" id="donations">
       <div class="panel-head"><div><h2>Record a donation</h2><p>Only enter donation details confirmed by authorized blood service personnel.</p></div></div>
       <form id="donationForm" class="form-panel">
@@ -74,6 +83,20 @@
     </section>
 
     <section class="panel" id="notifications"><div class="panel-head"><div><h2>Administrator notifications</h2><p>System-generated notifications for your account.</p></div></div><div id="notificationList"><p class="muted">Loading notifications…</p></div></section>
+
+    <section class="panel" id="reports">
+      <div class="panel-head"><div><h2>Reports and exports</h2><p>Download summaries generated from the current database records.</p></div></div>
+      <div class="button-row">
+        <a class="button button-red button-sm" href="../php/api/reports.php?action=requests">Export request report (CSV)</a>
+        <a class="button button-quiet button-sm" href="../php/api/reports.php?action=donors">Export donor summary (CSV)</a>
+      </div>
+      <p class="form-note section-spacer">Reports contain operational summaries. Keep exported donor and request information secure and share it only with authorized personnel.</p>
+    </section>
+
+    <section class="panel" id="activity">
+      <div class="panel-head"><div><h2>Recent activity logs</h2><p>Administrative and account activity recorded by BloodLink.</p></div><button class="action-button" id="refreshActivity" type="button">↻ Refresh</button></div>
+      <div class="table-wrap"><table><thead><tr><th>DATE</th><th>ACTOR</th><th>ACCOUNT ID</th><th>ACTION</th><th>RECORD</th><th>DETAILS</th></tr></thead><tbody id="activityRows"><tr><td colspan="6" class="empty-cell">Loading activity logs…</td></tr></tbody></table></div>
+    </section>
     <footer class="page-footer">© BloodLink · Administrator Portal</footer>
   </main>
 </div>
