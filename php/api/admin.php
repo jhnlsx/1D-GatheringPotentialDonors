@@ -248,6 +248,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'record-donation') {
         json_response(['success' => false, 'message' => 'Donor not found.'], 404);
     }
 
+    if ($requestId !== null) {
+        if ($requestId === false) {
+            json_response(['success' => false, 'message' => 'Invalid related blood request ID.'], 422);
+        }
+        $requestCheck = $pdo->prepare("SELECT id FROM blood_requests WHERE id = ?");
+        $requestCheck->execute([$requestId]);
+        if (!$requestCheck->fetchColumn()) {
+            json_response(['success' => false, 'message' => 'Related blood request was not found.'], 404);
+        }
+    }
+
     $stmt = $pdo->prepare(
         "INSERT INTO donation_records
          (donor_id, blood_request_id, recorded_by_admin_id, donation_date,
