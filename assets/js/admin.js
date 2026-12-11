@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       $('donorRows').innerHTML = '<tr><td colspan="7" class="empty-cell">No donor records match your filters.</td></tr>';
       return;
     }
-    $('donorRows').innerHTML = d.donors.map(x => '<tr><td>' + BL.escapeHtml(x.full_name) + '</td><td>' + BL.escapeHtml(x.email) + '</td><td>' + BL.escapeHtml(x.phone) + '</td><td>' + BL.escapeHtml(x.blood_type) + '</td><td>' + BL.escapeHtml(x.municipality) + ', ' + BL.escapeHtml(x.province) + '</td><td><span class="status-pill ' + BL.escapeHtml(x.availability) + '">' + BL.escapeHtml(x.availability.replaceAll('_',' ')) + '</span></td><td><select class="availability-edit" data-id="' + x.donor_id + '" aria-label="Set donor availability"><option value="available" ' + (x.availability==='available'?'selected':'') + '>Available</option><option value="temporarily_unavailable" ' + (x.availability==='temporarily_unavailable'?'selected':'') + '>Temporary</option><option value="unavailable" ' + (x.availability==='unavailable'?'selected':'') + '>Unavailable</option></select> <button class="action-button save-donor-status" data-id="' + x.donor_id + '" type="button">Save</button></td></tr>').join('');
+    $('donorRows').innerHTML = d.donors.map(x => '<tr><td>' + BL.escapeHtml(x.full_name) + '</td><td>' + BL.escapeHtml(x.email) + '</td><td>' + BL.escapeHtml(x.phone) + '</td><td>' + BL.escapeHtml(x.blood_type) + '</td><td>' + BL.escapeHtml(x.municipality) + ', ' + BL.escapeHtml(x.province) + '</td><td><span class="status-pill ' + BL.escapeHtml(x.availability) + '">' + BL.escapeHtml(x.availability.replaceAll('_',' ')) + '</span></td><td><select class="availability-edit" data-id="' + x.donor_id + '" aria-label="Set donor availability"><option value="available" ' + (x.availability==='available'?'selected':'') + '>Available</option><option value="temporarily_unavailable" ' + (x.availability==='temporarily_unavailable'?'selected':'') + '>Temporary</option><option value="unavailable" ' + (x.availability==='unavailable'?'selected':'') + '>Unavailable</option></select> <button class="action-button save-donor-status" data-id="' + x.donor_id + '" type="button">Save</button> <button class="action-button find-matches" data-id="' + x.id + '" type="button">Find potential donors</button></td></tr>').join('');
   }
 
   async function loadUsers() {
@@ -48,6 +48,27 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
     $('adminRequestRows').innerHTML = d.requests.map(x => '<tr><td>#' + x.id + '</td><td>' + BL.escapeHtml(x.patient_name) + '<small style="display:block;color:#888">' + BL.escapeHtml(x.requester_name) + '</small></td><td>' + BL.escapeHtml(x.blood_type) + '</td><td>' + x.units_requested + '</td><td>' + BL.escapeHtml(x.hospital_name) + '</td><td>' + BL.escapeHtml(x.urgency) + '</td><td><span class="status-pill ' + BL.escapeHtml(x.status) + '">' + BL.escapeHtml(x.status.replaceAll('_',' ')) + '</span></td><td><select class="request-status" data-id="' + x.id + '" aria-label="Update request status"><option value="under_review" ' + (x.status==='under_review'?'selected':'') + '>Under review</option><option value="coordinating" ' + (x.status==='coordinating'?'selected':'') + '>Coordinating</option><option value="fulfilled" ' + (x.status==='fulfilled'?'selected':'') + '>Fulfilled</option><option value="rejected" ' + (x.status==='rejected'?'selected':'') + '>Rejected</option><option value="cancelled" ' + (x.status==='cancelled'?'selected':'') + '>Cancelled</option></select> <button class="action-button save-request-status" data-id="' + x.id + '" type="button">Save</button></td></tr>').join('');
+  }
+
+  async function loadActivity() {
+    const data = await BL.api('activity.php');
+    if (!data.logs.length) {
+      $('activityRows').innerHTML = '<tr><td colspan="6" class="empty-cell">No activity has been recorded yet.</td></tr>';
+      return;
+    }
+    $('activityRows').innerHTML = data.logs.map(log => '<tr><td>' + BL.formatDate(log.created_at) + '</td><td>' + BL.escapeHtml(log.actor_type) + '</td><td>' + (log.actor_id || '—') + '</td><td>' + BL.escapeHtml(log.action) + '</td><td>' + BL.escapeHtml((log.entity_type || '—') + (log.entity_id ? ' #' + log.entity_id : '')) + '</td><td>' + BL.escapeHtml(log.description || '—') + '</td></tr>').join('');
+  }
+
+  async function loadPotentialDonors(requestId) {
+    const data = await BL.api('matching.php?request_id=' + encodeURIComponent(requestId));
+    $('matchingSummary').textContent = 'Request #' + data.request.id + ' · ' + data.request.blood_type + ' · ' + data.request.municipality + ' · ' + data.matching_potential_donors.length + ' potential record(s)';
+    if (!data.matching_potential_donors.length) {
+      $('matchingRows').innerHTML = '<tr><td colspan="6" class="empty-cell">No available potential donor records match these recorded fields.</td></tr>';
+    } else {
+      $('matchingRows').innerHTML = data.matching_potential_donors.map(d => '<tr><td>' + BL.escapeHtml(d.full_name) + '</td><td>' + BL.escapeHtml(d.phone) + '</td><td>' + BL.escapeHtml(d.blood_type) + '</td><td>' + BL.escapeHtml(d.municipality) + ', ' + BL.escapeHtml(d.province) + '</td><td><span class="status-pill available">Available</span></td><td>' + BL.formatDate(d.last_confirmed_at) + '</td></tr>').join('');
+    }
+    $('matchingPanel').classList.remove('hidden');
+    $('matchingPanel').scrollIntoView({behavior:'smooth',block:'start'});
   }
 
   async function loadNotifications() {
@@ -79,12 +100,21 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   $('adminRequestRows').addEventListener('click',async event=>{
+    const matchButton = event.target.closest('.find-matches');
+    if (matchButton) {
+      try { await loadPotentialDonors(Number(matchButton.dataset.id)); }
+      catch (e) { BL.toast(e.message,'error'); }
+      return;
+    }
     const button=event.target.closest('.save-request-status');if(!button)return;
     const select=document.querySelector('.request-status[data-id="' + button.dataset.id + '"]');
     if(!window.confirm('Save the new status for this blood request?'))return;
     try{const d=await BL.api('admin.php?action=request-status',{method:'POST',body:{request_id:Number(button.dataset.id),status:select.value}});BL.toast(d.message);await Promise.all([loadRequests(),loadDashboard()]);}
     catch(e){BL.toast(e.message,'error');}
   });
+
+  $('closeMatching').addEventListener('click',()=>$('matchingPanel').classList.add('hidden'));
+  $('refreshActivity').addEventListener('click',()=>loadActivity().catch(e=>BL.toast(e.message,'error')));
 
   $('donationForm').addEventListener('submit',async event=>{
     event.preventDefault();
@@ -101,6 +131,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     catch(e){BL.toast(e.message,'error');}
   });
 
-  try{await Promise.all([loadDashboard(),loadDonors(),loadUsers(),loadRequests(),loadNotifications()]);}
+  try{await Promise.all([loadDashboard(),loadDonors(),loadUsers(),loadRequests(),loadNotifications(),loadActivity()]);}
   catch(error){BL.toast(error.message,'error');}
+
+  // Database-backed dashboard refresh.
+  window.setInterval(() => {
+    if (!document.hidden) {
+      loadDashboard().catch(() => {});
+      loadRequests().catch(() => {});
+      loadNotifications().catch(() => {});
+      loadActivity().catch(() => {});
+    }
+  }, 30000);
 });
