@@ -41,9 +41,9 @@ if ($action === 'request') {
             $tokenHash = hash('sha256', $token);
             $insert = $pdo->prepare(
                 "INSERT INTO password_resets (account_type, account_id, token_hash, expires_at)
-                 VALUES (?, ?, ?, ?)"
+                 VALUES (?, ?, ?, DATE_ADD(NOW(), INTERVAL 30 MINUTE))"
             );
-            $insert->execute([$accountType, $account['id'], $tokenHash, $expiresAt]);
+            $insert->execute([$accountType, $account['id'], $tokenHash]);
 
             $appUrl = rtrim((string)(getenv('APP_URL') ?: ''), '/');
             $mailFrom = trim((string)(getenv('MAIL_FROM') ?: ''));
