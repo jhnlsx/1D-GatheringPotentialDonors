@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'dashboard') {
     $stats['total_donors'] = (int)$pdo->query("SELECT COUNT(*) FROM donors")->fetchColumn();
     $stats['total_users'] = (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role = 'user'")->fetchColumn();
     $stats['total_blood_requests'] = (int)$pdo->query("SELECT COUNT(*) FROM blood_requests")->fetchColumn();
-    $stats['available_donors'] = (int)$pdo->query("SELECT COUNT(*) FROM donor_availability WHERE status = 'available'")->fetchColumn();
+    $stats['available_donors'] = (int)$pdo->query("SELECT COUNT(*) FROM donor_availability a INNER JOIN donors d ON d.id = a.donor_id INNER JOIN users u ON u.id = d.user_id AND u.status = 'active' WHERE a.status = 'available'")->fetchColumn();
     $stats['pending_requests'] = (int)$pdo->query("SELECT COUNT(*) FROM blood_requests WHERE status = 'pending'")->fetchColumn();
     $stats['fulfilled_requests'] = (int)$pdo->query("SELECT COUNT(*) FROM blood_requests WHERE status = 'fulfilled'")->fetchColumn();
 
