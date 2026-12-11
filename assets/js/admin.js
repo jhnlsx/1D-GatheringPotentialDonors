@@ -1,0 +1,106 @@
+document.addEventListener('DOMContentLoaded', async () => {
+  const BL = window.BloodLink;
+  const $ = id => document.getElementById(id);
+  const account = await BL.requireRole('admin');
+  if (!account) return;
+  $('adminName').textContent = account.name;
+
+  async function loadDashboard() {
+    const d = await BL.api('admin.php?action=dashboard');
+    const s = d.stats;
+    $('totalDonors').textContent = s.total_donors;
+    $('totalUsers').textContent = s.total_users;
+    $('availableDonors').textContent = s.available_donors;
+    $('totalBloodRequests').textContent = s.total_blood_requests;
+    $('pendingCount').textContent = s.pending_requests;
+    $('fulfilledCount').textContent = s.fulfilled_requests;
+    const labels = ['A+','A-','B+','B-','AB+','AB-','O+','O-'];
+    const counts = Object.fromEntries(d.donors_by_blood_type.map(x=>[x.blood_type,Number(x.total)]));
+    const max = Math.max(1,...labels.map(x=>counts[x]||0));
+    $('bloodTypeChart').innerHTML = labels.map(label => '<div class="chart-bar"><b>' + (counts[label]||0) + '</b><i style="height:' + Math.max(3,((counts[label]||0)/max)*100) + '%"></i><small>' + label + '</small></div>').join('');
+  }
+
+  async function loadDonors() {
+    const params = new URLSearchParams({action:'donors',search:$('donorSearch').value,blood_type:$('donorBlood').value,availability:$('donorAvailability').value});
+    const d = await BL.api('admin.php?' + params.toString());
+    if (!d.donors.length) {
+      $('donorRows').innerHTML = '<tr><td colspan="7" class="empty-cell">No donor records match your filters.</td></tr>';
+      return;
+    }
+    $('donorRows').innerHTML = d.donors.map(x => '<tr><td>' + BL.escapeHtml(x.full_name) + '</td><td>' + BL.escapeHtml(x.email) + '</td><td>' + BL.escapeHtml(x.phone) + '</td><td>' + BL.escapeHtml(x.blood_type) + '</td><td>' + BL.escapeHtml(x.municipality) + ', ' + BL.escapeHtml(x.province) + '</td><td><span class="status-pill ' + BL.escapeHtml(x.availability) + '">' + BL.escapeHtml(x.availability.replaceAll('_',' ')) + '</span></td><td><select class="availability-edit" data-id="' + x.donor_id + '" aria-label="Set donor availability"><option value="available" ' + (x.availability==='available'?'selected':'') + '>Available</option><option value="temporarily_unavailable" ' + (x.availability==='temporarily_unavailable'?'selected':'') + '>Temporary</option><option value="unavailable" ' + (x.availability==='unavailable'?'selected':'') + '>Unavailable</option></select> <button class="action-button save-donor-status" data-id="' + x.donor_id + '" type="button">Save</button></td></tr>').join('');
+  }
+
+  async function loadUsers() {
+    const params = new URLSearchParams({action:'users',search:$('userSearch').value});
+    const d = await BL.api('admin.php?' + params.toString());
+    if (!d.users.length) {
+      $('userRows').innerHTML = '<tr><td colspan="6" class="empty-cell">No registered user accounts found.</td></tr>';
+      return;
+    }
+    $('userRows').innerHTML = d.users.map(x => '<tr><td>' + BL.escapeHtml(x.full_name) + '</td><td>' + BL.escapeHtml(x.email) + '</td><td>' + BL.escapeHtml(x.phone) + '</td><td><span class="status-pill ' + BL.escapeHtml(x.status) + '">' + BL.escapeHtml(x.status) + '</span></td><td>' + BL.formatDate(x.created_at) + '</td><td><button class="action-button toggle-user" data-id="' + x.id + '" data-status="' + (x.status==='active'?'suspended':'active') + '" type="button">' + (x.status==='active'?'Suspend':'Reactivate') + '</button></td></tr>').join('');
+  }
+
+  async function loadRequests() {
+    const params = new URLSearchParams({action:'requests',search:$('requestSearch').value,status:$('requestStatusFilter').value});
+    const d = await BL.api('admin.php?' + params.toString());
+    if (!d.requests.length) {
+      $('adminRequestRows').innerHTML = '<tr><td colspan="8" class="empty-cell">No blood requests match your filters.</td></tr>';
+      return;
+    }
+    $('adminRequestRows').innerHTML = d.requests.map(x => '<tr><td>#' + x.id + '</td><td>' + BL.escapeHtml(x.patient_name) + '<small style="display:block;color:#888">' + BL.escapeHtml(x.requester_name) + '</small></td><td>' + BL.escapeHtml(x.blood_type) + '</td><td>' + x.units_requested + '</td><td>' + BL.escapeHtml(x.hospital_name) + '</td><td>' + BL.escapeHtml(x.urgency) + '</td><td><span class="status-pill ' + BL.escapeHtml(x.status) + '">' + BL.escapeHtml(x.status.replaceAll('_',' ')) + '</span></td><td><select class="request-status" data-id="' + x.id + '" aria-label="Update request status"><option value="under_review" ' + (x.status==='under_review'?'selected':'') + '>Under review</option><option value="coordinating" ' + (x.status==='coordinating'?'selected':'') + '>Coordinating</option><option value="fulfilled" ' + (x.status==='fulfilled'?'selected':'') + '>Fulfilled</option><option value="rejected" ' + (x.status==='rejected'?'selected':'') + '>Rejected</option><option value="cancelled" ' + (x.status==='cancelled'?'selected':'') + '>Cancelled</option></select> <button class="action-button save-request-status" data-id="' + x.id + '" type="button">Save</button></td></tr>').join('');
+  }
+
+  async function loadNotifications() {
+    const d = await BL.api('notifications.php');
+    if (!d.notifications.length) {
+      $('notificationList').innerHTML = '<p class="muted">No administrator notifications.</p>';
+      return;
+    }
+    $('notificationList').innerHTML = d.notifications.map(n => '<article class="notification-item ' + (n.is_read?'':'unread') + '"><span class="notification-dot"></span><div><b>' + BL.escapeHtml(n.title) + '</b><p>' + BL.escapeHtml(n.message) + '</p><small>' + BL.formatDate(n.created_at) + '</small>' + (n.is_read?'':'<button class="action-button mark-read" data-id="' + n.id + '" type="button">Mark as read</button>') + '</div></article>').join('');
+  }
+
+  $('refreshDashboard').addEventListener('click', async()=>{try{await loadDashboard();BL.toast('Dashboard refreshed.');}catch(e){BL.toast(e.message,'error');}});
+  $('searchDonors').addEventListener('click',()=>loadDonors().catch(e=>BL.toast(e.message,'error')));
+  $('searchUsers').addEventListener('click',()=>loadUsers().catch(e=>BL.toast(e.message,'error')));
+  $('searchRequests').addEventListener('click',()=>loadRequests().catch(e=>BL.toast(e.message,'error')));
+
+  $('donorRows').addEventListener('click',async event=>{
+    const button=event.target.closest('.save-donor-status'); if(!button)return;
+    const select=document.querySelector('.availability-edit[data-id="' + button.dataset.id + '"]');
+    try{const d=await BL.api('admin.php?action=donor-availability',{method:'POST',body:{donor_id:Number(button.dataset.id),status:select.value}});BL.toast(d.message);await Promise.all([loadDonors(),loadDashboard()]);}
+    catch(e){BL.toast(e.message,'error');}
+  });
+
+  $('userRows').addEventListener('click',async event=>{
+    const button=event.target.closest('.toggle-user');if(!button)return;
+    if(!window.confirm('Change this user account status?'))return;
+    try{const d=await BL.api('admin.php?action=user-status',{method:'POST',body:{user_id:Number(button.dataset.id),status:button.dataset.status}});BL.toast(d.message);await loadUsers();}
+    catch(e){BL.toast(e.message,'error');}
+  });
+
+  $('adminRequestRows').addEventListener('click',async event=>{
+    const button=event.target.closest('.save-request-status');if(!button)return;
+    const select=document.querySelector('.request-status[data-id="' + button.dataset.id + '"]');
+    if(!window.confirm('Save the new status for this blood request?'))return;
+    try{const d=await BL.api('admin.php?action=request-status',{method:'POST',body:{request_id:Number(button.dataset.id),status:select.value}});BL.toast(d.message);await Promise.all([loadRequests(),loadDashboard()]);}
+    catch(e){BL.toast(e.message,'error');}
+  });
+
+  $('donationForm').addEventListener('submit',async event=>{
+    event.preventDefault();
+    const form=event.currentTarget, button=form.querySelector('[type="submit"]');
+    button.disabled=true;
+    try{const values=Object.fromEntries(new FormData(form).entries());['donor_id','request_id','units_collected'].forEach(k=>{if(values[k]==='')delete values[k];else if(values[k]!==undefined)values[k]=Number(values[k]);});const d=await BL.api('admin.php?action=record-donation',{method:'POST',body:values});BL.toast(d.message);form.reset();}
+    catch(e){BL.toast(e.message,'error');}
+    finally{button.disabled=false;}
+  });
+
+  $('notificationList').addEventListener('click',async event=>{
+    const button=event.target.closest('.mark-read');if(!button)return;
+    try{await BL.api('notifications.php?action=read',{method:'POST',body:{id:button.dataset.id}});await loadNotifications();}
+    catch(e){BL.toast(e.message,'error');}
+  });
+
+  try{await Promise.all([loadDashboard(),loadDonors(),loadUsers(),loadRequests(),loadNotifications()]);}
+  catch(error){BL.toast(error.message,'error');}
+});
