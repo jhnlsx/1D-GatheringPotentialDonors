@@ -91,6 +91,9 @@
     if (logoutButton) { event.preventDefault(); logout(); }
   });
 
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+
   const mobileMenu = document.getElementById('mobileMenu');
   if (mobileMenu) mobileMenu.addEventListener('click', () => {
     document.getElementById('publicNav')?.classList.toggle('open');
