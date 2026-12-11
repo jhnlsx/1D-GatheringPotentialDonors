@@ -52,3 +52,22 @@ The server's PHP mail transport must also be configured and permitted by the hos
 - Keep database exports, account credentials, and private donor/patient data out of Git.
 - Review donor consent, privacy notices, retention, and authorized access before entering real information.
 - BloodLink's potential donor lookup is only a coordination aid. It does not determine blood compatibility or medical eligibility.
+
+  
+## Automated donor reminder task
+
+The application can create in-app reminders for scheduled donations due within the next three days. The donor portal also checks for reminders when it loads donation history.
+
+For reminders to be created even when donors are not logged in, schedule the CLI task to run daily.
+
+**Windows Task Scheduler / XAMPP**
+
+Program: C:\xampp\php\php.exe
+
+Arguments: C:\xampp\htdocs\bloodlink\php\tasks\process_donor_reminders.php
+
+Set the task to run once daily. On a Linux host, use the hosting control panel's cron feature if available:
+
+php /path/to/bloodlink/php/tasks/process_donor_reminders.php
+
+The task only creates in-app notifications; it does not send SMS or email reminders.
