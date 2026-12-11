@@ -308,4 +308,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'donations') {
     json_response(['success' => true, 'donations' => $stmt->fetchAll()]);
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && $action === 'schedule-requests') {
+    $stmt = $pdo->query(
+        "SELECT sr.id, sr.preferred_date, sr.preferred_facility, sr.message,
+                sr.status, sr.created_at, u.full_name AS donor_name,
+                u.email, u.phone, d.blood_type, d.municipality
+         FROM donor_schedule_requests sr
+         INNER JOIN donors d ON d.id = sr.donor_id
+         INNER JOIN users u ON u.id = d.user_id
+         ORDER BY sr.created_at DESC, sr.id DESC
+         LIMIT 100"
+    );
+    json_response(['success' => true, 'schedule_requests' => $stmt->fetchAll()]);
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'schedule-status') {
+    require_csrf();
+    $data = request_data();
+    $id = filter_var($data['schedule_request_id'] ?? null, FILTER_VALIDATE_INT);
+    $status = (string)($data['status'] ?? '');
+    if (!$id || !in_array($status, ['approved','declined','cancelled'], true)) {
+        json_response(['success' => false, 'message' => 'Invalid schedule request or status.'], 422);
+    }
+
+    $stmt = $pdo->prepare(
+        "SELECT u.id AS user_id
+         FROM donor_schedule_requests sr
+         INNER JOIN donors d ON d.id = sr.donor_id
+         INNER JOIN users u ON u.id = d.user_id
+         WHERE sr.id = ?"
+    );
+    $stmt->execute([$id]);
+    $donor = $stmt->fetch();
+    if (!$donor) {
+        json_response(['success' => false, 'message' => 'Schedule request not found.'], 404);
+    }
+
+    $stmt = $pdo->prepare(
+        "UPDATE donor_schedule_requests
+         SET status = ?, reviewed_by_admin_id = ?, reviewed_at = NOW()
+         WHERE id = ?"
+    );
+    $stmt->execute([$status, $admin['account_id'], $id]);
+
+    create_notification(
+        $pdo,
+        'user',
+        (int)$donor['user_id'],
+        'Donor schedule request updated',
+        'Your donor schedule request #' . $id . ' has been ' . $status . '.'
+    );
+    record_activity($pdo, 'admin', $admin['account_id'], 'donor_schedule_status_updated', 'donor_schedule_request', $id, $status);
+    json_response(['success' => true, 'message' => 'Donor schedule request updated.']);
+}
+
 json_response(['success' => false, 'message' => 'Unknown administrator action.'], 404);
