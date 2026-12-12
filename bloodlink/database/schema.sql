@@ -38,3 +38,13 @@ CREATE TABLE blood_requests (
 
 -- Register your account through the app, then promote it manually:
 -- UPDATE users SET role='admin' WHERE email='your-admin-email@example.com';
+
+CREATE TABLE donation_records (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  donor_user_id BIGINT UNSIGNED NOT NULL,
+  donation_date DATE NOT NULL,
+  collection_site VARCHAR(160) NULL,
+  notes TEXT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_donation_donor FOREIGN KEY(donor_user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
