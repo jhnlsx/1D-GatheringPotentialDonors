@@ -17,3 +17,20 @@ CREATE TABLE IF NOT EXISTS users (
 -- Create the first administrator manually after registration:
 -- UPDATE users SET role='admin' WHERE email='your-authorized-admin@email.com';
 -- Do not expose public administrator registration.
+CREATE TABLE IF NOT EXISTS blood_requests (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  requester_id BIGINT UNSIGNED NOT NULL,
+  patient_name VARCHAR(120) NOT NULL,
+  blood_type ENUM('A+','A-','B+','B-','AB+','AB-','O+','O-') NOT NULL,
+  units TINYINT UNSIGNED NOT NULL,
+  facility VARCHAR(180) NOT NULL,
+  contact VARCHAR(30) NOT NULL,
+  needed_date DATE NOT NULL,
+  urgency ENUM('Normal','Urgent','Emergency') NOT NULL DEFAULT 'Normal',
+  status ENUM('pending','reviewing','fulfilled','closed') NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_blood_requests_requester FOREIGN KEY (requester_id) REFERENCES users(id) ON DELETE CASCADE,
+  INDEX idx_blood_requests_status_date (status,needed_date),
+  INDEX idx_blood_requests_requester (requester_id)
+) ENGINE=InnoDB;
