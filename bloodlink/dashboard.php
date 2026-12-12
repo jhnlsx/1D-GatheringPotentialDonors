@@ -1,0 +1,19 @@
+<?php
+require_once __DIR__ . '/includes/bootstrap.php';
+$user = require_login();
+if ($user['role'] === 'admin') redirect('admin/dashboard.php');
+$pageTitle = 'Dashboard';
+$profile = null;
+if ($user['role'] === 'donor') {
+    $stmt = $pdo->prepare('SELECT blood_type,availability,last_donation_date FROM donor_profiles WHERE user_id=?');
+    $stmt->execute([$user['id']]); $profile = $stmt->fetch();
+}
+require __DIR__ . '/includes/header.php';
+?>
+<h1>Hello, <?= e($user['full_name']) ?></h1><p class="muted">Your BloodLink account overview.</p>
+<div class="grid">
+  <section class="card"><h2>Account</h2><p><?= e(ucfirst($user['role'])) ?></p><span class="status approved"><?= e($user['status']) ?></span></section>
+  <?php if($profile): ?><section class="card"><h2>Blood type</h2><strong style="font-size:30px"><?= e($profile['blood_type']) ?></strong></section><section class="card"><h2>Availability</h2><p><?= e(ucfirst($profile['availability'])) ?></p><a href="donor/profile.php">Update availability</a></section><?php else: ?><section class="card"><h2>My requests</h2><a href="patient/requests.php">View my blood requests</a></section><?php endif; ?>
+</div>
+<?php if($user['role']==='donor'): ?><section class="card"><h2>Donor information</h2><p class="muted">Keep your availability current. Eligibility for donation must always be assessed by qualified blood-service personnel.</p><a class="button" href="donor/profile.php">Manage donor profile</a></section><?php endif; ?>
+<?php require __DIR__ . '/includes/footer.php'; ?>
