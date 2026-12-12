@@ -1,0 +1,7 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__.'/includes/auth.php'; require_login();
+require_once __DIR__.'/includes/db.php';
+$stmt=$pdo->prepare('SELECT full_name,email,phone,role,created_at FROM users WHERE id=?');$stmt->execute([$_SESSION['user_id']]);$u=$stmt->fetch();
+if(!$u){http_response_code(404);exit('Account not found.');}
+?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My profile</title><link rel="stylesheet" href="assets/css/app.css"></head><body class="dashboard-wrap"><header class="dash-header"><a class="brand" href="dashboard.php"><span class="brand-mark">♥</span><span>Potential Blood<strong>Donor Gathering System</strong></span></a><a href="logout.php">Sign out</a></header><main class="dash-main"><section class="dash-panel"><span class="eyebrow">ACCOUNT PROFILE</span><h1><?= htmlspecialchars($u['full_name'],ENT_QUOTES,'UTF-8') ?></h1><p><b>Email:</b> <?= htmlspecialchars($u['email'],ENT_QUOTES,'UTF-8') ?></p><p><b>Contact:</b> <?= htmlspecialchars($u['phone'],ENT_QUOTES,'UTF-8') ?></p><p><b>Role:</b> <?= htmlspecialchars(ucfirst($u['role']),ENT_QUOTES,'UTF-8') ?></p><p><b>Registered:</b> <?= htmlspecialchars($u['created_at'],ENT_QUOTES,'UTF-8') ?></p><a class="button button-primary" href="dashboard.php">Back to dashboard</a></section></main></body></html>
