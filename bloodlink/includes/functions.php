@@ -26,7 +26,7 @@ function current_user(): ?array {
 }
 function require_login(): array {
     $user = current_user();
-    if (!$user) redirect('login.php');
+    if (!$user) redirect(APP_BASE_URL . '/login.php');
     return $user;
 }
 function require_role(string ...$roles): array {
