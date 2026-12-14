@@ -9,7 +9,7 @@
 2. Start Apache and MySQL in XAMPP.
 3. Open `http://localhost/phpmyadmin`.
 4. Import `bloodlink/database/schema.sql`.
-5. If this is an existing database created from an earlier schema, back it up first, then run `bloodlink/database/002_profile_and_audit_fields.sql` once in phpMyAdmin's SQL tab. Do not run this migration twice.
+5. Then run `bloodlink/database/002_profile_and_audit_fields.sql` once in phpMyAdmin's SQL tab. This adds profile and audit columns required by the patient profile and admin workflows. Back up an existing database first; do not run the migration twice.
 6. Check `bloodlink/config/database.php`. Default XAMPP values: host `127.0.0.1`, database `bloodlink`, user `root`, blank password. Change them to match your local MySQL setup.
 7. Open `http://localhost/1D-GatheringPotentialDonors/bloodlink/` (change the folder name to the actual folder inside htdocs).
 8. Register patient and donor test accounts.
