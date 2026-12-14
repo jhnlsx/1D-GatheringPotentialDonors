@@ -1,0 +1,440 @@
+
+/* =========================================
+   GPBD - DONOR SETTINGS CSS
+   Shared design with Donor Dashboard
+   ========================================= */
+
+/* SETTINGS CONTENT */
+
+.settings-wrapper {
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+    padding: 30px 35px;
+}
+
+.settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.settings-page-heading {
+    margin-bottom: 5px;
+}
+
+.settings-page-heading h1 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.settings-page-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* SETTINGS CARDS */
+
+.settings-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 0;
+    box-shadow: var(--shadow);
+}
+
+.settings-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.settings-card-header h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: var(--text);
+}
+
+.settings-card-header p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.settings-card-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 21px;
+}
+
+/* PROFILE HEADER */
+
+.settings-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 22px;
+    margin-bottom: 23px;
+    border-bottom: 1px solid var(--border);
+}
+
+.settings-avatar {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.settings-profile-header h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.settings-profile-header p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* FORM GRID */
+
+.settings-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+}
+
+.settings-form-group {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.settings-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.settings-form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.settings-form-group input,
+.settings-form-group select,
+.settings-form-group textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.settings-form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.settings-form-group input:focus,
+.settings-form-group select:focus,
+.settings-form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(180, 35, 44, 0.08);
+}
+
+.settings-form-group input::placeholder,
+.settings-form-group textarea::placeholder {
+    color: #aaa;
+}
+
+/* BUTTONS */
+
+.settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.settings-primary-button,
+.settings-secondary-button {
+    min-height: 42px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.settings-primary-button {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.settings-primary-button:hover {
+    background: var(--primary-dark);
+}
+
+.settings-secondary-button {
+    background: #eeeeee;
+    color: #555;
+}
+
+.settings-secondary-button:hover {
+    background: #e1e1e1;
+}
+
+/* FORM MESSAGES */
+
+.settings-message {
+    display: none;
+    padding: 12px 14px;
+    margin: 5px 0 15px;
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.settings-message.success {
+    display: block;
+    background: #eaf8f0;
+    border: 1px solid #c7ebd5;
+    color: #16834a;
+}
+
+.settings-message.error {
+    display: block;
+    background: var(--primary-light);
+    border: 1px solid #f3c8cb;
+    color: var(--primary-dark);
+}
+
+/* PASSWORD INFORMATION */
+
+.settings-help-text {
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* NOTIFICATION PREFERENCES */
+
+.settings-preference-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.settings-preference-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 19px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.settings-preference-item:first-child {
+    padding-top: 5px;
+}
+
+.settings-preference-item:last-child {
+    border-bottom: none;
+}
+
+.settings-preference-item h4 {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--text);
+}
+
+.settings-preference-item p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* TOGGLE SWITCH */
+
+.settings-switch {
+    position: relative;
+    display: inline-block;
+    width: 47px;
+    height: 26px;
+    min-width: 47px;
+}
+
+.settings-switch input {
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.settings-switch-slider {
+    position: absolute;
+    inset: 0;
+    border-radius: 30px;
+    background: #d5d5d5;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.settings-switch-slider::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 3px;
+    left: 3px;
+    border-radius: 50%;
+    background: white;
+    transition: 0.25s ease;
+}
+
+.settings-switch input:checked + .settings-switch-slider {
+    background: var(--primary);
+}
+
+.settings-switch input:checked + .settings-switch-slider::before {
+    transform: translateX(21px);
+}
+
+.settings-switch input:focus-visible + .settings-switch-slider {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* ACCOUNT INFORMATION */
+
+.settings-account-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.settings-account-field {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--white);
+}
+
+.settings-account-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.settings-account-field p {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* SECURITY NOTE */
+
+.settings-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #f5e4bb;
+    border-radius: 8px;
+    background: #fff8e9;
+    color: #725b2c;
+}
+
+.settings-note-icon {
+    font-size: 18px;
+}
+
+.settings-note p {
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 850px) {
+    .settings-wrapper {
+        padding: 25px 20px;
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 600px) {
+    .settings-wrapper {
+        padding: 20px 14px;
+    }
+
+    .settings-page-heading h1 {
+        font-size: 21px;
+    }
+
+    .settings-card {
+        padding: 19px;
+    }
+
+    .settings-form-grid,
+    .settings-account-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .settings-actions {
+        flex-direction: column-reverse;
+    }
+
+    .settings-primary-button,
+    .settings-secondary-button {
+        width: 100%;
+    }
+
+    .settings-preference-item {
+        gap: 12px;
+    }
+
+    .settings-profile-header {
+        gap: 12px;
+    }
+
+    .settings-avatar {
+        width: 55px;
+        height: 55px;
+        min-width: 55px;
+        font-size: 20px;
+    }
+}

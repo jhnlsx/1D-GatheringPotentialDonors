@@ -4,117 +4,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#b4232c">
 
     <title>About Us | GPBD</title>
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="about.css">
+    <script src="about.js" defer></script>
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
-    <header class="header">
-        <nav class="navbar container">
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+        <div class="nav-container">
 
             <a href="landingpage.html" class="logo">
                 <span class="logo-icon">+</span>
-                <span>GPBD<span class="logo-dot"></span></span>
+                <span>GPBD</span>
             </a>
 
-            <ul class="nav-links" id="navLinks">
-                <li><a href="landingpage.html">Home</a></li>
-                <li><a href="about.html" class="active">About Us</a></li>
-                <li><a href="index.html#how-it-works">How It Works</a></li>
-                <li><a href="index.html#donation">Blood Donation</a></li>
-            </ul>
-
-            <div class="nav-buttons">
-                <a href="auth/login.html" class="login-btn">Login</a>
-                <a href="auth/register.html" class="register-btn">Register</a>
-            </div>
+            <nav class="nav-links" id="navLinks">
+                <a href="landingpage.html">Home</a>
+                <a href="about.html" class="active">About Us</a>
+                <a href="login.html">Login</a>
+                <a href="register.html" class="nav-register">Register</a>
+            </nav>
 
             <button class="menu-toggle" id="menuToggle"
-                aria-label="Toggle navigation">☰</button>
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+                ☰
+            </button>
 
-        </nav>
+        </div>
     </header>
 
 
-    <!-- ABOUT HERO -->
+    <!-- HERO SECTION -->
     <section class="about-hero">
 
-        <div class="about-hero-overlay"></div>
+        <div class="hero-overlay"></div>
 
-        <div class="container about-hero-content">
+        <div class="hero-content">
+            <span class="hero-label">ABOUT OUR SYSTEM</span>
 
-            <span>GET TO KNOW US</span>
-
-            <h1>About <span>GPBD</span></h1>
+            <h1>Gathering Potential Blood Donors</h1>
 
             <p>
-                Connecting potential blood donors with patients in need
-                through a community built on care, compassion, and hope.
+                Connecting potential blood donors and blood requesters
+                through an organized and accessible donor gathering system.
             </p>
 
-            <div class="breadcrumb">
-                <a href="index.html">Home</a>
-                <span>/</span>
-                <span>About Us</span>
-            </div>
-
+            <a href="#about-system" class="hero-button">
+                Discover Our System
+            </a>
         </div>
 
     </section>
 
 
-    <!-- WHO WE ARE -->
-    <section class="about-intro section-padding">
+    <!-- ABOUT SYSTEM -->
+    <section class="about-section" id="about-system">
 
-        <div class="container about-grid">
+        <div class="section-container">
 
-            <div class="about-main-image">
-                <img
-                    src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=1000&q=85"
-                    alt="Blood donation awareness"
-                >
-
-                <div class="about-image-label">
-                    <span>♥</span>
-                    Connecting Lives Through Giving
-                </div>
+            <div class="section-heading">
+                <span class="section-label">WHO WE ARE</span>
+                <h2>About GPBD</h2>
             </div>
 
-            <div class="about-description">
+            <div class="about-content">
 
-                <span class="section-label">WHO WE ARE</span>
+                <div class="about-image">
+                    <img
+                        src="assets/images/blood-donation.jpg"
+                        alt="Blood donation activity">
+                </div>
 
-                <h2>
-                    A Community That<br>
-                    <span>Cares and Connects.</span>
-                </h2>
+                <div class="about-text">
+                    <h3>Making Blood Donor Coordination Easier</h3>
 
-                <p>
-                    Gathering Potential Blood Donors (GPBD) is a web-based
-                    platform designed to help connect potential blood donors
-                    with patients who need blood assistance.
-                </p>
+                    <p>
+                        The Gathering Potential Blood Donors (GPBD)
+                        is a proposed web-based system designed to help
+                        organize potential blood donor information and
+                        coordinate blood donation requests.
+                    </p>
 
-                <p>
-                    The platform aims to provide an organized and accessible
-                    way for users to find potential donor connections and
-                    communicate their blood donation needs.
-                </p>
+                    <p>
+                        The system aims to provide a convenient platform
+                        where potential donors can register their
+                        information and availability, while blood
+                        requesters can submit their blood needs.
+                    </p>
 
-                <p>
-                    Through technology and community participation, GPBD
-                    hopes to encourage awareness, cooperation, and support
-                    for people who need blood assistance.
-                </p>
+                    <p>
+                        Through an organized platform, GPBD seeks to
+                        support better communication and coordination
+                        among its users.
+                    </p>
+                </div>
 
             </div>
 
@@ -124,41 +113,39 @@
 
 
     <!-- MISSION AND VISION -->
-    <section class="mission-section section-padding">
+    <section class="mission-section">
 
-        <div class="container">
+        <div class="section-container">
 
             <div class="section-heading">
                 <span class="section-label">OUR PURPOSE</span>
                 <h2>Mission and Vision</h2>
-                <p>What guides our platform and the community we want to build.</p>
             </div>
 
-            <div class="mission-grid">
+            <div class="purpose-grid">
 
-                <div class="mission-card">
-                    <div class="mission-icon">🎯</div>
+                <div class="purpose-card">
+                    <div class="purpose-icon">♥</div>
 
                     <h3>Our Mission</h3>
 
                     <p>
-                        To provide an accessible and organized platform that
-                        connects potential blood donors with patients in need,
-                        while promoting awareness, cooperation, and community
-                        involvement in blood donation.
+                        To provide an organized and accessible platform
+                        for gathering potential blood donors and
+                        coordinating blood donation requests through
+                        reliable information management.
                     </p>
                 </div>
 
-                <div class="mission-card">
-                    <div class="mission-icon">🌍</div>
+                <div class="purpose-card">
+                    <div class="purpose-icon">◎</div>
 
                     <h3>Our Vision</h3>
 
                     <p>
-                        To become a reliable community-based platform where
-                        people can easily connect, support blood donation
-                        initiatives, and help build a more responsive
-                        community for those in need.
+                        To become a useful digital platform that supports
+                        an organized blood donor community and encourages
+                        participation in voluntary blood donation.
                     </p>
                 </div>
 
@@ -169,52 +156,56 @@
     </section>
 
 
-    <!-- CORE VALUES -->
-    <section class="values-section section-padding">
+    <!-- OBJECTIVES -->
+    <section class="objectives-section">
 
-        <div class="container">
+        <div class="section-container">
 
             <div class="section-heading">
-                <span class="section-label">WHAT WE BELIEVE IN</span>
-                <h2>Our Core Values</h2>
-                <p>The values that inspire our purpose and guide our community.</p>
+                <span class="section-label">WHAT WE AIM TO DO</span>
+                <h2>Our Objectives</h2>
+
+                <p>
+                    GPBD aims to improve the organization and coordination
+                    of potential blood donor information.
+                </p>
             </div>
 
-            <div class="values-grid">
+            <div class="objectives-grid">
 
-                <div class="value-card">
-                    <div class="value-icon">❤️</div>
-                    <h3>Compassion</h3>
+                <div class="objective-card">
+                    <span class="objective-number">01</span>
+                    <h3>Donor Registration</h3>
                     <p>
-                        Understanding the needs of others and showing genuine
-                        concern for people who need assistance.
+                        Provide a platform for potential donors to
+                        register their basic information.
                     </p>
                 </div>
 
-                <div class="value-card">
-                    <div class="value-icon">🤝</div>
-                    <h3>Community</h3>
+                <div class="objective-card">
+                    <span class="objective-number">02</span>
+                    <h3>Donor Availability</h3>
                     <p>
-                        Encouraging people to work together and support
-                        one another through meaningful connections.
+                        Allow registered donors to indicate and update
+                        their availability status.
                     </p>
                 </div>
 
-                <div class="value-card">
-                    <div class="value-icon">🔒</div>
-                    <h3>Responsibility</h3>
+                <div class="objective-card">
+                    <span class="objective-number">03</span>
+                    <h3>Blood Requests</h3>
                     <p>
-                        Promoting responsible information sharing and
-                        respectful communication among users.
+                        Allow blood requesters to submit and monitor
+                        their blood donation requests.
                     </p>
                 </div>
 
-                <div class="value-card">
-                    <div class="value-icon">🌟</div>
-                    <h3>Hope</h3>
+                <div class="objective-card">
+                    <span class="objective-number">04</span>
+                    <h3>Information Management</h3>
                     <p>
-                        Inspiring people to participate in efforts that
-                        may make a positive difference in someone's life.
+                        Help administrators organize donor information
+                        and manage submitted requests.
                     </p>
                 </div>
 
@@ -225,35 +216,70 @@
     </section>
 
 
-    <!-- OUR GOAL -->
-    <section class="about-goal">
+    <!-- HOW IT WORKS -->
+    <section class="process-section">
 
-        <div class="container goal-content">
+        <div class="section-container">
 
-            <div>
-                <span class="section-label">OUR GOAL</span>
-
-                <h2>
-                    Every Connection<br>
-                    Begins With <span>Care.</span>
-                </h2>
+            <div class="section-heading">
+                <span class="section-label">OUR PROCESS</span>
+                <h2>How GPBD Works</h2>
 
                 <p>
-                    We believe that technology can help bring people closer
-                    together. Through GPBD, we aim to make finding potential
-                    blood donor connections more organized and accessible.
+                    A simple overview of how users interact with the system.
                 </p>
-
-                <a href="auth/register.html" class="btn-primary">
-                    Be Part of GPBD →
-                </a>
             </div>
 
-            <div class="goal-symbol">
-                <span>+</span>
-                <p>CONNECTING DONORS.<br>SAVING LIVES.</p>
+            <div class="process-grid">
+
+                <div class="process-card">
+                    <div class="process-number">1</div>
+                    <h3>Create an Account</h3>
+                    <p>
+                        Donors and blood requesters register through
+                        their respective account types.
+                    </p>
+                </div>
+
+                <div class="process-card">
+                    <div class="process-number">2</div>
+                    <h3>Manage Information</h3>
+                    <p>
+                        Donors can manage their availability, while
+                        requesters can submit blood requests.
+                    </p>
+                </div>
+
+                <div class="process-card">
+                    <div class="process-number">3</div>
+                    <h3>Coordinate Requests</h3>
+                    <p>
+                        Administrators can review and manage submitted
+                        blood requests and available records.
+                    </p>
+                </div>
+
             </div>
 
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="about-cta">
+
+        <div class="cta-content">
+            <h2>Be Part of the Donor Community</h2>
+
+            <p>
+                Register with GPBD and help support an organized
+                blood donor coordination platform.
+            </p>
+
+            <a href="register.html" class="cta-button">
+                Create an Account
+            </a>
         </div>
 
     </section>
@@ -262,48 +288,34 @@
     <!-- FOOTER -->
     <footer class="footer">
 
-        <div class="container footer-content">
+        <div class="footer-container">
 
             <div class="footer-brand">
-
-                <a href="index.html" class="logo">
-                    <span class="logo-icon">+</span>
-                    <span>GPBD<span class="logo-dot"></span></span>
-                </a>
+                <h3><span>+</span> GPBD</h3>
 
                 <p>
-                    Connecting potential blood donors with patients in need.
-                    Together, we make a difference.
+                    Gathering Potential Blood Donors
                 </p>
-
             </div>
 
             <div class="footer-links">
-                <h3>Quick Links</h3>
-                <a href="index.html">Home</a>
+                <a href="landingpage.html">Home</a>
                 <a href="about.html">About Us</a>
-                <a href="index.html#how-it-works">How It Works</a>
-                <a href="index.html#donation">Blood Donation</a>
-            </div>
-
-            <div class="footer-links">
-                <h3>Account</h3>
-                <a href="auth/login.html">Login</a>
-                <a href="auth/register.html">Register</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
             </div>
 
         </div>
 
         <div class="footer-bottom">
             <p>
-                © <span id="year"></span> Gathering Potential Blood Donors.
+                © <span id="currentYear"></span>
+                GPBD - Gathering Potential Blood Donors.
                 All Rights Reserved.
             </p>
         </div>
 
     </footer>
-
-    <script src="js/script.js"></script>
 
 </body>
 </html>

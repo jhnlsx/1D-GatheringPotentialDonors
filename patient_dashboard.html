@@ -1,229 +1,230 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patient Dashboard | GPBD</title>
-
+    <title>GPBD | Patient Dashboard</title>
     <link rel="stylesheet" href="patient_dashboard.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <!-- HEADER -->
-    <header class="header">
-        <a href="index.html" class="logo">GPBD</a>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-        <div class="header-right">
-            <span class="panel-label">PATIENT PANEL</span>
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+        <div class="logo-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 21s-8-4.5-8-11a5 5 0 0 1 8-3.9A5 5 0 0 1 20 10c0 6.5-8 11-8 11Z"
+                    fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linejoin="round"/>
+                <path d="M7 13h3l2-4 2 6 2-3h1"
+                    fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <div class="logo-text">
+            <h2>GPBD</h2>
+            <span>PATIENT PORTAL</span>
+        </div>
+    </div>
 
-            <div class="header-avatar">P</div>
+    <p class="sidebar-label">MAIN MENU</p>
 
-            <div class="header-user">
-                <strong id="headerName">John Luis</strong>
+    <nav class="navigation">
+        <a href="#overview" class="nav-link active" data-section="overview">
+            <span class="nav-icon">▦</span><span>Dashboard</span>
+        </a>
+        <a href="#request" class="nav-link" data-section="request">
+            <span class="nav-icon">✚</span><span>Blood Request</span>
+        </a>
+        <a href="#my-requests" class="nav-link" data-section="my-requests">
+            <span class="nav-icon">▤</span><span>My Requests</span>
+        </a>
+        <a href="#settings" class="nav-link" data-section="settings">
+            <span class="nav-icon">⚙</span><span>Settings</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a href="#" class="nav-link logout-link" id="logoutButton">
+            <span class="nav-icon">↪</span><span>Logout</span>
+        </a>
+        <div class="sidebar-footer">
+            <div class="avatar" id="sidebarInitial">P</div>
+            <div>
+                <strong id="sidebarName">Patient</strong>
                 <small>Patient Account</small>
             </div>
         </div>
+    </div>
+</aside>
+
+<div class="main-area">
+    <header class="topbar">
+        <div class="topbar-left">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <div>
+                <h3 id="topbarTitle">Dashboard Overview</h3>
+                <p>Gathering Potential Blood Donors</p>
+            </div>
+        </div>
+        <div class="topbar-profile">
+            <div class="avatar" id="topbarInitial">P</div>
+            <span id="topbarName">Patient</span>
+        </div>
     </header>
 
-    <div class="dashboard-layout">
+    <main class="content">
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar" id="patientSidebar">
-
-            <div class="sidebar-profile">
-                <div class="profile-avatar">P</div>
-                <h3 id="sidebarName">John Luis</h3>
-                <p>Patient</p>
-                <span class="account-status">● Active Account</span>
-            </div>
-
-            <div class="menu-section">
-                <small class="menu-title">MAIN MENU</small>
-
-                <nav class="menu-links">
-                    <a href="#dashboard" class="menu-link active">
-                        <span>▦</span> Dashboard
-                    </a>
-
-                    <a href="blood_request.html" class="menu-link">
-                        <span>＋</span> New Blood Request
-                    </a>
-
-                    <a href="#request-history" class="menu-link">
-                        <span>▤</span> Request History
-                    </a>
-
-                    <a href="#donor-updates" class="menu-link">
-                        <span>♥</span> Donor Updates
-                    </a>
-
-                    <a href="#notifications" class="menu-link">
-                        <span>♧</span> Notifications
-                    </a>
-                </nav>
-            </div>
-
-            <div class="menu-section account-section">
-                <small class="menu-title">ACCOUNT</small>
-
-                <nav class="menu-links">
-                    <a href="#profile" class="menu-link">
-                        <span>♙</span> My Profile
-                    </a>
-
-                    <a href="#settings" class="menu-link">
-                        <span>⚙</span> Settings
-                    </a>
-
-                    <a href="index.html" class="menu-link logout">
-                        <span>⇥</span> Logout
-                    </a>
-                </nav>
-            </div>
-
-        </aside>
-
-        <!-- MAIN CONTENT -->
-        <main class="main-content" id="dashboard">
-
-            <div class="mobile-menu">
-                <button id="sidebarToggle">☰</button>
-                <span>Patient Dashboard</span>
-            </div>
-
-            <!-- PAGE HEADING -->
-            <section class="page-heading">
+        <!-- DASHBOARD OVERVIEW -->
+        <section class="dashboard-section active" id="overview">
+            <div class="welcome-banner">
                 <div>
-                    <span class="eyebrow">PATIENT DASHBOARD</span>
-                    <h1>Welcome back, <span id="welcomeName">John Luis</span>!</h1>
-                    <p>Here's an overview of your blood requests.</p>
+                    <p>WELCOME TO GPBD</p>
+                    <h1>Hello, <span id="welcomeName">Patient</span>!</h1>
+                    <span>Manage your blood requests and monitor their progress.</span>
                 </div>
+                <div class="welcome-icon">♥</div>
+            </div>
 
-                <div class="date-card">
-                    <small>Today</small>
-                    <strong id="currentDate">December 13, 2026</strong>
-                </div>
-            </section>
+            <div class="section-heading">
+                <h2>Dashboard Overview</h2>
+                <p>Summary of your blood request activities.</p>
+            </div>
 
-            <!-- STATISTICS -->
-            <section class="stats-grid">
-
+            <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-icon red-icon">▤</div>
-                    <p>Total Requests</p>
-                    <h2>3</h2>
-                    <small>Submitted blood requests</small>
+                    <div class="stat-icon red">✚</div>
+                    <div><p>Total Requests</p><h2 id="totalRequests">0</h2></div>
                 </div>
-
                 <div class="stat-card">
-                    <div class="stat-icon green-icon">♥</div>
-                    <p>Approved Requests</p>
-                    <h2>1</h2>
-                    <small>Requests approved</small>
+                    <div class="stat-icon orange">◷</div>
+                    <div><p>Pending Requests</p><h2 id="pendingRequests">0</h2></div>
                 </div>
-
                 <div class="stat-card">
-                    <div class="stat-icon blue-icon">＋</div>
-                    <p>Pending Requests</p>
-                    <h2>1</h2>
-                    <small>Awaiting review</small>
+                    <div class="stat-icon green">✓</div>
+                    <div><p>Approved Requests</p><h2 id="approvedRequests">0</h2></div>
                 </div>
-
                 <div class="stat-card">
-                    <div class="stat-icon orange-icon">▤</div>
-                    <p>Notifications</p>
-                    <h2>2</h2>
-                    <small>Recent updates</small>
+                    <div class="stat-icon blue">▣</div>
+                    <div><p>Completed Requests</p><h2 id="completedRequests">0</h2></div>
                 </div>
+            </div>
 
-            </section>
-
-            <!-- DASHBOARD PANELS -->
-            <section class="content-grid">
-
-                <!-- REQUEST OVERVIEW -->
-                <div class="content-panel">
-                    <div class="panel-heading">
-                        <div>
-                            <h3>Blood Request Overview</h3>
-                            <p>Summary of your submitted requests</p>
-                        </div>
-                        <span class="overview-label">Overview</span>
-                    </div>
-
-                    <div class="overview-grid">
-
-                        <div class="overview-box pending-box">
-                            <h2>1</h2>
-                            <span>Pending</span>
-                        </div>
-
-                        <div class="overview-box approved-box">
-                            <h2>1</h2>
-                            <span>Approved</span>
-                        </div>
-
-                        <div class="overview-box completed-box">
-                            <h2>1</h2>
-                            <span>Completed</span>
-                        </div>
-
-                    </div>
-
-                    <div class="reminder">
-                        Reminder: Displayed information is sample data for the prototype.
-                    </div>
-                </div>
-
-                <!-- RECENT UPDATES -->
-                <div class="content-panel" id="donor-updates">
-                    <div class="panel-heading">
-                        <div>
-                            <h3>Recent Updates</h3>
-                            <p>Latest updates about your requests</p>
-                        </div>
-                    </div>
-
-                    <div class="activity-list">
-
-                        <div class="activity-item">
-                            <span class="activity-dot red-dot"></span>
-                            <div>
-                                <strong>New blood request submitted</strong>
-                                <p>Your request has been received.</p>
-                            </div>
-                        </div>
-
-                        <div class="activity-item">
-                            <span class="activity-dot green-dot"></span>
-                            <div>
-                                <strong>Blood request approved</strong>
-                                <p>Your request GPBD-002 was approved.</p>
-                            </div>
-                        </div>
-
-                        <div class="activity-item">
-                            <span class="activity-dot blue-dot"></span>
-                            <div>
-                                <strong>Donor matching update</strong>
-                                <p>Your latest request is awaiting donor matching.</p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-            </section>
-
-            <!-- REQUEST HISTORY -->
-            <section class="content-panel history-panel" id="request-history">
-                <div class="panel-heading">
+            <div class="content-card">
+                <div class="card-heading">
                     <div>
-                        <h3>Recent Blood Requests</h3>
-                        <p>Review the status of your requests</p>
+                        <h2>Recent Blood Requests</h2>
+                        <p>Your latest submitted requests.</p>
                     </div>
+                    <button class="text-button" data-go="my-requests">View All</button>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Blood Type</th>
+                                <th>Units</th>
+                                <th>Date Needed</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentRequestsBody">
+                            <tr><td colspan="5" class="empty-state">No requests available.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOOD REQUEST FORM -->
+        <section class="dashboard-section" id="request">
+            <div class="page-heading">
+                <p class="eyebrow">PATIENT SERVICES</p>
+                <h1>Blood Request</h1>
+                <p>Submit your blood request using the form below.</p>
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h2>Blood Request Form</h2>
+                        <p>Please provide complete and accurate information.</p>
+                    </div>
+                    <span class="required-label">* Required fields</span>
+                </div>
+
+                <form id="bloodRequestForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="patientName">Patient Full Name *</label>
+                            <input type="text" id="patientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientEmail">Email Address *</label>
+                            <input type="email" id="patientEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactNumber">Contact Number *</label>
+                            <input type="tel" id="contactNumber" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientAge">Age *</label>
+                            <input type="number" id="patientAge" min="1" max="120" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bloodType">Blood Type *</label>
+                            <select id="bloodType" required>
+                                <option value="">Select blood type</option>
+                                <option>A+</option><option>A-</option>
+                                <option>B+</option><option>B-</option>
+                                <option>AB+</option><option>AB-</option>
+                                <option>O+</option><option>O-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="unitsNeeded">Units Needed *</label>
+                            <input type="number" id="unitsNeeded" min="1" max="20" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="hospital">Hospital / Medical Facility *</label>
+                            <input type="text" id="hospital" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dateNeeded">Date Needed *</label>
+                            <input type="date" id="dateNeeded" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="requestReason">Reason for Request *</label>
+                            <textarea id="requestReason" rows="4" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="cancel-btn">Clear Form</button>
+                        <button type="submit" class="primary-btn">Submit Blood Request</button>
+                    </div>
+                    <p id="formMessage" class="form-message"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- MY REQUESTS -->
+        <section class="dashboard-section" id="my-requests">
+            <div class="page-heading">
+                <p class="eyebrow">REQUEST MANAGEMENT</p>
+                <h1>My Blood Requests</h1>
+                <p>Monitor and manage your submitted requests.</p>
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <div>
+                        <h2>Request History</h2>
+                        <p>You can edit or delete your own requests while they are pending.</p>
+                    </div>
+                    <button class="primary-btn small-btn" data-go="request">+ New Request</button>
                 </div>
 
                 <div class="table-wrapper">
@@ -232,83 +233,109 @@
                             <tr>
                                 <th>Request ID</th>
                                 <th>Blood Type</th>
+                                <th>Units</th>
                                 <th>Hospital</th>
                                 <th>Date Needed</th>
+                                <th>Date Submitted</th>
                                 <th>Status</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td>GPBD-001</td>
-                                <td>O+</td>
-                                <td>District Hospital</td>
-                                <td>Dec 15, 2026</td>
-                                <td><span class="status pending">Pending</span></td>
-                            </tr>
-                            <tr>
-                                <td>GPBD-002</td>
-                                <td>A+</td>
-                                <td>District Hospital</td>
-                                <td>Dec 10, 2026</td>
-                                <td><span class="status approved">Approved</span></td>
-                            </tr>
-                            <tr>
-                                <td>GPBD-003</td>
-                                <td>O+</td>
-                                <td>Community Hospital</td>
-                                <td>Dec 05, 2026</td>
-                                <td><span class="status completed">Completed</span></td>
-                            </tr>
+                        <tbody id="allRequestsBody">
+                            <tr><td colspan="8" class="empty-state">No blood requests submitted yet.</td></tr>
                         </tbody>
                     </table>
                 </div>
-            </section>
+                <p id="requestActionMessage" class="form-message"></p>
+            </div>
+        </section>
 
-            <!-- NOTIFICATIONS -->
-            <section class="content-panel notification-panel" id="notifications">
-                <div class="panel-heading">
-                    <div>
-                        <h3>Notifications</h3>
-                        <p>Your latest account notifications</p>
+        <!-- SETTINGS -->
+        <section class="dashboard-section" id="settings">
+            <div class="page-heading">
+                <p class="eyebrow">ACCOUNT MANAGEMENT</p>
+                <h1>Settings</h1>
+                <p>Manage your patient account information.</p>
+            </div>
+
+            <div class="content-card">
+                <div class="card-heading">
+                    <div><h2>Profile Settings</h2><p>Update your personal information.</p></div>
+                </div>
+
+                <form id="profileForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="settingsName">Full Name</label>
+                            <input type="text" id="settingsName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="settingsEmail">Email Address</label>
+                            <input type="email" id="settingsEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="settingsContact">Contact Number</label>
+                            <input type="tel" id="settingsContact">
+                        </div>
+                        <div class="form-group">
+                            <label for="settingsAge">Age</label>
+                            <input type="number" id="settingsAge" min="1" max="120">
+                        </div>
                     </div>
-                </div>
-
-                <div class="notification-item">
-                    <strong>Request Submitted</strong>
-                    <p>Your blood request has been recorded.</p>
-                </div>
-
-                <div class="notification-item">
-                    <strong>Account Reminder</strong>
-                    <p>Keep your contact information updated.</p>
-                </div>
-            </section>
-
-            <!-- PROFILE -->
-            <section class="content-panel profile-panel" id="profile">
-                <div class="panel-heading">
-                    <div>
-                        <h3>My Profile</h3>
-                        <p>Your account information</p>
+                    <div class="form-actions">
+                        <button type="submit" class="primary-btn">Save Changes</button>
                     </div>
-                </div>
+                    <p id="profileMessage" class="form-message"></p>
+                </form>
+            </div>
+        </section>
 
-                <div class="profile-grid">
-                    <div><small>Full Name</small><strong>John Luis</strong></div>
-                    <div><small>Blood Type</small><strong>O+</strong></div>
-                    <div><small>Email Address</small><strong>john@example.com</strong></div>
-                    <div><small>Account Type</small><strong>Patient</strong></div>
-                </div>
-            </section>
+    </main>
 
-            <footer class="footer">
-                <span>© <span id="currentYear"></span> GPBD - Gathering Potential Blood Donors.</span>
-                <span>Connecting Donors. Saving Lives.</span>
-            </footer>
+    <footer>© 2026 GPBD - Gathering Potential Blood Donors</footer>
+</div>
 
-        </main>
+<!-- LOGOUT CONFIRMATION -->
+<div class="modal-overlay" id="logoutModal">
+    <div class="modal-box">
+        <div class="modal-icon">↪</div>
+        <h2>Logout Confirmation</h2>
+        <p>Are you sure you want to logout from your account?</p>
+        <div class="modal-actions">
+            <button class="cancel-btn" id="cancelLogout">Cancel</button>
+            <button class="primary-btn" id="confirmLogout">Yes, Logout</button>
+        </div>
     </div>
+</div>
 
-    <script src="patient_dashboard.js"></script>
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal-box delete-modal-box">
+
+        <div class="delete-modal-icon">
+            <span>!</span>
+        </div>
+
+        <h2>Delete Blood Request?</h2>
+
+        <p>
+            Are you sure you want to delete this blood request?
+            This action cannot be undone.
+        </p>
+
+        <div class="modal-actions">
+            <button type="button" class="cancel-btn" id="cancelDelete">
+                Cancel
+            </button>
+
+            <button type="button" class="confirm-delete-btn" id="confirmDelete">
+                <span>🗑</span> Yes, Delete
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script src="patient_dashboard.js"></script>
 </body>
 </html>

@@ -1,99 +1,134 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GPBD | Login</title>
-    <link rel="stylesheet" href="login.css">
+    <meta name="theme-color" content="#b4232c">
+
+    <title>Login | Potential Blood Donor Gathering System</title>
+
+    <link rel="stylesheet" href="lstyle.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
-    <header class="header">
-        <a href="index.html" class="logo">GPBD</a>
-        <span class="header-text">Gathering Potential Blood Donors</span>
-    </header>
+    <main class="page">
+        <section class="login-layout">
 
-    <main class="login-container">
+            <div class="welcome-panel">
+                <a href="landingpage.html" class="brand">
+                    <span class="brand-icon">+</span>
+                    <span>
+                        <strong>Potential Blood Donor</strong>
+                        <small>Gathering System</small>
+                    </span>
+                </a>
 
-        <section class="login-card">
+                <div class="welcome-content">
+                    <span class="eyebrow">GIVE BLOOD. SHARE HOPE.</span>
+                    <h1>Every Drop<br>Can Make a <span>Difference.</span></h1>
+                    <p>
+                        Connect potential blood donors with people
+                        who need blood. Your willingness to help
+                        can make a meaningful difference.
+                    </p>
+                </div>
 
-            <div class="login-heading">
-                <div class="logo-icon">G</div>
-                <h1>Welcome Back!</h1>
-                <p>Login to your GPBD account</p>
+                <div class="welcome-footer">
+                    A community built on compassion and care.
+                </div>
             </div>
 
-            <form id="loginForm">
-
-                <div class="form-group">
-                    <label for="role">Login As</label>
-                    <select id="role" required>
-                        <option value="">Select your account type</option>
-                        <option value="patient">Patient</option>
-                        <option value="donor">Donor</option>
-                        <option value="admin">Admin</option>
-                    </select>
+            <div class="form-panel">
+                <div class="form-heading">
+                    <span class="mobile-brand">POTENTIAL BLOOD DONOR</span>
+                    <p class="eyebrow">ACCOUNT ACCESS</p>
+                    <h2>Welcome Back!</h2>
+                    <p>Enter your account details to continue.</p>
                 </div>
 
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email"
-                        placeholder="Enter your email" required>
-                </div>
+                <form id="loginForm" novalidate>
 
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password"
-                        placeholder="Enter your password" required>
-                </div>
+                    <div class="form-group">
+                        <label for="role">Login As</label>
+                        <select id="role" name="role" required>
+                            <option value="" disabled selected>
+                                Select your account role
+                            </option>
+                            <option value="donor">Blood Donor</option>
+                            <option value="patient">Blood Requester</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
 
-                <div class="form-options">
-                    <label class="remember">
-                        <input type="checkbox" id="remember">
-                        Remember me
-                    </label>
-                    <a href="#" id="forgotPassword">Forgot Password?</a>
-                </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
 
-                <button type="submit" class="login-btn">
-                    Login to Account
-                </button>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrap">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="togglePassword"
+                                aria-label="Show password"
+                            >Show</button>
+                        </div>
+                    </div>
 
-                <p id="message" class="message"></p>
+                    <div class="form-options">
+                        <label class="remember-option">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
 
-            </form>
+                        <a href="fpassword.html">Forgot Password?</a>
+                    </div>
 
-            <div class="register-link">
-                Don't have an account?
-                <a href="register.html">Create Account</a>
+                    <button type="submit" class="login-button">
+                        Log In
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <p id="loginMessage" class="form-message" role="status"></p>
+                </form>
+
+                <div class="divider"><span>NEW TO THE SYSTEM?</span></div>
+
+                <p class="register-text">
+                    Don't have an account?
+                    <a href="register.html">Create an account</a>
+                </p>
+
+                <a href="landingpage.html" class="back-link">
+                    ← Back to Home
+                </a>
+
+                <p class="security-note">
+                    Please keep your account credentials private.
+                    Never share your password with anyone.
+                </p>
             </div>
 
-            <a href="index.html" class="back-home">
-                ← Back to Home
-            </a>
-
         </section>
-
-        <section class="login-info">
-            <span class="info-label">GPBD SYSTEM</span>
-            <h2>Connecting Donors.<br>Saving Lives.</h2>
-            <p>
-                A platform that connects potential blood donors
-                with patients who need blood assistance.
-            </p>
-            <div class="info-line"></div>
-            <p class="info-bottom">
-                Together, we can make a difference.
-            </p>
-        </section>
-
     </main>
 
-    <footer>
-        © <span id="currentYear"></span> GPBD. All Rights Reserved.
-    </footer>
-
-    <script src="login.js"></script>
 </body>
 </html>

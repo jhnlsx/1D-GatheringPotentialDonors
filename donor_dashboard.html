@@ -4,233 +4,503 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#b4232c">
     <title>Donor Dashboard | GPBD</title>
+
     <link rel="stylesheet" href="donor_dashboard.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="donor_dashboard.js" defer></script>
 </head>
 <body>
 
-<header class="header">
-    <div class="header-left">
-        <input type="checkbox" id="menu">
-        <label for="menu" class="menu-btn">☰</label>
-        <a href="#" class="logo">GPBD</a>
-    </div>
-    <div class="header-right">
-        <span class="role">DONOR PORTAL</span>
-        <div class="avatar">JD</div>
-        <div>
-            <strong>John Luis</strong>
-            <small>Blood Donor</small>
-        </div>
-    </div>
-</header>
+<div class="dashboard-layout">
 
-<div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
 
-    <aside class="sidebar">
-        <div class="profile">
-            <div class="big-avatar">JD</div>
-            <h3>John Luis</h3>
-            <p>Registered Donor</p>
-            <span class="active-status">● Active Account</span>
+        <div class="sidebar-logo">
+            <div class="logo-icon">♡</div>
+            <div class="logo-text">
+                <h2>GPBD</h2>
+                <span>DONOR PORTAL</span>
+            </div>
         </div>
 
-        <nav class="navigation">
-            <small>MAIN MENU</small>
-            <a class="active" href="#dashboard">▦ Dashboard</a>
-            <a href="#profile">♙ My Profile</a>
-            <a href="#opportunities">♡ Donation Opportunities</a>
-            <a href="#history">▤ Donation History</a>
-            <a href="#notifications">♢ Notifications</a>
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="sidebarAvatar">D</div>
+            <div>
+                <h3 id="sidebarDonorName">Blood Donor</h3>
+                <span>Registered Donor</span>
+            </div>
+        </div>
 
-            <small class="account-label">ACCOUNT</small>
-            <a href="#settings">⚙ Settings</a>
-            <a href="index.html" class="logout">↪ Logout</a>
+        <nav class="sidebar-nav">
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a href="#overview" class="nav-link active" data-section="overview">
+                <span>▦</span> Overview
+            </a>
+
+            <a href="#availability" class="nav-link" data-section="availability">
+                <span>♡</span> My Availability
+            </a>
+
+            <a href="#blood-requests" class="nav-link" data-section="blood-requests">
+                <span>🩸</span> Blood Requests
+                <span class="nav-badge" id="requestBadge">0</span>
+            </a>
+
+            <a href="#activity" class="nav-link" data-section="activity">
+                <span>◷</span> Donation Activity
+            </a>
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <a href="#profile" class="nav-link" data-section="profile">
+                <span>♙</span> My Profile
+            </a>
         </nav>
+
+        <div class="sidebar-bottom">
+            <button type="button" class="logout-button" id="logoutButton">
+                ↪ Logout
+            </button>
+
+            <div class="sidebar-footer">
+                <span>GPBD System</span>
+                <small>Donor Portal</small>
+            </div>
+        </div>
+
     </aside>
 
-    <main class="main" id="dashboard">
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
 
-        <section class="welcome">
-            <div>
-                <span class="eyebrow">DONOR DASHBOARD</span>
-                <h1>Welcome back, John!</h1>
-                <p>Thank you for being part of a community that helps save lives.</p>
-            </div>
-            <div class="date">
-                <small>Today</small>
-                <strong id="today">Loading date...</strong>
-            </div>
-        </section>
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <button type="button" class="menu-toggle" id="menuToggle">☰</button>
 
-        <section class="stats">
-            <div class="stat-card">
-                <div class="stat-icon red">♥</div>
-                <p>Blood Type</p>
-                <h2>O+</h2>
-                <small>Registered blood type</small>
+            <div class="topbar-title">
+                <h2>Donor Dashboard</h2>
+                <p>Manage your donor information and availability.</p>
             </div>
-            <div class="stat-card">
-                <div class="stat-icon green">✓</div>
-                <p>Total Donations</p>
-                <h2>3</h2>
-                <small>Sample donation record</small>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon blue">♡</div>
-                <p>Donor Status</p>
-                <h2 class="status-text">Active</h2>
-                <small>Account status only</small>
-            </div>
-            <div class="stat-card">
-                <div class="stat-icon orange">♢</div>
-                <p>Notifications</p>
-                <h2>2</h2>
-                <small>Sample notifications</small>
-            </div>
-        </section>
 
-        <section class="content-grid">
-            <div class="panel" id="profile">
-                <div class="panel-heading">
+            <div class="topbar-user">
+                <div class="topbar-avatar" id="topbarAvatar">D</div>
+                <span id="topbarDonorName">Blood Donor</span>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+
+            <!-- OVERVIEW -->
+            <section class="dashboard-section active" id="overview">
+
+                <div class="welcome-banner">
                     <div>
-                        <h2>My Profile</h2>
-                        <p>Your registered donor information</p>
+                        <span class="welcome-label">DONOR PORTAL</span>
+                        <h1>Welcome, <span id="welcomeDonorName">Donor</span>!</h1>
+                        <p>
+                            Thank you for being part of our blood donor community.
+                            Your willingness to help can make a difference.
+                        </p>
                     </div>
-                    <span class="tag">Donor</span>
+                    <div class="welcome-icon">♡</div>
                 </div>
-                <div class="information">
-                    <div><small>Full Name</small><strong>John Luis</strong></div>
-                    <div><small>Blood Type</small><strong class="blood">O+</strong></div>
-                    <div><small>Email Address</small><strong>john@example.com</strong></div>
-                    <div><small>Phone Number</small><strong>09XX XXX XXXX</strong></div>
-                    <div><small>Account Status</small><strong class="active-text">Active</strong></div>
-                    <div><small>Registration</small><strong>Registered Donor</strong></div>
-                </div>
-            </div>
 
-            <div class="panel">
-                <div class="panel-heading">
+                <div class="section-heading">
                     <div>
-                        <h2>Donor Availability</h2>
-                        <p>Manage your availability preference</p>
+                        <h2>Dashboard Overview</h2>
+                        <p>Here is a summary of your donor information.</p>
                     </div>
                 </div>
-                <div class="availability">
-                    <div class="availability-icon">♥</div>
-                    <h3>Available to be contacted</h3>
-                    <p>Turn this on if you would like to receive donor opportunity notifications.</p>
-                    <label class="switch">
-                        <input type="checkbox" id="availability" checked>
-                        <span class="slider"></span>
-                    </label>
-                    <strong id="availabilityText" class="active-text">Available</strong>
-                </div>
-            </div>
-        </section>
 
-        <section class="panel" id="opportunities">
-            <div class="panel-heading">
-                <div>
-                    <h2>Donation Opportunities</h2>
-                    <p>Sample opportunities for registered donors</p>
-                </div>
-                <span class="tag">2 Opportunities</span>
-            </div>
+                <div class="stats-grid">
 
-            <div class="opportunity">
-                <div class="op-date"><strong>15</strong><span>DEC</span></div>
-                <div class="op-details">
-                    <h3>Community Blood Donation Drive</h3>
-                    <p>Community Hospital</p>
-                    <small>Mamburao, Occidental Mindoro</small>
-                </div>
-                <span class="op-status">Upcoming</span>
-            </div>
+                    <div class="stat-card">
+                        <div class="stat-icon red">♡</div>
+                        <div>
+                            <p>Availability Status</p>
+                            <h3 id="overviewAvailability">Not Set</h3>
+                            <span>Your current status</span>
+                        </div>
+                    </div>
 
-            <div class="opportunity">
-                <div class="op-date"><strong>20</strong><span>DEC</span></div>
-                <div class="op-details">
-                    <h3>Local Blood Donation Activity</h3>
-                    <p>District Hospital</p>
-                    <small>Mamburao, Occidental Mindoro</small>
-                </div>
-                <span class="op-status">Upcoming</span>
-            </div>
-        </section>
+                    <div class="stat-card">
+                        <div class="stat-icon blue">🩸</div>
+                        <div>
+                            <p>Blood Requests</p>
+                            <h3 id="overviewRequests">0</h3>
+                            <span>Available requests</span>
+                        </div>
+                    </div>
 
-        <section class="panel table-panel" id="history">
-            <div class="panel-heading">
-                <div>
-                    <h2>Donation History</h2>
-                    <p>Your sample donation records</p>
-                </div>
-            </div>
-            <div class="table-scroll">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Donation Date</th>
-                            <th>Location</th>
-                            <th>Blood Type</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr><td>August 12, 2026</td><td>Community Hospital</td><td>O+</td><td><span class="badge completed-badge">Completed</span></td></tr>
-                        <tr><td>May 10, 2026</td><td>District Hospital</td><td>O+</td><td><span class="badge completed-badge">Completed</span></td></tr>
-                        <tr><td>January 08, 2026</td><td>Community Hospital</td><td>O+</td><td><span class="badge completed-badge">Completed</span></td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
+                    <div class="stat-card">
+                        <div class="stat-icon green">◷</div>
+                        <div>
+                            <p>Last Updated</p>
+                            <h3 id="lastUpdated">—</h3>
+                            <span>Availability update</span>
+                        </div>
+                    </div>
 
-        <section class="panel" id="notifications">
-            <div class="panel-heading">
-                <div>
-                    <h2>Notifications</h2>
-                    <p>Recent donor updates</p>
                 </div>
-            </div>
-            <div class="activity">
-                <span class="dot red-dot"></span>
-                <div><strong>Welcome to GPBD!</strong><small>Your donor account has been registered.</small></div>
-            </div>
-            <div class="activity">
-                <span class="dot green-dot"></span>
-                <div><strong>Donation opportunity available</strong><small>A sample donation activity has been posted.</small></div>
-            </div>
-        </section>
 
-        <section class="panel" id="settings">
-            <div class="panel-heading">
-                <div>
-                    <h2>Account Settings</h2>
-                    <p>Manage your account preferences</p>
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Quick Actions</h3>
+                            <p>Manage your donor account.</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <button type="button" class="quick-action"
+                            data-go-section="availability">
+                            <span class="quick-icon">♡</span>
+                            <span>
+                                <strong>Update Availability</strong>
+                                <small>Set your current donor status</small>
+                            </span>
+                            <span class="arrow">→</span>
+                        </button>
+
+                        <button type="button" class="quick-action"
+                            data-go-section="blood-requests">
+                            <span class="quick-icon">🩸</span>
+                            <span>
+                                <strong>View Blood Requests</strong>
+                                <small>Check patient blood requests</small>
+                            </span>
+                            <span class="arrow">→</span>
+                        </button>
+
+                        <button type="button" class="quick-action"
+                            data-go-section="profile">
+                            <span class="quick-icon">♙</span>
+                            <span>
+                                <strong>View My Profile</strong>
+                                <small>Check your personal information</small>
+                            </span>
+                            <span class="arrow">→</span>
+                        </button>
+
+                    </div>
                 </div>
-            </div>
-            <div class="settings">
-                <div><strong>Profile Information</strong><small>Review your registered information.</small></div>
-                <button type="button" onclick="alert('Connect this feature to your backend later.')">Manage Account</button>
-            </div>
-        </section>
 
-        <footer>GPBD Donor Portal · Connecting Donors. Saving Lives.</footer>
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Donor Reminder</h3>
+                            <p>Important information for registered donors.</p>
+                        </div>
+                    </div>
+
+                    <div class="reminder-box">
+                        <span>ⓘ</span>
+                        <p>
+                            Your availability does not automatically confirm
+                            medical eligibility. Final eligibility must be
+                            assessed by qualified healthcare personnel.
+                        </p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- AVAILABILITY -->
+            <section class="dashboard-section" id="availability">
+
+                <div class="page-heading">
+                    <h1>My Availability</h1>
+                    <p>Update your willingness to be contacted as a donor.</p>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Availability Settings</h3>
+                            <p>Select your current availability.</p>
+                        </div>
+                    </div>
+
+                    <form id="availabilityForm">
+
+                        <div class="availability-options">
+
+                            <label class="availability-option">
+                                <input type="radio" name="availability"
+                                    value="Available">
+                                <span class="option-content">
+                                    <span class="option-indicator available"></span>
+                                    <span>
+                                        <strong>Available</strong>
+                                        <small>I may be contacted about donation opportunities.</small>
+                                    </span>
+                                </span>
+                            </label>
+
+                            <label class="availability-option">
+                                <input type="radio" name="availability"
+                                    value="Unavailable">
+                                <span class="option-content">
+                                    <span class="option-indicator unavailable"></span>
+                                    <span>
+                                        <strong>Unavailable</strong>
+                                        <small>I am currently not available for contact.</small>
+                                    </span>
+                                </span>
+                            </label>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="availabilityNotes">Additional Notes (Optional)</label>
+                            <textarea id="availabilityNotes" rows="4"
+                                placeholder="Write a short note if necessary..."></textarea>
+                        </div>
+
+                        <div id="availabilityMessage" class="form-message"></div>
+
+                        <button type="submit" class="primary-button">
+                            Save Availability
+                        </button>
+
+                    </form>
+                </div>
+
+                <div class="content-card">
+                    <h3>Current Availability</h3>
+                    <div class="current-status">
+                        <span class="status-dot" id="availabilityDot"></span>
+                        <div>
+                            <strong id="currentAvailability">Not Set</strong>
+                            <p id="availabilityDate">No availability update yet.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- BLOOD REQUESTS -->
+            <section class="dashboard-section" id="blood-requests">
+
+                <div class="page-heading">
+                    <h1>Blood Requests</h1>
+                    <p>View blood requests submitted by patients.</p>
+                </div>
+
+                <div class="stats-grid request-stats">
+
+                    <div class="stat-card">
+                        <div class="stat-icon red">🩸</div>
+                        <div>
+                            <p>Total Requests</p>
+                            <h3 id="totalRequests">0</h3>
+                            <span>All submitted requests</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">◷</div>
+                        <div>
+                            <p>Pending Requests</p>
+                            <h3 id="pendingRequests">0</h3>
+                            <span>Awaiting action</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">!</div>
+                        <div>
+                            <p>Urgent Requests</p>
+                            <h3 id="urgentRequests">0</h3>
+                            <span>High-priority requests</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="content-card">
+
+                    <div class="request-toolbar">
+                        <div>
+                            <h3>Patient Blood Requests</h3>
+                            <p>Review the details of each request.</p>
+                        </div>
+
+                        <button type="button" class="secondary-button"
+                            id="refreshRequests">↻ Refresh</button>
+                    </div>
+
+                    <div class="filter-grid">
+
+                        <input type="search" id="requestSearch"
+                            placeholder="Search patient or hospital...">
+
+                        <select id="bloodTypeFilter">
+                            <option value="">All Blood Types</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+
+                        <select id="priorityFilter">
+                            <option value="">All Priorities</option>
+                            <option value="Urgent">Urgent</option>
+                            <option value="Normal">Normal</option>
+                        </select>
+
+                    </div>
+
+                    <p class="request-count">
+                        Showing <strong id="requestCount">0</strong> requests
+                    </p>
+
+                    <div class="request-list" id="requestsContainer">
+                        <div class="empty-state">
+                            <div class="empty-icon">🩸</div>
+                            <h3>No Blood Requests Yet</h3>
+                            <p>Patient requests will appear here once submitted.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- DONATION ACTIVITY -->
+            <section class="dashboard-section" id="activity">
+
+                <div class="page-heading">
+                    <h1>Donation Activity</h1>
+                    <p>Review the activity information recorded in your account.</p>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>My Activity</h3>
+                            <p>Your recorded donor activity.</p>
+                        </div>
+                    </div>
+
+                    <div class="empty-state">
+                        <div class="empty-icon">◷</div>
+                        <h3>No Donation Activity Yet</h3>
+                        <p>Your donation activity will appear here when records are added.</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- PROFILE -->
+            <section class="dashboard-section" id="profile">
+
+                <div class="page-heading">
+                    <h1>My Profile</h1>
+                    <p>View your registered donor information.</p>
+                </div>
+
+                <div class="content-card">
+
+                    <div class="profile-header">
+                        <div class="large-avatar" id="profileAvatar">D</div>
+                        <div>
+                            <h2 id="profileDonorName">Blood Donor</h2>
+                            <span>Registered Blood Donor</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-information">
+
+                        <div class="profile-field">
+                            <label>Full Name</label>
+                            <p id="profileFullName">—</p>
+                        </div>
+
+                        <div class="profile-field">
+                            <label>Birthdate</label>
+                            <p id="profileBirthdate">—</p>
+                        </div>
+
+                        <div class="profile-field">
+                            <label>Gender</label>
+                            <p id="profileGender">—</p>
+                        </div>
+
+                        <div class="profile-field">
+                            <label>Email Address</label>
+                            <p id="profileEmail">—</p>
+                        </div>
+
+                        <div class="profile-field">
+                            <label>Mobile Number</label>
+                            <p id="profilePhone">—</p>
+                        </div>
+
+                        <div class="profile-field">
+                            <label>Address</label>
+                            <p id="profileAddress">—</p>
+                        </div>
+
+                        <div class="profile-field">
+                            <label>Account Created</label>
+                            <p id="profileCreatedAt">—</p>
+                        </div>
+
+                        <div class="profile-field">
+                            <label>Account Type</label>
+                            <p>Blood Donor</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="main-footer">
+                <p>© <span id="currentYear"></span> GPBD - Gathering Potential Blood Donors</p>
+                <span>Donor Portal</span>
+            </footer>
+
+        </div>
     </main>
 </div>
 
-<script>
-document.getElementById("today").textContent =
-    new Date().toLocaleDateString("en-PH", {
-        month: "long", day: "numeric", year: "numeric"
-    });
+<!-- REQUEST DETAILS MODAL -->
+<div class="modal-overlay" id="requestModal">
+    <div class="modal-box request-modal-box">
+        <button type="button" class="modal-close" id="closeRequestModal">×</button>
+        <h2>Blood Request Details</h2>
+        <div id="requestDetails"></div>
+        <button type="button" class="primary-button modal-done"
+            id="closeRequestDetails">Close</button>
+    </div>
+</div>
 
-document.getElementById("availability").addEventListener("change", function () {
-    document.getElementById("availabilityText").textContent =
-        this.checked ? "Available" : "Unavailable";
-});
-</script>
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal">
+    <div class="modal-box">
+        <div class="modal-icon">↪</div>
+        <h2>Confirm Logout</h2>
+        <p>Are you sure you want to log out of your donor account?</p>
+
+        <div class="modal-actions">
+            <button type="button" class="secondary-button"
+                id="cancelLogout">Cancel</button>
+            <button type="button" class="danger-button"
+                id="confirmLogout">Yes, Logout</button>
+        </div>
+    </div>
+</div>
 
 </body>
 </html>

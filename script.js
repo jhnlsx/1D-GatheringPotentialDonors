@@ -1,74 +1,84 @@
-// MOBILE NAVIGATION MENU
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+document.addEventListener("DOMContentLoaded", () => {
+    // SHOW / HIDE PASSWORD
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
 
-menuToggle.addEventListener("click", function () {
+    if (passwordInput && togglePassword) {
+        togglePassword.addEventListener("click", () => {
+            const isPassword = passwordInput.type === "password";
 
-    navLinks.classList.toggle("show");
+            passwordInput.type = isPassword ? "text" : "password";
+            togglePassword.textContent = isPassword ? "Hide" : "Show";
 
-    if (navLinks.classList.contains("show")) {
-        menuToggle.textContent = "✕";
-    } else {
-        menuToggle.textContent = "☰";
+            togglePassword.setAttribute(
+                "aria-label",
+                isPassword ? "Hide password" : "Show password"
+            );
+        });
     }
 
-});
+    // LOGIN FORM
+    const loginForm = document.getElementById("loginForm");
+    const loginMessage = document.getElementById("loginMessage");
 
+    if (!loginForm || !loginMessage) return;
 
-// CLOSE MENU WHEN A LINK IS CLICKED
+    loginForm.addEventListener("submit", (event) => {
+        event.preventDefault();
 
-const navItems = document.querySelectorAll(".nav-links a");
+        const email = document.getElementById("email")?.value
+            .trim()
+            .toLowerCase();
 
-navItems.forEach(function (link) {
+        const password = passwordInput?.value;
+        const role = document.getElementById("role")?.value;
 
-    link.addEventListener("click", function () {
-
-        navLinks.classList.remove("show");
-        menuToggle.textContent = "☰";
-
-    });
-
-});
-
-
-// AUTOMATIC COPYRIGHT YEAR
-
-const yearElement = document.getElementById("year");
-
-yearElement.textContent = new Date().getFullYear();
-
-
-// ACTIVE NAVIGATION LINK
-
-window.addEventListener("scroll", function () {
-
-    const sections = document.querySelectorAll("section[id]");
-
-    let currentSection = "";
-
-    sections.forEach(function (section) {
-
-        const sectionTop = section.offsetTop - 120;
-        const sectionHeight = section.offsetHeight;
-
-        if (
-            window.scrollY >= sectionTop &&
-            window.scrollY < sectionTop + sectionHeight
-        ) {
-            currentSection = section.getAttribute("id");
+        function showMessage(message, type = "error") {
+            loginMessage.textContent = message;
+            loginMessage.className = "form-message " + type;
         }
 
-    });
-
-    navItems.forEach(function (link) {
-
-        link.classList.remove("active");
-
-        if (link.getAttribute("href") === "#" + currentSection) {
-            link.classList.add("active");
+        // VALIDATION
+        if (!email || !password || !role) {
+            showMessage("Please complete all required fields.");
+            return;
         }
 
-    });
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showMessage("Please enter a valid email address.");
+            return;
+        }
 
+        // READ REGISTERED ACCOUNTS
+        let accounts = [];
+
+        try {
+            accounts = JSON.parse(
+                localStorage.getItem("gpbdAccounts")
+            ) || [];
+        } catch (error) {
+            showMessage("Unable to read registered accounts.");
+            return;
+        }
+
+        // CHECK ACCOUNT
+        const account = accounts.find((user) => {
+            return user.email === email && user.role === role;
+        });
+
+        if (!account) {
+            showMessage(
+                "Account not found. Please check your email and selected account type."
+            );
+            return;
+        }
+
+        // PASSWORD VERIFICATION IS NOT AVAILABLE YET
+        // Registration currently does not store passwords.
+        showMessage(
+            "Your account was found, but password verification is not available yet. A secure authentication backend is still needed.",
+            "error"
+        );
+    });
 });

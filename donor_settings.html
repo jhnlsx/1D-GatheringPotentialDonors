@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#b4232c">
+
+    <title>Donor Settings | GPBD</title>
+
+    <!-- Shared Dashboard Design -->
+    <link rel="stylesheet" href="donor_dashboard.css">
+
+    <!-- Settings Page Design -->
+    <link rel="stylesheet" href="donor_settings.css">
+
+    <script src="donor_settings.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <!-- GPBD LOGO -->
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21s-8-4.5-8-11a5 5 0 0 1 8-3.9A5 5 0 0 1 20 10c0 6.5-8 11-8 11Z"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"/>
+                    <path d="M7 13h3l2-4 2 6 2-3h1"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <div class="logo-text">
+                <h2>GPBD</h2>
+                <span>DONOR PORTAL</span>
+            </div>
+        </div>
+
+        <!-- DONOR PROFILE -->
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="sidebarAvatar">D</div>
+
+            <div>
+                <h3 id="sidebarDonorName">Blood Donor</h3>
+                <span>Registered Donor</span>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="sidebar-nav">
+
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a href="donor_dashboard.html"
+               class="nav-link">
+                <span class="nav-icon">▦</span>
+                <span>Overview</span>
+            </a>
+
+            <a href="donor_dashboard.html#availability"
+               class="nav-link">
+                <span class="nav-icon">♡</span>
+                <span>My Availability</span>
+            </a>
+
+            <a href="donor_dashboard.html#activity"
+               class="nav-link">
+                <span class="nav-icon">◷</span>
+                <span>Donation Activity</span>
+            </a>
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <a href="donor_dashboard.html#profile"
+               class="nav-link">
+                <span class="nav-icon">♙</span>
+                <span>My Profile</span>
+            </a>
+
+            <a href="donor_settings.html"
+               class="nav-link active">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <button type="button"
+                    class="logout-button"
+                    id="logoutButton">
+                <span>↪</span>
+                Logout
+            </button>
+
+            <div class="sidebar-footer">
+                <span>GPBD System</span>
+                <small>Donor Portal</small>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle navigation">
+                ☰
+            </button>
+
+            <div class="topbar-title">
+                <h2>Donor Settings</h2>
+                <p>Manage your account preferences and settings.</p>
+            </div>
+
+            <div class="topbar-user">
+                <div class="topbar-avatar" id="topbarAvatar">D</div>
+                <span id="topbarDonorName">Blood Donor</span>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="content-wrapper">
+
+            <div class="settings-wrapper">
+
+                <!-- PAGE HEADING -->
+                <div class="settings-page-heading">
+                    <h1>Account Settings</h1>
+                    <p>
+                        Manage your personal information, password,
+                        and notification preferences.
+                    </p>
+                </div>
+
+
+                <!-- PERSONAL INFORMATION -->
+                <section class="settings-section">
+
+                    <div class="settings-card">
+
+                        <div class="settings-card-header">
+                            <div class="settings-card-icon">♙</div>
+
+                            <div>
+                                <h2>Personal Information</h2>
+                                <p>Update your donor account information.</p>
+                            </div>
+                        </div>
+
+                        <div class="settings-profile-header">
+                            <div class="settings-avatar" id="settingsAvatar">
+                                D
+                            </div>
+
+                            <div>
+                                <h3 id="settingsDonorName">Blood Donor</h3>
+                                <p>Registered Blood Donor</p>
+                            </div>
+                        </div>
+
+                        <form id="personalInfoForm">
+
+                            <div class="settings-form-grid">
+
+                                <div class="settings-form-group">
+                                    <label for="settingsFullName">
+                                        Full Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="settingsFullName"
+                                        name="fullName"
+                                        placeholder="Enter your full name"
+                                        required>
+                                </div>
+
+                                <div class="settings-form-group">
+                                    <label for="settingsEmail">
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="settingsEmail"
+                                        name="email"
+                                        placeholder="Enter your email address"
+                                        required>
+                                </div>
+
+                                <div class="settings-form-group">
+                                    <label for="settingsPhone">
+                                        Mobile Number
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="settingsPhone"
+                                        name="phone"
+                                        placeholder="Enter your mobile number">
+                                </div>
+
+                                <div class="settings-form-group">
+                                    <label for="settingsBirthdate">
+                                        Birthdate
+                                    </label>
+
+                                    <input
+                                        type="date"
+                                        id="settingsBirthdate"
+                                        name="birthdate">
+                                </div>
+
+                                <div class="settings-form-group">
+                                    <label for="settingsGender">
+                                        Gender
+                                    </label>
+
+                                    <select id="settingsGender" name="gender">
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Prefer not to say">
+                                            Prefer not to say
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="settings-form-group">
+                                    <label for="settingsAddress">
+                                        Complete Address
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="settingsAddress"
+                                        name="address"
+                                        placeholder="Enter your complete address">
+                                </div>
+
+                            </div>
+
+                            <div id="personalInfoMessage"
+                                 class="settings-message"
+                                 aria-live="polite">
+                            </div>
+
+                            <div class="settings-actions">
+
+                                <button type="reset"
+                                        class="settings-secondary-button">
+                                    Cancel
+                                </button>
+
+                                <button type="submit"
+                                        class="settings-primary-button">
+                                    Save Changes
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CHANGE PASSWORD -->
+                <section class="settings-section">
+
+                    <div class="settings-card">
+
+                        <div class="settings-card-header">
+                            <div class="settings-card-icon">🔒</div>
+
+                            <div>
+                                <h2>Change Password</h2>
+                                <p>Update your account password.</p>
+                            </div>
+                        </div>
+
+                        <form id="changePasswordForm">
+
+                            <div class="settings-form-grid">
+
+                                <div class="settings-form-group">
+                                    <label for="currentPassword">
+                                        Current Password
+                                    </label>
+
+                                    <input
+                                        type="password"
+                                        id="currentPassword"
+                                        name="currentPassword"
+                                        placeholder="Enter current password"
+                                        required>
+                                </div>
+
+                                <div class="settings-form-group">
+                                    <label for="newPassword">
+                                        New Password
+                                    </label>
+
+                                    <input
+                                        type="password"
+                                        id="newPassword"
+                                        name="newPassword"
+                                        placeholder="Enter new password"
+                                        required>
+                                </div>
+
+                                <div class="settings-form-group">
+                                    <label for="confirmPassword">
+                                        Confirm New Password
+                                    </label>
+
+                                    <input
+                                        type="password"
+                                        id="confirmPassword"
+                                        name="confirmPassword"
+                                        placeholder="Confirm new password"
+                                        required>
+                                </div>
+
+                            </div>
+
+                            <p class="settings-help-text">
+                                Use a strong password that is difficult
+                                for others to guess.
+                            </p>
+
+                            <div id="passwordMessage"
+                                 class="settings-message"
+                                 aria-live="polite">
+                            </div>
+
+                            <div class="settings-actions">
+
+                                <button type="submit"
+                                        class="settings-primary-button">
+                                    Update Password
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+
+                <!-- NOTIFICATION PREFERENCES -->
+                <section class="settings-section">
+
+                    <div class="settings-card">
+
+                        <div class="settings-card-header">
+                            <div class="settings-card-icon">♧</div>
+
+                            <div>
+                                <h2>Notification Preferences</h2>
+                                <p>Manage the notifications you want to receive.</p>
+                            </div>
+                        </div>
+
+                        <form id="notificationForm">
+
+                            <div class="settings-preference-list">
+
+                                <div class="settings-preference-item">
+                                    <div>
+                                        <h3>Donation Reminders</h3>
+                                        <p>
+                                            Receive reminders about donation
+                                            opportunities and updates.
+                                        </p>
+                                    </div>
+
+                                    <label class="settings-switch">
+                                        <input
+                                            type="checkbox"
+                                            id="donationNotifications"
+                                            name="donationNotifications"
+                                            checked>
+
+                                        <span class="settings-switch-slider"></span>
+                                    </label>
+                                </div>
+
+
+                                <div class="settings-preference-item">
+                                    <div>
+                                        <h3>Account Notifications</h3>
+                                        <p>
+                                            Receive important updates
+                                            about your donor account.
+                                        </p>
+                                    </div>
+
+                                    <label class="settings-switch">
+                                        <input
+                                            type="checkbox"
+                                            id="accountNotifications"
+                                            name="accountNotifications"
+                                            checked>
+
+                                        <span class="settings-switch-slider"></span>
+                                    </label>
+                                </div>
+
+
+                                <div class="settings-preference-item">
+                                    <div>
+                                        <h3>System Announcements</h3>
+                                        <p>
+                                            Receive announcements and
+                                            important system information.
+                                        </p>
+                                    </div>
+
+                                    <label class="settings-switch">
+                                        <input
+                                            type="checkbox"
+                                            id="systemNotifications"
+                                            name="systemNotifications"
+                                            checked>
+
+                                        <span class="settings-switch-slider"></span>
+                                    </label>
+                                </div>
+
+                            </div>
+
+                            <div id="notificationMessage"
+                                 class="settings-message"
+                                 aria-live="polite">
+                            </div>
+
+                            <div class="settings-actions">
+                                <button type="submit"
+                                        class="settings-primary-button">
+                                    Save Preferences
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ACCOUNT INFORMATION -->
+                <section class="settings-section">
+
+                    <div class="settings-card">
+
+                        <div class="settings-card-header">
+                            <div class="settings-card-icon">ⓘ</div>
+
+                            <div>
+                                <h2>Account Information</h2>
+                                <p>View your registered account details.</p>
+                            </div>
+                        </div>
+
+                        <div class="settings-account-grid">
+
+                            <div class="settings-account-field">
+                                <span>Account Type</span>
+                                <strong>Blood Donor</strong>
+                            </div>
+
+                            <div class="settings-account-field">
+                                <span>Account Status</span>
+                                <strong>Registered</strong>
+                            </div>
+
+                            <div class="settings-account-field">
+                                <span>Portal</span>
+                                <strong>Donor Portal</strong>
+                            </div>
+
+                            <div class="settings-account-field">
+                                <span>System</span>
+                                <strong>GPBD</strong>
+                            </div>
+
+                        </div>
+
+                        <div class="settings-note">
+                            <strong>Note:</strong>
+                            Your account information is displayed
+                            based on the registration record available
+                            in this website.
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- FOOTER -->
+                <footer class="main-footer">
+                    <p>
+                        © <span id="currentYear"></span>
+                        GPBD - Gathering Potential Blood Donors
+                    </p>
+
+                    <span>Donor Portal</span>
+                </footer>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal">
+
+    <div class="modal-box">
+
+        <div class="modal-icon">↪</div>
+
+        <h2>Confirm Logout</h2>
+
+        <p>
+            Are you sure you want to log out of your donor account?
+        </p>
+
+        <div class="modal-actions">
+
+            <button type="button"
+                    class="secondary-button"
+                    id="cancelLogout">
+                Cancel
+            </button>
+
+            <button type="button"
+                    class="danger-button"
+                    id="confirmLogout">
+                Yes, Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

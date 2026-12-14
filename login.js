@@ -1,42 +1,72 @@
-
 const loginForm = document.getElementById("loginForm");
-const message = document.getElementById("message");
+const loginMessage = document.getElementById("loginMessage");
 
-document.getElementById("currentYear").textContent =
-    new Date().getFullYear();
+const passwordInput = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
 
-loginForm.addEventListener("submit", function(event) {
+// SHOW / HIDE PASSWORD
+togglePassword.addEventListener("click", function () {
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        togglePassword.textContent = "Hide";
+        togglePassword.setAttribute("aria-label", "Hide password");
+    } else {
+        passwordInput.type = "password";
+        togglePassword.textContent = "Show";
+        togglePassword.setAttribute("aria-label", "Show password");
+    }
+});
+
+// LOGIN FORM
+loginForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
     const role = document.getElementById("role").value;
     const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+    const password = passwordInput.value;
 
+    loginMessage.style.color = "#b4232c";
+    loginMessage.textContent = "";
+
+    // CHECK EMPTY FIELDS
     if (!role || !email || !password) {
-        message.textContent = "Please complete all fields.";
+        loginMessage.textContent = "Please complete all fields.";
         return;
     }
 
-    let dashboard = "";
+    // CHECK EMAIL FORMAT
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (role === "patient") {
-        dashboard = "patient_dashboard.html";
-    } else if (role === "donor") {
-        dashboard = "donor_dashboard.html";
-    } else if (role === "admin") {
-        dashboard = "admin_dashboard.html";
+    if (!emailPattern.test(email)) {
+        loginMessage.textContent = "Please enter a valid email address.";
+        return;
     }
 
-    message.style.color = "#c51e2b";
-    message.textContent = "Demo login only. Redirecting...";
+    // SELECT DASHBOARD BASED ON ROLE
+    let dashboard = "";
 
-    setTimeout(function() {
+    switch (role) {
+        case "donor":
+            dashboard = "donor_dashboard.html";
+            break;
+
+        case "patient":
+            dashboard = "patient_dashboard.html";
+            break;
+
+        case "admin":
+            dashboard = "admin_dashboard.html";
+            break;
+
+        default:
+            loginMessage.textContent = "Please select a valid account role.";
+            return;
+    }
+
+    loginMessage.style.color = "#16803c";
+    loginMessage.textContent = "Redirecting to your selected portal...";
+
+    setTimeout(function () {
         window.location.href = dashboard;
     }, 800);
 });
-
-document.getElementById("forgotPassword")
-    .addEventListener("click", function(event) {
-        event.preventDefault();
-        alert("Password recovery will be available after backend integration.");
-    });
