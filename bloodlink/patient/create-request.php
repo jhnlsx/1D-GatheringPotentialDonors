@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $urgency = (string)($_POST['urgency'] ?? 'normal');
     $notes = trim((string)($_POST['notes'] ?? ''));
 
-    $validDate = $dateNeeded === '' || (bool)preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $dateNeeded);
+    $validDate = $dateNeeded === '' || (bool)preg_match('/^\d{4}-\d{2}-\d{2}$/', $dateNeeded);
     if ($patientName === '' || !in_array($blood, $bloodTypes, true) || !$units || $units < 1 || $units > 20 || $hospital === '' || $city === '' || !$validDate || !in_array($urgency, ['normal','urgent'], true)) {
         $error = 'Please check the required request details.';
     } elseif ($contact !== '' && !preg_match('/^[0-9+() .-]{7,30}$/', $contact)) {
