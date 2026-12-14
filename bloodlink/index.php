@@ -6,7 +6,7 @@ require __DIR__ . '/includes/header.php';
 <section class="hero">
   <div><span class="eyebrow">POTENTIAL BLOOD DONOR GATHERING SYSTEM</span>
     <h1>Connecting donors.<br><span style="color:var(--red)">Supporting lives.</span></h1>
-    <p>BloodLink helps organize potential donor information, availability updates, and blood request coordination in one accessible platform.</p>
+    <p>GPBD helps organize potential donor information, availability updates, and blood request coordination in one accessible platform.</p>
     <div class="actions"><a class="button" href="register.php">Become a Donor</a><a class="button secondary" href="requests.php">View Blood Requests</a></div>
   </div><div class="hero-art" aria-hidden="true">♥</div>
 </section>
