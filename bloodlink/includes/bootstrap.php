@@ -10,9 +10,8 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
-// Resolve the application root so shared assets and navigation also work
-// from nested donor, patient, and admin pages.
-$scriptDir = str_replace('\\\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
+// Build the app root URL for pages in bloodlink/ and its role subfolders.
+$scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
 $segments = array_values(array_filter(explode('/', trim($scriptDir, '/')), 'strlen'));
 if ($segments && in_array(end($segments), ['admin', 'patient', 'donor'], true)) {
     array_pop($segments);
