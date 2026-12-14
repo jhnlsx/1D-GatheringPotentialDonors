@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard | GPBD</title>
+    <link rel="stylesheet" href="donor_dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-left">
+        <input type="checkbox" id="menu">
+        <label for="menu" class="menu-btn">☰</label>
+        <a href="#" class="logo">GPBD</a>
+    </div>
+    <div class="header-right">
+        <span class="role">DONOR PORTAL</span>
+        <div class="avatar">JD</div>
+        <div>
+            <strong>John Luis</strong>
+            <small>Blood Donor</small>
+        </div>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="profile">
+            <div class="big-avatar">JD</div>
+            <h3>John Luis</h3>
+            <p>Registered Donor</p>
+            <span class="active-status">● Active Account</span>
+        </div>
+
+        <nav class="navigation">
+            <small>MAIN MENU</small>
+            <a class="active" href="#dashboard">▦ Dashboard</a>
+            <a href="#profile">♙ My Profile</a>
+            <a href="#opportunities">♡ Donation Opportunities</a>
+            <a href="#history">▤ Donation History</a>
+            <a href="#notifications">♢ Notifications</a>
+
+            <small class="account-label">ACCOUNT</small>
+            <a href="#settings">⚙ Settings</a>
+            <a href="index.html" class="logout">↪ Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main" id="dashboard">
+
+        <section class="welcome">
+            <div>
+                <span class="eyebrow">DONOR DASHBOARD</span>
+                <h1>Welcome back, John!</h1>
+                <p>Thank you for being part of a community that helps save lives.</p>
+            </div>
+            <div class="date">
+                <small>Today</small>
+                <strong id="today">Loading date...</strong>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-icon red">♥</div>
+                <p>Blood Type</p>
+                <h2>O+</h2>
+                <small>Registered blood type</small>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Total Donations</p>
+                <h2>3</h2>
+                <small>Sample donation record</small>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue">♡</div>
+                <p>Donor Status</p>
+                <h2 class="status-text">Active</h2>
+                <small>Account status only</small>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">♢</div>
+                <p>Notifications</p>
+                <h2>2</h2>
+                <small>Sample notifications</small>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <div class="panel" id="profile">
+                <div class="panel-heading">
+                    <div>
+                        <h2>My Profile</h2>
+                        <p>Your registered donor information</p>
+                    </div>
+                    <span class="tag">Donor</span>
+                </div>
+                <div class="information">
+                    <div><small>Full Name</small><strong>John Luis</strong></div>
+                    <div><small>Blood Type</small><strong class="blood">O+</strong></div>
+                    <div><small>Email Address</small><strong>john@example.com</strong></div>
+                    <div><small>Phone Number</small><strong>09XX XXX XXXX</strong></div>
+                    <div><small>Account Status</small><strong class="active-text">Active</strong></div>
+                    <div><small>Registration</small><strong>Registered Donor</strong></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Donor Availability</h2>
+                        <p>Manage your availability preference</p>
+                    </div>
+                </div>
+                <div class="availability">
+                    <div class="availability-icon">♥</div>
+                    <h3>Available to be contacted</h3>
+                    <p>Turn this on if you would like to receive donor opportunity notifications.</p>
+                    <label class="switch">
+                        <input type="checkbox" id="availability" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <strong id="availabilityText" class="active-text">Available</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" id="opportunities">
+            <div class="panel-heading">
+                <div>
+                    <h2>Donation Opportunities</h2>
+                    <p>Sample opportunities for registered donors</p>
+                </div>
+                <span class="tag">2 Opportunities</span>
+            </div>
+
+            <div class="opportunity">
+                <div class="op-date"><strong>15</strong><span>DEC</span></div>
+                <div class="op-details">
+                    <h3>Community Blood Donation Drive</h3>
+                    <p>Community Hospital</p>
+                    <small>Mamburao, Occidental Mindoro</small>
+                </div>
+                <span class="op-status">Upcoming</span>
+            </div>
+
+            <div class="opportunity">
+                <div class="op-date"><strong>20</strong><span>DEC</span></div>
+                <div class="op-details">
+                    <h3>Local Blood Donation Activity</h3>
+                    <p>District Hospital</p>
+                    <small>Mamburao, Occidental Mindoro</small>
+                </div>
+                <span class="op-status">Upcoming</span>
+            </div>
+        </section>
+
+        <section class="panel table-panel" id="history">
+            <div class="panel-heading">
+                <div>
+                    <h2>Donation History</h2>
+                    <p>Your sample donation records</p>
+                </div>
+            </div>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Donation Date</th>
+                            <th>Location</th>
+                            <th>Blood Type</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>August 12, 2026</td><td>Community Hospital</td><td>O+</td><td><span class="badge completed-badge">Completed</span></td></tr>
+                        <tr><td>May 10, 2026</td><td>District Hospital</td><td>O+</td><td><span class="badge completed-badge">Completed</span></td></tr>
+                        <tr><td>January 08, 2026</td><td>Community Hospital</td><td>O+</td><td><span class="badge completed-badge">Completed</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel" id="notifications">
+            <div class="panel-heading">
+                <div>
+                    <h2>Notifications</h2>
+                    <p>Recent donor updates</p>
+                </div>
+            </div>
+            <div class="activity">
+                <span class="dot red-dot"></span>
+                <div><strong>Welcome to GPBD!</strong><small>Your donor account has been registered.</small></div>
+            </div>
+            <div class="activity">
+                <span class="dot green-dot"></span>
+                <div><strong>Donation opportunity available</strong><small>A sample donation activity has been posted.</small></div>
+            </div>
+        </section>
+
+        <section class="panel" id="settings">
+            <div class="panel-heading">
+                <div>
+                    <h2>Account Settings</h2>
+                    <p>Manage your account preferences</p>
+                </div>
+            </div>
+            <div class="settings">
+                <div><strong>Profile Information</strong><small>Review your registered information.</small></div>
+                <button type="button" onclick="alert('Connect this feature to your backend later.')">Manage Account</button>
+            </div>
+        </section>
+
+        <footer>GPBD Donor Portal · Connecting Donors. Saving Lives.</footer>
+    </main>
+</div>
+
+<script>
+document.getElementById("today").textContent =
+    new Date().toLocaleDateString("en-PH", {
+        month: "long", day: "numeric", year: "numeric"
+    });
+
+document.getElementById("availability").addEventListener("change", function () {
+    document.getElementById("availabilityText").textContent =
+        this.checked ? "Available" : "Unavailable";
+});
+</script>
+
+</body>
+</html>

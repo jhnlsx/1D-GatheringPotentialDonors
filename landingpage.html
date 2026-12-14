@@ -4,168 +4,275 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Potential Blood Donor Gathering System</title>
+    <title>GPBD | Gathering Potential Blood Donors</title>
 
     <link rel="stylesheet" href="landingpage.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
     <!-- NAVIGATION BAR -->
-    <header class="navbar">
+    <header class="header">
+        <nav class="navbar container">
 
-        <div class="logo-section">
-            <div class="logo">♥</div>
+            <a href="#home" class="logo">
+                <span class="logo-icon">+</span>
+                <span>GPBD<span class="logo-dot">.</span></span>
+            </a>
 
-            <div class="logo-text">
-                <h3>Potential Blood Donor</h3>
-                <p>Gathering System</p>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#donation">Blood Donation</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="auth/login.html" class="login-btn">Login</a>
+                <a href="auth/register.html" class="register-btn">Register</a>
             </div>
-        </div>
 
-        <nav>
-            <a href="ddashboard.html">Home</a>
-            <a href="#">About</a>
-            <a href="#">Contact</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                ☰
+            </button>
+
         </nav>
-
-        <div class="menu">☰</div>
-
     </header>
 
 
     <!-- HERO SECTION -->
-    <section class="hero">
+    <section class="hero" id="home">
 
-        <div class="hero-content">
+        <div class="hero-overlay"></div>
 
-            <h1>
-                Find. Connect.<br>
-                <span>Help Save Lives.</span>
-            </h1>
+        <div class="container hero-content">
 
-            <p>
-                A web-based platform for gathering
-                potential blood donor information and
-                coordinating blood donor requests.
-            </p>
+            <div class="hero-text">
 
-            <div class="hero-buttons">
-                <a href="#" class="btn">
-                    🩸 I Want to Donate Blood →
-                </a>
+                <span class="hero-label">
+                    GATHERING POTENTIAL BLOOD DONORS
+                </span>
 
-                <a href="#" class="btn outline">
-                    👥 I Need a Blood Donor →
-                </a>
+                <h1>
+                    Be a Donor.<br>
+                    Be Someone's <span>Hope.</span>
+                </h1>
+
+                <p>
+                    Connecting potential blood donors with patients in need.
+                    Every connection can make a meaningful difference.
+                    Together, we can build a community that cares.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="auth/register.html" class="btn-primary">
+                        Become a Donor <span>→</span>
+                    </a>
+
+                    <a href="#about" class="btn-secondary">
+                        Learn More
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    <span class="note-icon">♥</span>
+                    <span>One community. One purpose. Saving lives.</span>
+                </div>
+
             </div>
 
         </div>
 
-        <div class="hero-image">
-            <div class="heart-shape">♡</div>
-            <div class="blood-drop">
-                ♥
-                <small>❤</small>
-            </div>
+        <div class="hero-bottom">
+            <span>DONATE BLOOD</span>
+            <span class="hero-line"></span>
+            <span>SHARE HOPE</span>
         </div>
 
     </section>
 
 
-    <!-- ROLE SECTION -->
-    <section class="roles">
+    <!-- INTRODUCTION SECTION -->
+    <section class="about section-padding" id="about">
 
-        <h2>Choose Your Role</h2>
+        <div class="container about-grid">
 
-        <div class="red-line"></div>
+            <div class="about-image">
+                <img
+                    src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=900&q=85"
+                    alt="Blood donation activity"
+                >
 
-        <p class="role-description">
-            Select the option that best describes you and get started
-        </p>
+                <div class="image-caption">
+                    <span>♥</span>
+                    Every donation matters.
+                </div>
+            </div>
 
+            <div class="about-content">
 
-        <div class="role-container">
+                <span class="section-label">ABOUT GPBD</span>
 
-            <!-- DONOR -->
-            <div class="role-card">
-
-                <div class="role-icon">🩸</div>
-
-                <h3>Potential Donor</h3>
+                <h2>
+                    Connecting Donors.<br>
+                    <span>Saving Lives.</span>
+                </h2>
 
                 <p>
-                    Be part of the solution.
-                    Regular and save lives
-                    by becoming a blood donor.
+                    Gathering Potential Blood Donors (GPBD) is a platform
+                    designed to connect potential blood donors with
+                    individuals who need blood assistance.
                 </p>
 
-                <a href="login.html" class="register-btn">
-                    Register / Login
+                <p>
+                    Our goal is to make donor searching more organized,
+                    accessible, and convenient through a centralized
+                    platform.
+                </p>
+
+                <a href="#how-it-works" class="text-link">
+                    Discover How It Works →
                 </a>
 
             </div>
-
-
-            <!-- REQUESTER -->
-            <div class="role-card">
-
-                <div class="role-icon">👥</div>
-
-                <h3>Blood Requester</h3>
-
-                <p>
-                    Need a blood donor?
-                    Submit a request and get
-                    connected with potential donors.
-                </p>
-
-                <a href="login.html" class="register-btn">
-                    Register / Login
-                </a>
-
-            </div>
-
-
-            <!-- OFFICIAL -->
-            <div class="role-card">
-
-                <div class="role-icon">👤</div>
-
-                <h3>Authorized Official</h3>
-
-                <p>
-                    Need a blood donor?
-                    Submit a request and get
-                    connected with potential donors.
-                </p>
-
-                <a href="login.html" class="register-btn">
-                    Register / Login
-                </a>
-
-            </div>
-
-        </div>
-
-
-        <!-- NOTICE -->
-        <div class="notice">
-
-            <div class="notice-icon">✚</div>
-
-            <p>
-                Medical screening and eligibility decisions are handled
-                by authorized blood service personnel.
-            </p>
 
         </div>
 
     </section>
 
 
-    <!-- BOTTOM DESIGN -->
-    <div class="bottom-wave"></div>
+    <!-- HOW IT WORKS SECTION -->
+    <section class="how-section section-padding" id="how-it-works">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">SIMPLE PROCESS</span>
+
+                <h2>How GPBD Works</h2>
+
+                <p>
+                    A simple way to connect potential donors and patients.
+                </p>
+            </div>
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">👤</div>
+                    <h3>Create an Account</h3>
+                    <p>
+                        Register as a donor or patient to access the platform.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">🔍</div>
+                    <h3>Find a Connection</h3>
+                    <p>
+                        Donors and patients can connect through the platform.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">❤️</div>
+                    <h3>Make a Difference</h3>
+                    <p>
+                        Coordinate with the appropriate healthcare facility
+                        for donation arrangements.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BLOOD DONATION SECTION -->
+    <section class="donation-section section-padding" id="donation">
+
+        <div class="container donation-content">
+
+            <div>
+                <span class="section-label">BE PART OF THE COMMUNITY</span>
+
+                <h2>
+                    Your kindness can<br>
+                    give someone <span>hope.</span>
+                </h2>
+
+                <p>
+                    Take the first step. Join our community and help connect
+                    people who are willing to donate with those in need.
+                </p>
+
+                <a href="auth/register.html" class="btn-primary">
+                    Join GPBD Today →
+                </a>
+            </div>
+
+            <div class="donation-symbol">
+                <span>+</span>
+                <p>GIVE BLOOD<br>GIVE HOPE</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    <span class="logo-icon">+</span>
+                    <span>GPBD<span class="logo-dot">.</span></span>
+                </a>
+
+                <p>
+                    Connecting potential blood donors with patients in need.
+                    Together, we make a difference.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#donation">Blood Donation</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Account</h3>
+                <a href="auth/login.html">Login</a>
+                <a href="auth/register.html">Register</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © <span id="year"></span> Gathering Potential Blood Donors.
+                All Rights Reserved.
+            </p>
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
 
 </body>
 </html>

@@ -1,222 +1,684 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us | BloodLink</title>
-    <link rel="stylesheet" href="about.css">
-</head>
-<body>
+/* =====================================
+   ADMIN DASHBOARD
+===================================== */
 
-    <!-- NAVIGATION BAR -->
-    <header class="navbar">
-        <a href="home.html" class="logo">
-            <span class="logo-icon">♥</span>
-            <h3>Potential Blood Donor</h3>
-                <p>Gathering System</p>
-        </a>
+body {
+    margin: 0;
+    background: #f5f6f8;
+    color: #292929;
+    font-family: 'Poppins', sans-serif;
+}
 
-        <nav class="nav-links">
-            <a href="home.html">Home</a>
-            <a href="about.html" class="active">About Us</a>
-            <a href="requests.html">Blood Requests</a>
-            <a href="register.html">Become a Donor</a>
-        </nav>
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #ffffff;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+}
 
-        <div class="nav-buttons">
-            <a href="login.html" class="login-btn">Log In</a>
-            <a href="register.html" class="signup-btn">Join Us</a>
-        </div>
-    </header>
+.navbar {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 
-    <!-- ABOUT HERO -->
-    <main>
+.admin-nav-label {
+    color: #c51e2b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
 
-        <section class="about-hero">
-            <div class="about-hero-content">
-                <span class="tagline">♥ ABOUT BLOODLINK</span>
+.admin-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
 
-                <h1>
-                    Connecting Donors.<br>
-                    <span>Inspiring Hope.</span>
-                </h1>
+.admin-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #c51e2b;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
 
-                <p>
-                    BloodLink is a proposed Potential Blood Donor
-                    Gathering System designed to help connect potential
-                    blood donors with individuals who need blood
-                    donations. Our goal is to make donor information
-                    and blood requests easier to organize and access.
-                </p>
+.admin-user strong,
+.admin-user small {
+    display: block;
+}
 
-                <a href="register.html" class="primary-btn">
-                    Become a Donor &nbsp; →
-                </a>
-            </div>
+.admin-user strong {
+    font-size: 12px;
+}
 
-            <div class="about-hero-visual">
-                <div class="heart-circle">
-                    <span>♥</span>
-                </div>
+.admin-user small {
+    color: #888;
+    font-size: 10px;
+}
 
-                <div class="floating-heart heart-one">♥</div>
-                <div class="floating-heart heart-two">♡</div>
-                <div class="floating-heart heart-three">♥</div>
-            </div>
-        </section>
 
-        <!-- WHO WE ARE -->
-        <section class="who-section">
-            <div class="section-heading">
-                <span class="section-label">WHO WE ARE</span>
-                <h2>About <span>Our System</span></h2>
-            </div>
+/* MAIN LAYOUT */
 
-            <div class="who-content">
-                <div class="who-card">
-                    <div class="card-icon">♥</div>
-                    <h3>Our Purpose</h3>
-                    <p>
-                        BloodLink aims to provide an organized platform
-                        for gathering potential blood donor information
-                        and presenting blood donation requests in one
-                        accessible place.
-                    </p>
-                </div>
+.admin-dashboard {
+    display: flex;
+    min-height: calc(100vh - 75px);
+}
 
-                <div class="who-card">
-                    <div class="card-icon">◎</div>
-                    <h3>Our Goal</h3>
-                    <p>
-                        Our goal is to help improve communication
-                        between potential donors and people seeking
-                        blood donors through a simple and
-                        user-friendly system.
-                    </p>
-                </div>
+.admin-sidebar {
+    width: 245px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-right: 1px solid #eeeeee;
+    padding: 30px 18px;
+}
 
-                <div class="who-card">
-                    <div class="card-icon">♡</div>
-                    <h3>Our Commitment</h3>
-                    <p>
-                        We aim to promote awareness about blood
-                        donation, encourage community participation,
-                        and support efforts that may help save lives.
-                    </p>
-                </div>
-            </div>
-        </section>
+.sidebar-heading {
+    color: #999;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0 12px;
+    margin-bottom: 15px;
+}
 
-        <!-- MISSION AND VISION -->
-        <section class="mission-section">
-            <div class="mission-card">
-                <div class="mission-icon">🎯</div>
-                <span class="section-label">OUR MISSION</span>
-                <h2>Making Connections Easier</h2>
-                <p>
-                    To develop an accessible and organized system
-                    that gathers potential donor information and
-                    helps users view blood requests, supporting
-                    awareness and community participation in
-                    blood donation.
-                </p>
-            </div>
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin-bottom: 7px;
+    border-radius: 6px;
+    color: #666;
+    text-decoration: none;
+    font-size: 12px;
+    transition: .2s;
+}
 
-            <div class="vision-card">
-                <div class="mission-icon">🌟</div>
-                <span class="section-label">OUR VISION</span>
-                <h2>A Community That Cares</h2>
-                <p>
-                    To help build a community where people are more
-                    aware of blood donation and where potential
-                    donors can be easier to identify and contact
-                    through an organized system.
-                </p>
-            </div>
-        </section>
+.sidebar-link span {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+}
 
-        <!-- HOW IT WORKS -->
-        <section class="process-section">
-            <div class="section-heading">
-                <span class="section-label">HOW IT WORKS</span>
-                <h2>Three Simple <span>Steps</span></h2>
-                <p>
-                    Learn how users can interact with the BloodLink
-                    system.
-                </p>
-            </div>
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: #fff0f0;
+    color: #c51e2b;
+    font-weight: 600;
+}
 
-            <div class="process-container">
+.sidebar-bottom-heading {
+    margin-top: 35px;
+}
 
-                <div class="process-item">
-                    <div class="process-number">01</div>
-                    <h3>Register</h3>
-                    <p>
-                        Users can provide their information to create
-                        a potential donor profile.
-                    </p>
-                </div>
+.logout-link {
+    color: #c51e2b;
+}
 
-                <div class="process-line"></div>
+.admin-main {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
 
-                <div class="process-item">
-                    <div class="process-number">02</div>
-                    <h3>View Information</h3>
-                    <p>
-                        Users can explore available blood request
-                        information presented by the system.
-                    </p>
-                </div>
+.dashboard-mobile-top {
+    display: none;
+}
 
-                <div class="process-line"></div>
 
-                <div class="process-item">
-                    <div class="process-number">03</div>
-                    <h3>Connect</h3>
-                    <p>
-                        The system aims to make potential donor
-                        information easier to organize and access.
-                    </p>
-                </div>
+/* PAGE HEADING */
 
-            </div>
-        </section>
+.dashboard-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
 
-        <!-- CALL TO ACTION -->
-        <section class="cta-section">
-            <div>
-                <span class="cta-label">BE PART OF THE COMMUNITY</span>
-                <h2>Together, We Can Spread Hope.</h2>
-                <p>
-                    Learn more about blood donation and become part
-                    of a community that cares.
-                </p>
-            </div>
+.section-label {
+    color: #c51e2b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
 
-            <a href="register.html" class="cta-btn">
-                Join BloodLink &nbsp; →
-            </a>
-        </section>
+.dashboard-heading h1 {
+    font-size: 28px;
+    margin: 8px 0;
+}
 
-    </main>
+.dashboard-heading p {
+    color: #888;
+    font-size: 12px;
+    margin: 0;
+}
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <a href="home.html" class="footer-logo">♥ BloodLink</a>
+.dashboard-date {
+    color: #777;
+    font-size: 12px;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 12px 16px;
+}
 
-        <p>Connecting donors. Supporting lives. Spreading hope.</p>
 
-        <div class="footer-links">
-            <a href="home.html">Home</a>
-            <a href="about.html">About Us</a>
-            <a href="requests.html">Blood Requests</a>
-        </div>
+/* STATISTICS */
 
-        <p class="copyright">
-            © 2026 BloodLink. All rights reserved.
-        </p>
-    </footer>
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
 
-</body>
-</html>
+.stat-card {
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.025);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #777;
+    font-size: 11px;
+    gap: 8px;
+}
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 19px;
+}
+
+.red-icon {
+    background: #fff0f0;
+    color: #c51e2b;
+}
+
+.green-icon {
+    background: #eaf8ef;
+    color: #269653;
+}
+
+.blue-icon {
+    background: #edf4ff;
+    color: #3976c9;
+}
+
+.orange-icon {
+    background: #fff4e8;
+    color: #d98226;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin: 15px 0 5px;
+}
+
+.stat-card small {
+    color: #999;
+    font-size: 10px;
+}
+
+
+/* PANELS */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.dashboard-panel {
+    min-width: 0;
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.025);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.panel-heading h2 {
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+.panel-heading p {
+    color: #999;
+    font-size: 10px;
+    margin: 0;
+}
+
+.panel-heading > a {
+    color: #c51e2b;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+
+/* REQUEST STATUS */
+
+.request-status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.status-box {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 17px 12px;
+    border-radius: 7px;
+    font-size: 10px;
+}
+
+.status-number {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.pending-box {
+    background: #fff6e8;
+    color: #bd7a18;
+}
+
+.approved-box {
+    background: #edf8f0;
+    color: #26814b;
+}
+
+.completed-box {
+    background: #edf4ff;
+    color: #3976c9;
+}
+
+.request-note {
+    margin-top: 20px;
+    padding: 12px;
+    background: #fafafa;
+    border-radius: 5px;
+    color: #888;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.request-note strong {
+    color: #555;
+}
+
+
+/* ACTIVITIES */
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.red-dot {
+    background: #c51e2b;
+}
+
+.green-dot {
+    background: #269653;
+}
+
+.blue-dot {
+    background: #3976c9;
+}
+
+.activity-item strong,
+.activity-item small {
+    display: block;
+}
+
+.activity-item strong {
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.activity-item small {
+    color: #999;
+    font-size: 10px;
+}
+
+
+/* REQUEST TABLE */
+
+.table-panel {
+    margin-bottom: 22px;
+}
+
+.table-heading {
+    align-items: center;
+}
+
+.table-heading input {
+    width: 200px;
+    max-width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 5px;
+    outline: none;
+    font-family: inherit;
+    font-size: 10px;
+}
+
+.table-heading input:focus {
+    border-color: #c51e2b;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.request-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.request-table th {
+    background: #fafafa;
+    color: #777;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 14px;
+}
+
+.request-table td {
+    color: #555;
+    font-size: 10px;
+    padding: 15px 14px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.request-table td strong {
+    color: #c51e2b;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.status-badge.pending {
+    background: #fff5e6;
+    color: #bd7a18;
+}
+
+.status-badge.approved {
+    background: #eaf8ef;
+    color: #26814b;
+}
+
+.status-badge.completed {
+    background: #edf4ff;
+    color: #3976c9;
+}
+
+.view-btn {
+    border: none;
+    background: #fff0f0;
+    color: #c51e2b;
+    padding: 7px 13px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.view-btn:hover {
+    background: #c51e2b;
+    color: white;
+}
+
+.no-results {
+    display: none;
+    text-align: center;
+    color: #999;
+    padding: 25px;
+    font-size: 12px;
+}
+
+
+/* MANAGEMENT CARDS */
+
+.management-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.management-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #c51e2b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.patient-icon {
+    background: #edf4ff;
+    color: #3976c9;
+}
+
+.management-content h3 {
+    font-size: 17px;
+    margin: 0 0 5px;
+}
+
+.management-content p {
+    color: #999;
+    font-size: 10px;
+    margin: 0;
+}
+
+.management-link {
+    display: inline-block;
+    color: #c51e2b;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.admin-footer-note {
+    color: #aaa;
+    text-align: center;
+    font-size: 10px;
+    padding: 20px 0 5px;
+}
+
+
+/* MOBILE SIDEBAR BUTTON */
+
+.sidebar-toggle {
+    border: none;
+    background: #c51e2b;
+    color: white;
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin-main {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-nav-label {
+        display: none;
+    }
+
+    .admin-sidebar {
+        position: fixed;
+        top: 75px;
+        left: -260px;
+        bottom: 0;
+        z-index: 900;
+        overflow-y: auto;
+        transition: left .3s;
+        box-shadow: 5px 0 15px rgba(0,0,0,.05);
+    }
+
+    .admin-sidebar.show {
+        left: 0;
+    }
+
+    .admin-main {
+        width: 100%;
+        padding: 20px 15px;
+    }
+
+    .dashboard-mobile-top {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 25px;
+    }
+
+    .dashboard-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 23px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        width: 92%;
+    }
+
+    .admin-user strong {
+        font-size: 10px;
+    }
+
+    .admin-user small {
+        font-size: 9px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 24px;
+    }
+
+    .stat-top {
+        font-size: 9px;
+    }
+
+    .stat-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 15px;
+    }
+
+    .dashboard-panel {
+        padding: 17px;
+    }
+
+    .request-status-grid {
+        gap: 7px;
+    }
+
+    .status-box {
+        padding: 12px 8px;
+    }
+
+    .status-number {
+        font-size: 21px;
+    }
+
+    .table-heading {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .table-heading input {
+        width: 100%;
+    }
+}

@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | GPBD</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="patient_dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="patient-header">
+    <div class="patient-brand">
+        <span class="logo-text">GPBD</span>
+        <span class="header-role">PATIENT PANEL</span>
+    </div>
+
+    <div class="header-user">
+        <div class="user-avatar">JL</div>
+        <div class="user-info">
+            <strong id="headerName">John Luis</strong>
+            <small>Patient</small>
+        </div>
+    </div>
+</header>
+
+<div class="patient-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="patient-sidebar" id="patientSidebar">
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar">JL</div>
+            <h3 id="sidebarName">John Luis</h3>
+            <p>Patient Account</p>
+        </div>
+
+        <nav class="patient-menu">
+            <a href="#dashboard" class="patient-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#new-request" class="patient-link">
+                <span>＋</span> New Blood Request
+            </a>
+
+            <a href="#request-history" class="patient-link">
+                <span>▤</span> Request History
+            </a>
+
+            <a href="#donor-updates" class="patient-link">
+                <span>♡</span> Donor Updates
+            </a>
+
+            <a href="#notifications" class="patient-link">
+                <span>♧</span> Notifications
+            </a>
+
+            <a href="#profile" class="patient-link">
+                <span>♙</span> My Profile
+            </a>
+
+            <a href="#settings" class="patient-link">
+                <span>⚙</span> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="index.html" class="patient-link logout">
+                <span>⇥</span> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="patient-main" id="dashboard">
+
+        <div class="mobile-top">
+            <button id="sidebarToggle">☰</button>
+            <span>Patient Dashboard</span>
+        </div>
+
+        <div class="page-heading">
+            <div>
+                <h1>Patient Dashboard</h1>
+                <p>Welcome back! Manage your blood requests here.</p>
+            </div>
+            <span id="currentDate"></span>
+        </div>
+
+        <!-- STATISTICS -->
+        <section class="patient-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon red">▤</div>
+                <div>
+                    <p>Total Requests</p>
+                    <h2>3</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">◷</div>
+                <div>
+                    <p>Pending Requests</p>
+                    <h2>1</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div>
+                    <p>Approved Requests</p>
+                    <h2>1</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">♧</div>
+                <div>
+                    <p>Notifications</p>
+                    <h2>2</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CONTENT GRID -->
+        <section class="patient-content-grid">
+
+            <!-- LATEST REQUEST -->
+            <div class="patient-panel request-panel">
+                <div class="panel-heading">
+                    <h3>Latest Blood Request</h3>
+                    <span class="status pending">Pending</span>
+                </div>
+
+                <div class="blood-type">
+                    <strong>O+</strong>
+                    <span>Requested Blood Type</span>
+                </div>
+
+                <div class="request-details">
+                    <div>
+                        <small>Request ID</small>
+                        <strong>GPBD-001</strong>
+                    </div>
+
+                    <div>
+                        <small>Hospital</small>
+                        <strong>District Hospital</strong>
+                    </div>
+
+                    <div>
+                        <small>Date Needed</small>
+                        <strong>December 15, 2026</strong>
+                    </div>
+
+                    <div>
+                        <small>Units Needed</small>
+                        <strong>2 Units</strong>
+                    </div>
+                </div>
+
+                <p class="demo-note">Sample information for demonstration purposes.</p>
+            </div>
+
+            <!-- QUICK ACTION -->
+            <div class="patient-panel quick-panel" id="new-request">
+                <h3>Need Blood Donation?</h3>
+                <p>Create a new blood request and provide the necessary information.</p>
+
+                <a href="blood_request.html" class="primary-btn">
+                    + Create Blood Request
+                </a>
+            </div>
+
+        </section>
+
+        <!-- REQUEST HISTORY -->
+        <section class="patient-panel history-panel" id="request-history">
+            <div class="panel-heading">
+                <h3>Recent Blood Requests</h3>
+                <a href="#request-history">View All</a>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="patient-table">
+                    <thead>
+                        <tr>
+                            <th>Request ID</th>
+                            <th>Blood Type</th>
+                            <th>Hospital</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>GPBD-001</td>
+                            <td>O+</td>
+                            <td>District Hospital</td>
+                            <td>Dec 15, 2026</td>
+                            <td><span class="status pending">Pending</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>GPBD-002</td>
+                            <td>A+</td>
+                            <td>District Hospital</td>
+                            <td>Dec 10, 2026</td>
+                            <td><span class="status approved">Approved</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>GPBD-003</td>
+                            <td>O+</td>
+                            <td>Community Hospital</td>
+                            <td>Dec 05, 2026</td>
+                            <td><span class="status completed">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- DONOR UPDATES AND NOTIFICATIONS -->
+        <section class="patient-content-grid lower-grid">
+
+            <div class="patient-panel" id="donor-updates">
+                <div class="panel-heading">
+                    <h3>Donor Updates</h3>
+                </div>
+
+                <div class="update-item">
+                    <div class="update-icon">♡</div>
+                    <div>
+                        <strong>Donor Matching</strong>
+                        <p>Your request is waiting for donor matching.</p>
+                        <small>Sample update</small>
+                    </div>
+                </div>
+
+                <div class="update-item">
+                    <div class="update-icon">✓</div>
+                    <div>
+                        <strong>Request Review</strong>
+                        <p>Your request is being reviewed by the administrator.</p>
+                        <small>Sample update</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="patient-panel" id="notifications">
+                <div class="panel-heading">
+                    <h3>Notifications</h3>
+                    <span class="notification-count">2 New</span>
+                </div>
+
+                <div class="notification-item">
+                    <strong>Request Submitted</strong>
+                    <p>Your blood request has been recorded.</p>
+                    <small>Sample notification</small>
+                </div>
+
+                <div class="notification-item">
+                    <strong>Account Reminder</strong>
+                    <p>Keep your contact information updated.</p>
+                    <small>Sample notification</small>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PROFILE -->
+        <section class="patient-panel profile-panel" id="profile">
+            <div class="panel-heading">
+                <h3>My Profile</h3>
+            </div>
+
+            <div class="profile-details">
+                <div>
+                    <small>Full Name</small>
+                    <strong>John Luis</strong>
+                </div>
+
+                <div>
+                    <small>Blood Type</small>
+                    <strong>O+</strong>
+                </div>
+
+                <div>
+                    <small>Email Address</small>
+                    <strong>john@example.com</strong>
+                </div>
+
+                <div>
+                    <small>Account Type</small>
+                    <strong>Patient</strong>
+                </div>
+            </div>
+        </section>
+
+        <footer class="patient-footer">
+            <p>© <span id="currentYear"></span> GPBD - Gathering Potential Blood Donors.</p>
+            <p>Connecting Donors. Saving Lives.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="patient_dashboard.js"></script>
+</body>
+</html>
