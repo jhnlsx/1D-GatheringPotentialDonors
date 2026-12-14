@@ -1,107 +1,117 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Register - Potential Blood Donor</title>
-
-    <link rel="stylesheet" href="rstyle.css">
+    <title>GPBD | Register</title>
+    <link rel="stylesheet" href="register.css">
 </head>
-
 <body>
 
-    <div class="register-container">
+<header class="header">
+    <a href="index.html" class="logo">GPBD</a>
+    <span class="header-text">Gathering Potential Blood Donors</span>
+</header>
 
-        <h2>Potential Blood Donor</h2>
+<main class="register-container">
 
-        <p>Gathering System</p>
+    <section class="register-card">
+        <div class="register-heading">
+            <div class="logo-icon">G</div>
+            <h1>Create Account</h1>
+            <p>Register to become part of GPBD</p>
+        </div>
 
-        <h1>Create Account</h1>
+        <form id="registerForm">
 
-        <p class="description">
-            Register your account to become part of our
-            potential blood donor gathering system.
-        </p>
+            <div class="form-grid">
 
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName"
+                        placeholder="Enter first name" required>
+                </div>
 
-        <form action="profile.html" method="get">
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName"
+                        placeholder="Enter last name" required>
+                </div>
 
-            <label for="fullname">Full Name</label>
-            <input
-                type="text"
-                id="fullname"
-                name="fullname"
-                placeholder="Enter your full name"
-                required
-            >
+                <div class="form-group">
+                    <label for="role">Register As</label>
+                    <select id="role" required>
+                        <option value="">Select account type</option>
+                        <option value="patient">Patient</option>
+                        <option value="donor">Donor</option>
+                    </select>
+                </div>
 
+                <div class="form-group">
+                    <label for="contact">Contact Number</label>
+                    <input type="tel" id="contact"
+                        placeholder="Enter contact number" required>
+                </div>
 
-            <label for="email">Email Address</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Enter your email"
-                required
-            >
+                <div class="form-group full">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                        placeholder="Enter email address" required>
+                </div>
 
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password"
+                        placeholder="Create password" required>
+                </div>
 
-            <label for="contact">Contact Number</label>
-            <input
-                type="tel"
-                id="contact"
-                name="contact"
-                placeholder="Enter your contact number"
-                required
-            >
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword"
+                        placeholder="Confirm password" required>
+                </div>
 
-
-            <label for="password">Password</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Create a password"
-                required
-            >
-
-
-            <label for="confirm-password">Confirm Password</label>
-            <input
-                type="password"
-                id="confirm-password"
-                name="confirm-password"
-                placeholder="Confirm your password"
-                required
-            >
-
+            </div>
 
             <label class="terms">
-                <input type="checkbox" required>
-                I agree to the terms and conditions.
+                <input type="checkbox" id="agreeTerms" required>
+                I agree to the Terms and Conditions.
             </label>
 
-
-            <button type="submit">
+            <button type="submit" class="register-btn">
                 Create Account
             </button>
 
+            <p id="message" class="message"></p>
+
         </form>
 
-
-        <p class="login-link">
+        <div class="login-link">
             Already have an account?
-            <a href="login.html">Login here</a>
+            <a href="login.html">Login Here</a>
+        </div>
+
+        <a href="index.html" class="back-home">← Back to Home</a>
+    </section>
+
+    <section class="register-info">
+        <span class="info-label">JOIN GPBD TODAY</span>
+        <h2>Be Part of Something Meaningful.</h2>
+        <p>
+            Create your account and connect with a community
+            dedicated to helping people through blood donation.
         </p>
+        <div class="info-line"></div>
+        <p class="info-bottom">Connecting Donors. Saving Lives.</p>
+    </section>
 
+</main>
 
-        <footer>
-            <p>1. Register ──────── 2. Complete Profile</p>
-            <p>3. Verification ──────── 4. Ready</p>
-        </footer>
+<footer>
+    © <span id="currentYear"></span> GPBD. All Rights Reserved.
+</footer>
 
-    </div>
-
+<script src="register.js"></script>
 </body>
 </html>

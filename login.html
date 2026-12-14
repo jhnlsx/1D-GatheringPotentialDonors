@@ -1,123 +1,99 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Login - Potential Blood Donor</title>
-
-    <!-- Separate CSS -->
-    <link rel="stylesheet" href="lstyle.css">
+    <title>GPBD | Login</title>
+    <link rel="stylesheet" href="login.css">
 </head>
-
 <body>
 
-    <div class="page">
+    <header class="header">
+        <a href="index.html" class="logo">GPBD</a>
+        <span class="header-text">Gathering Potential Blood Donors</span>
+    </header>
 
-        <div class="login-card">
+    <main class="login-container">
 
-            <!-- Header -->
-            <header class="header">
-                <h3>
-                    <span class="blood-drop">♦</span>
-                    Potential Blood Donor
-                </h3>
+        <section class="login-card">
 
-                <p>Login to your account!</p>
-            </header>
+            <div class="login-heading">
+                <div class="logo-icon">G</div>
+                <h1>Welcome Back!</h1>
+                <p>Login to your GPBD account</p>
+            </div>
 
+            <form id="loginForm">
 
-            <!-- Login Content -->
-            <main class="login-content">
-
-                <h1>
-                    Welcome <span>Back!</span>
-                </h1>
-
-                <p class="description">
-                    Please login to continue and access your
-                    donor account.
-                </p>
-
-
-                <!-- Login Form -->
-                <form action="#" method="post">
-
-                    <div class="input-group">
-                        <label for="email">Email Address</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Enter your email"
-                            required
-                        >
-                    </div>
-
-
-                    <div class="input-group">
-                        <label for="password">Password</label>
-
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Enter your password"
-                            required
-                        >
-                    </div>
-
-
-                    <div class="form-options">
-
-                        <label class="remember">
-                            <input type="checkbox" name="remember">
-                            <span>Remember me</span>
-                        </label>
-
-                        <a href="fpassword.html" class="forgot">
-                            Forgot Password?
-                        </a>
-
-                    </div>
-
-
-                    <button
-                        type="button"
-                        class="login-btn"
-                        onclick="window.location.href='profile.html'">
-                        Login
-                        </button>
-
-                </form>
-
-
-                <div class="register">
-                    Don't have an account?
-                    <a href="register.html">Register here</a>
+                <div class="form-group">
+                    <label for="role">Login As</label>
+                    <select id="role" required>
+                        <option value="">Select your account type</option>
+                        <option value="patient">Patient</option>
+                        <option value="donor">Donor</option>
+                        <option value="admin">Admin</option>
+                    </select>
                 </div>
 
-            </main>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                        placeholder="Enter your email" required>
+                </div>
 
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password"
+                        placeholder="Enter your password" required>
+                </div>
 
-            <!-- Footer -->
-            <footer>
-                <p>
-                    <span>1.</span> Register
-                    <b>────────</b>
-                    <span>2.</span> Complete Profile
-                </p>
+                <div class="form-options">
+                    <label class="remember">
+                        <input type="checkbox" id="remember">
+                        Remember me
+                    </label>
+                    <a href="#" id="forgotPassword">Forgot Password?</a>
+                </div>
 
-                <p>
-                    <span>3.</span> Verification
-                    <b>────────</b>
-                    <span>4.</span> Ready
-                </p>
-            </footer>
+                <button type="submit" class="login-btn">
+                    Login to Account
+                </button>
 
-        </div>
+                <p id="message" class="message"></p>
 
-    </div>
+            </form>
 
+            <div class="register-link">
+                Don't have an account?
+                <a href="register.html">Create Account</a>
+            </div>
+
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+        </section>
+
+        <section class="login-info">
+            <span class="info-label">GPBD SYSTEM</span>
+            <h2>Connecting Donors.<br>Saving Lives.</h2>
+            <p>
+                A platform that connects potential blood donors
+                with patients who need blood assistance.
+            </p>
+            <div class="info-line"></div>
+            <p class="info-bottom">
+                Together, we can make a difference.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        © <span id="currentYear"></span> GPBD. All Rights Reserved.
+    </footer>
+
+    <script src="login.js"></script>
 </body>
 </html>

@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Request | GPBD</title>
+
+    <link rel="stylesheet" href="request.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="logo">GPBD</a>
+
+        <div class="header-right">
+            <span class="panel-label">PATIENT PANEL</span>
+            <div class="header-avatar">P</div>
+
+            <div class="header-user">
+                <strong>John Luis</strong>
+                <small>Patient Account</small>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="patientSidebar">
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar">P</div>
+                <h3>John Luis</h3>
+                <p>Patient</p>
+                <span class="account-status">● Active Account</span>
+            </div>
+
+            <div class="menu-section">
+                <small class="menu-title">MAIN MENU</small>
+
+                <nav class="menu-links">
+                    <a href="patient_dashboard.html" class="menu-link">
+                        <span>▦</span> Dashboard
+                    </a>
+
+                    <a href="blood_request.html" class="menu-link active">
+                        <span>＋</span> New Blood Request
+                    </a>
+
+                    <a href="patient_dashboard.html#request-history" class="menu-link">
+                        <span>▤</span> Request History
+                    </a>
+
+                    <a href="patient_dashboard.html#donor-updates" class="menu-link">
+                        <span>♥</span> Donor Updates
+                    </a>
+
+                    <a href="patient_dashboard.html#notifications" class="menu-link">
+                        <span>♧</span> Notifications
+                    </a>
+                </nav>
+            </div>
+
+            <div class="menu-section account-section">
+                <small class="menu-title">ACCOUNT</small>
+
+                <nav class="menu-links">
+                    <a href="patient_dashboard.html#profile" class="menu-link">
+                        <span>♙</span> My Profile
+                    </a>
+
+                    <a href="patient_dashboard.html#settings" class="menu-link">
+                        <span>⚙</span> Settings
+                    </a>
+
+                    <a href="index.html" class="menu-link logout">
+                        <span>⇥</span> Logout
+                    </a>
+                </nav>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <div class="mobile-menu">
+                <button id="sidebarToggle">☰</button>
+                <span>New Blood Request</span>
+            </div>
+
+            <!-- PAGE HEADING -->
+            <section class="page-heading">
+                <div>
+                    <span class="eyebrow">PATIENT SERVICES</span>
+                    <h1>New Blood Request</h1>
+                    <p>Complete the form below to submit your blood request.</p>
+                </div>
+
+                <div class="date-card">
+                    <small>Today</small>
+                    <strong id="currentDate"></strong>
+                </div>
+            </section>
+
+            <!-- INFORMATION NOTE -->
+            <div class="information-note">
+                <strong>Important Information</strong>
+                <p>Please provide accurate information. Your request will be subject to review by the administrator and coordination with the appropriate healthcare facility.</p>
+            </div>
+
+            <!-- REQUEST FORM -->
+            <section class="content-panel form-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Blood Request Information</h3>
+                        <p>Enter the required details below</p>
+                    </div>
+                    <span class="overview-label">Request Form</span>
+                </div>
+
+                <form id="bloodRequestForm">
+
+                    <div class="form-section">
+                        <h4>Patient Information</h4>
+                        <p>Basic information about the patient</p>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="patientName">Patient Full Name *</label>
+                            <input type="text" id="patientName" name="patientName"
+                                placeholder="Enter patient full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactNumber">Contact Number *</label>
+                            <input type="tel" id="contactNumber" name="contactNumber"
+                                placeholder="Enter contact number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bloodType">Blood Type Needed *</label>
+                            <select id="bloodType" name="bloodType" required>
+                                <option value="">Select blood type</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="units">Units Needed *</label>
+                            <input type="number" id="units" name="units"
+                                min="1" max="20" placeholder="Enter number of units" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Hospital Information</h4>
+                        <p>Where the blood is needed</p>
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="hospital">Hospital / Medical Facility *</label>
+                            <input type="text" id="hospital" name="hospital"
+                                placeholder="Enter hospital name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Hospital Location *</label>
+                            <input type="text" id="location" name="location"
+                                placeholder="Enter hospital location" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dateNeeded">Date Needed *</label>
+                            <input type="date" id="dateNeeded" name="dateNeeded" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="requestType">Request Type *</label>
+                            <select id="requestType" name="requestType" required>
+                                <option value="">Select request type</option>
+                                <option value="Patient">For Patient</option>
+                                <option value="Family">For Family Member</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-section">
+                        <h4>Additional Information</h4>
+                        <p>Optional details related to the request</p>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="notes">Additional Notes</label>
+                        <textarea id="notes" name="notes" rows="4"
+                            placeholder="Enter additional information (optional)"></textarea>
+                    </div>
+
+                    <div class="form-checkbox">
+                        <input type="checkbox" id="confirmInfo" required>
+                        <label for="confirmInfo">
+                            I confirm that the information provided is accurate to the best of my knowledge.
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="patient_dashboard.html" class="cancel-btn">Cancel</a>
+                        <button type="submit" class="submit-btn">Submit Request</button>
+                    </div>
+
+                </form>
+            </section>
+
+            <footer class="footer">
+                <span>© <span id="currentYear"></span> GPBD - Gathering Potential Blood Donors.</span>
+                <span>Connecting Donors. Saving Lives.</span>
+            </footer>
+
+        </main>
+    </div> 
+
+    <script src="request.js"></script>
+</body>
+</html>
