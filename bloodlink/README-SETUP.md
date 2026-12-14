@@ -1,30 +1,29 @@
 # GPBD PHP + MySQL setup (XAMPP)
 
 ## Requirements
-- XAMPP with Apache, MySQL/MariaDB, and PHP 8.1 or later
-- A browser and VS Code
+- XAMPP with Apache, MySQL/MariaDB, and PHP 8.1+
+- VS Code and a browser
 
-## Install locally
+## Local installation
 1. Copy the repository folder into `C:\\xampp\\htdocs\\`.
-2. Start Apache and MySQL in the XAMPP Control Panel.
-3. Open phpMyAdmin at `http://localhost/phpmyadmin`.
-4. Import `bloodlink/database/schema.sql`. It creates the `bloodlink` database and its tables.
-5. Check `bloodlink/config/database.php`. Default XAMPP settings are host `127.0.0.1`, database `bloodlink`, user `root`, and an empty password. Change these if your local MySQL credentials differ.
-6. Open `http://localhost/1D-GatheringPotentialDonors/bloodlink/` (adjust the folder name to the actual folder in htdocs).
-7. Register a patient and a donor account and test logging in with each.
-8. To create the first administrator, register an account normally, then run this in phpMyAdmin's SQL tab, replacing the email:
+2. Start Apache and MySQL in XAMPP.
+3. Open `http://localhost/phpmyadmin`.
+4. Import `bloodlink/database/schema.sql`.
+5. If this is an existing database created from an earlier schema, back it up first, then run `bloodlink/database/002_profile_and_audit_fields.sql` once in phpMyAdmin's SQL tab. Do not run this migration twice.
+6. Check `bloodlink/config/database.php`. Default XAMPP values: host `127.0.0.1`, database `bloodlink`, user `root`, blank password. Change them to match your local MySQL setup.
+7. Open `http://localhost/1D-GatheringPotentialDonors/bloodlink/` (change the folder name to the actual folder inside htdocs).
+8. Register patient and donor test accounts.
+9. To create the first administrator, register an account normally, then run this SQL with your own email:
    `UPDATE users SET role='admin' WHERE email='your-admin-email@example.com';`
-   Log out and log in again. Never add a public admin registration option.
+   Log out and sign in again. There is intentionally no public admin registration.
 
-## Main PHP routes
-- `register.php`: donor/patient registration
-- `login.php` and `logout.php`: session authentication
-- `dashboard.php`: role-aware dashboard
-- `patient/create-request.php`, `patient/requests.php`, `patient/settings.php`
-- `donor/profile.php`, `donor/history.php`
-- `admin/dashboard.php`, `admin/users.php`, `admin/donors.php`, `admin/requests.php`
+## PHP pages
+- `register.php`, `login.php`, `logout.php`, `dashboard.php`
+- Patient: `patient/profile.php`, `patient/create-request.php`, `patient/requests.php`, `patient/settings.php`
+- Donor: `donor/profile.php`, `donor/history.php`
+- Admin: `admin/dashboard.php`, `admin/users.php`, `admin/donors.php`, `admin/requests.php`
 
-## Important integration note
-The older root-level `login.html`, `register.html`, and static dashboard HTML pages are still prototype pages. The PHP app under `bloodlink/` is the database-backed version. Use the PHP routes above for database testing; opening an `.html` file directly will not run PHP or authenticate against MySQL.
+## Important
+The root-level `.html` login, registration, and dashboards are still prototype pages and are not connected to this PHP app. PHP cannot execute when an HTML file is opened directly. Use the `bloodlink/` PHP routes above for database testing. The existing PHP module has not yet been connected to the original GPBD dashboard layouts.
 
-Before public deployment, configure strong database credentials, HTTPS, backups, and a private admin account. Do not upload production database passwords to GitHub.
+Before public deployment, configure unique database credentials, HTTPS, backups, and a private admin account. Never commit production passwords to GitHub. This system is a coordination prototype, not a medical eligibility or emergency-response service.
