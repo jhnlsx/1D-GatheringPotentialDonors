@@ -1,19 +1,19 @@
 # BloodLink — GPBD PHP/MySQL application
 
-Use the PHP application in this folder. The old root HTML files remain as design references.
+The PHP application is in this folder. Older root-level HTML files are retained as design references.
 
 ## InfinityFree deployment
 1. Create the MySQL database in the InfinityFree control panel.
-2. Select that database in phpMyAdmin and import database/schema.sql. IMPORTANT: this schema drops and recreates the four application tables, so do not import it over records you need to keep.
+2. Select the database in phpMyAdmin and import database/schema.sql. The schema creates missing tables without dropping existing records.
 3. Open config/database.php and replace YOUR_INFINITYFREE_MYSQL_PASSWORD with your database password. Never commit the real password to this public repository.
-4. Upload the contents of this bloodlink folder into your hosting htdocs folder. If you upload the whole repository instead, visit yourdomain/bloodlink/.
+4. Upload the contents of this bloodlink folder into your hosting htdocs folder. If uploading the entire repository, open yourdomain/bloodlink/.
 5. Test donor registration, patient registration, login, donor availability, request submission, and admin review.
 
 ## First administrator
-Register your own account normally, then run this once in phpMyAdmin, replacing the email: UPDATE users SET role='admin' WHERE email='your-admin-email@example.com'; Log out and log back in. Admin registration is intentionally not public.
+Register your own account normally, then run once in phpMyAdmin (replace the email): UPDATE users SET role='admin' WHERE email='your-admin-email@example.com'; Log out and log back in. Public admin registration is disabled.
 
 ## Local XAMPP
-Set host/database/user/password in config/database.php for your local MySQL instance, import database/schema.sql, and open localhost/project-folder/bloodlink/.
+Change the connection values in config/database.php to your local MySQL settings, import database/schema.sql, then open localhost/project-folder/bloodlink/.
 
 ## Features and limits
-Donor and patient accounts, password hashing, role-restricted pages, CSRF tokens, prepared statements, donor availability, patient request tracking, public approved requests, admin donor/account/request management. This is an academic coordination tool, not a clinical decision system or certified blood bank. It does not medically screen donors, automatically match donors, guarantee compatibility, or guarantee supply. Confirm all arrangements with an authorized blood service. Use HTTPS and strong passwords in production.
+Donor and patient registration, password hashing, role-restricted pages, CSRF-protected forms, prepared statements, donor availability, patient request tracking, public approved requests, and admin donor/account/request management. This is an academic coordination tool, not a clinical decision system or certified blood bank. It does not medically screen donors, automatically match donors, guarantee compatibility, or guarantee supply. Confirm arrangements with an authorized blood service. Use HTTPS and strong passwords before public deployment.
