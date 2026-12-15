@@ -1,4 +1,1 @@
-</main>
-<footer class="site-footer"><p>© <?= date('Y') ?> BloodLink · Potential Blood Donor Gathering System</p><p>Donor information is private and accessible only to authorized users.</p></footer>
-</body>
-</html>
+</main><footer class="site-footer"><strong>BloodLink</strong><p>Organizing potential donor information and blood request coordination.</p><small>© <?=date('Y')?> BloodLink. Donor details are private and available only to authorized users.</small></footer></body></html>

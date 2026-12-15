@@ -1,23 +1,19 @@
-# BloodLink — Clean PHP/MySQL application
+# BloodLink — GPBD PHP/MySQL application
 
-This is the clean rebuild workspace. The previous root-level files are retained as a backup/reference; the new application lives in this folder.
+The PHP application is in this folder. Older root-level HTML files are retained as design references.
 
-## Requirements
-- PHP 8.1+
-- MySQL 8+
-- Apache (XAMPP is suitable for local development)
+## InfinityFree deployment
+1. Create the MySQL database in the InfinityFree control panel.
+2. Select the database in phpMyAdmin and import database/schema.sql. The schema creates missing tables without dropping existing records.
+3. Open config/database.php and replace YOUR_INFINITYFREE_MYSQL_PASSWORD with your database password. Never commit the real password to this public repository.
+4. Upload the contents of this bloodlink folder into your hosting htdocs folder. If uploading the entire repository, open yourdomain/bloodlink/.
+5. Test donor registration, patient registration, login, donor availability, request submission, and admin review.
 
-## Setup
-1. Copy the repository into your web server document root.
-2. Create a MySQL database named `bloodlink`.
-3. Import `database/schema.sql`.
-4. Update `config/database.php` with your local database credentials.
-5. Open `/1D-GatheringPotentialDonors/bloodlink/` in your browser.
+## First administrator
+Register your own account normally, then run once in phpMyAdmin (replace the email): UPDATE users SET role='admin' WHERE email='your-admin-email@example.com'; Log out and log back in. Public admin registration is disabled.
 
-## Roles
-- Donor: registration, profile, availability and donation history.
-- Patient/requester: submit and track blood requests.
-- Admin: review donors, requests and user accounts.
+## Local XAMPP
+Change the connection values in config/database.php to your local MySQL settings, import database/schema.sql, then open localhost/project-folder/bloodlink/.
 
-## Important
-This is a student project foundation, not a certified clinical or blood-bank system. Do not use it to make medical eligibility decisions. Real deployment requires HTTPS, secure hosting, backups, privacy review, and authorization by the relevant blood service. Donor personal information must never be exposed publicly.
+## Features and limits
+Donor and patient registration, password hashing, role-restricted pages, CSRF-protected forms, prepared statements, donor availability, patient request tracking, public approved requests, and admin donor/account/request management. This is an academic coordination tool, not a clinical decision system or certified blood bank. It does not medically screen donors, automatically match donors, guarantee compatibility, or guarantee supply. Confirm arrangements with an authorized blood service. Use HTTPS and strong passwords before public deployment.
