@@ -31,6 +31,16 @@ button {
 }
 
 /* ========================================
+   BACKGROUND IMAGE
+======================================== */
+
+:root {
+    --red: #b4232c;
+    --dark-red: #8f1921;
+    --blood-bg: url("https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=1920&q=85");
+}
+
+/* ========================================
    NAVIGATION BAR
 ======================================== */
 
@@ -56,7 +66,7 @@ button {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #b4232c;
+    color: var(--red);
     font-size: 25px;
     font-weight: 800;
     letter-spacing: 1px;
@@ -65,7 +75,7 @@ button {
 .logo-icon {
     width: 38px;
     height: 38px;
-    background: #b4232c;
+    background: var(--red);
     color: white;
     border-radius: 8px;
     display: flex;
@@ -89,18 +99,18 @@ button {
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: #b4232c;
+    color: var(--red);
 }
 
 .nav-links .nav-register {
-    background: #b4232c;
+    background: var(--red);
     color: white;
     padding: 11px 22px;
     border-radius: 6px;
 }
 
 .nav-links .nav-register:hover {
-    background: #8f1921;
+    background: var(--dark-red);
     color: white;
 }
 
@@ -109,7 +119,7 @@ button {
     background: none;
     border: none;
     font-size: 27px;
-    color: #b4232c;
+    color: var(--red);
     cursor: pointer;
 }
 
@@ -119,13 +129,18 @@ button {
 
 .about-hero {
     min-height: 490px;
-    background:
+
+    background-image:
         linear-gradient(
             90deg,
-            rgba(20, 20, 25, 0.88),
-            rgba(20, 20, 25, 0.35)
+            rgba(15, 15, 20, 0.82),
+            rgba(15, 15, 20, 0.30)
         ),
-        url("assets/images/blood-donation.jpg") center/cover no-repeat;
+        var(--blood-bg);
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 
     position: relative;
     display: flex;
@@ -145,7 +160,7 @@ button {
 .hero-label,
 .section-label {
     display: inline-block;
-    color: #b4232c;
+    color: var(--red);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -172,7 +187,7 @@ button {
 
 .hero-button {
     display: inline-block;
-    background: #b4232c;
+    background: var(--red);
     color: white;
     padding: 14px 26px;
     border-radius: 6px;
@@ -182,7 +197,7 @@ button {
 }
 
 .hero-button:hover {
-    background: #8f1921;
+    background: var(--dark-red);
     transform: translateY(-2px);
 }
 
@@ -211,7 +226,7 @@ button {
 .section-heading p {
     max-width: 650px;
     margin: auto;
-    color: #777;
+    color: #666;
     font-size: 15px;
 }
 
@@ -220,7 +235,16 @@ button {
 ======================================== */
 
 .about-section {
-    background: white;
+    background:
+        linear-gradient(
+            rgba(255, 255, 255, 0.90),
+            rgba(255, 255, 255, 0.90)
+        ),
+        var(--blood-bg);
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 }
 
 .about-content {
@@ -251,14 +275,14 @@ button {
 }
 
 .about-text h3 {
-    color: #b4232c;
+    color: var(--red);
     font-size: 26px;
     line-height: 1.3;
     margin-bottom: 22px;
 }
 
 .about-text p {
-    color: #666;
+    color: #555;
     font-size: 15px;
     margin-bottom: 16px;
     text-align: justify;
@@ -269,7 +293,16 @@ button {
 ======================================== */
 
 .mission-section {
-    background: #f5f6f8;
+    background-image:
+        linear-gradient(
+            rgba(245, 246, 248, 0.84),
+            rgba(245, 246, 248, 0.84)
+        ),
+        var(--blood-bg);
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 }
 
 .purpose-grid {
@@ -279,18 +312,18 @@ button {
 }
 
 .purpose-card {
-    background: white;
+    background: rgba(255, 255, 255, 0.94);
     padding: 40px 35px;
     border-radius: 12px;
     text-align: center;
-    border-bottom: 4px solid #b4232c;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    border-bottom: 4px solid var(--red);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
     transition: 0.3s;
 }
 
 .purpose-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.09);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.13);
 }
 
 .purpose-icon {
@@ -298,7 +331,7 @@ button {
     height: 65px;
     margin: 0 auto 20px;
     background: #fff0f1;
-    color: #b4232c;
+    color: var(--red);
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -307,13 +340,13 @@ button {
 }
 
 .purpose-card h3 {
-    color: #b4232c;
+    color: var(--red);
     font-size: 23px;
     margin-bottom: 15px;
 }
 
 .purpose-card p {
-    color: #666;
+    color: #555;
     font-size: 15px;
 }
 
@@ -322,7 +355,16 @@ button {
 ======================================== */
 
 .objectives-section {
-    background: white;
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.86),
+            rgba(255, 255, 255, 0.86)
+        ),
+        var(--blood-bg);
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 }
 
 .objectives-grid {
@@ -333,21 +375,21 @@ button {
 
 .objective-card {
     padding: 30px 25px;
-    background: #fafafa;
+    background: rgba(255, 255, 255, 0.95);
     border: 1px solid #eeeeee;
     border-radius: 10px;
     transition: 0.3s;
 }
 
 .objective-card:hover {
-    border-color: #b4232c;
+    border-color: var(--red);
     transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
 }
 
 .objective-number {
     display: block;
-    color: #b4232c;
+    color: var(--red);
     font-size: 30px;
     font-weight: 800;
     margin-bottom: 15px;
@@ -360,7 +402,7 @@ button {
 }
 
 .objective-card p {
-    color: #777;
+    color: #666;
     font-size: 14px;
 }
 
@@ -369,7 +411,16 @@ button {
 ======================================== */
 
 .process-section {
-    background: #f5f6f8;
+    background-image:
+        linear-gradient(
+            rgba(245, 246, 248, 0.86),
+            rgba(245, 246, 248, 0.86)
+        ),
+        var(--blood-bg);
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 }
 
 .process-grid {
@@ -379,16 +430,17 @@ button {
 }
 
 .process-card {
-    background: white;
+    background: rgba(255, 255, 255, 0.95);
     padding: 35px 28px;
     border-radius: 12px;
     text-align: center;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
     transition: 0.3s;
 }
 
 .process-card:hover {
     transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
 }
 
 .process-number {
@@ -396,7 +448,7 @@ button {
     height: 55px;
     margin: 0 auto 20px;
     border-radius: 50%;
-    background: #b4232c;
+    background: var(--red);
     color: white;
     display: flex;
     align-items: center;
@@ -412,7 +464,7 @@ button {
 }
 
 .process-card p {
-    color: #777;
+    color: #666;
     font-size: 14px;
 }
 
@@ -421,12 +473,15 @@ button {
 ======================================== */
 
 .about-cta {
-    background:
+    background-image:
         linear-gradient(
-            rgba(150, 20, 30, 0.91),
-            rgba(150, 20, 30, 0.91)
+            rgba(150, 20, 30, 0.83),
+            rgba(150, 20, 30, 0.83)
         ),
-        url("assets/images/blood-donation.jpg") center/cover no-repeat;
+        var(--blood-bg);
+
+    background-size: cover;
+    background-position: center;
 
     padding: 75px 25px;
     text-align: center;
@@ -452,7 +507,7 @@ button {
 .cta-button {
     display: inline-block;
     background: white;
-    color: #b4232c;
+    color: var(--red);
     padding: 14px 28px;
     border-radius: 6px;
     font-size: 14px;
@@ -542,7 +597,6 @@ button {
     .about-content {
         gap: 35px;
     }
-
 }
 
 /* ========================================
@@ -648,6 +702,12 @@ button {
         font-size: 28px;
     }
 
+    .about-section,
+    .mission-section,
+    .objectives-section,
+    .process-section {
+        background-attachment: scroll;
+    }
 }
 
 /* ========================================
@@ -684,5 +744,786 @@ button {
         flex-direction: column;
         gap: 12px;
     }
+}
 
+/* ========================================
+   GPBD READABILITY FIX
+======================================== */
+
+/* ABOUT SECTION */
+.about-section {
+    background:
+        linear-gradient(
+            rgba(245, 246, 248, 0.96),
+            rgba(245, 246, 248, 0.96)
+        ),
+        var(--blood-bg);
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.about-text h3 {
+    color: #a51f28;
+}
+
+.about-text p {
+    color: #444444;
+    line-height: 1.8;
+}
+
+/* MISSION AND VISION */
+.mission-section {
+    background:
+        linear-gradient(
+            rgba(235, 237, 240, 0.94),
+            rgba(235, 237, 240, 0.94)
+        ),
+        var(--blood-bg);
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.purpose-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-bottom: 4px solid #b4232c;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+.purpose-card h3 {
+    color: #a51f28;
+}
+
+.purpose-card p {
+    color: #444444;
+    line-height: 1.8;
+}
+
+/* OBJECTIVES */
+.objectives-section {
+    background:
+        linear-gradient(
+            rgba(245, 246, 248, 0.96),
+            rgba(245, 246, 248, 0.96)
+        ),
+        var(--blood-bg);
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.objective-card {
+    background: #ffffff;
+    border: 1px solid #e2e2e2;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.objective-card h3 {
+    color: #292929;
+}
+
+.objective-card p {
+    color: #505050;
+    line-height: 1.7;
+}
+
+/* HOW IT WORKS */
+.process-section {
+    background:
+        linear-gradient(
+            rgba(235, 237, 240, 0.95),
+            rgba(235, 237, 240, 0.95)
+        ),
+        var(--blood-bg);
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.process-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+}
+
+.process-card h3 {
+    color: #292929;
+}
+
+.process-card p {
+    color: #505050;
+    line-height: 1.7;
+}
+
+/* SECTION HEADINGS */
+.section-heading h2 {
+    color: #252525;
+}
+
+.section-heading p {
+    color: #555555;
+    line-height: 1.8;
+}
+
+.section-label {
+    color: #a51f28;
+}
+
+/* HERO SECTION */
+.about-hero {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(15, 15, 20, 0.88),
+            rgba(15, 15, 20, 0.58)
+        ),
+        var(--blood-bg);
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content h1 {
+    color: #ffffff;
+}
+
+.hero-content p {
+    color: #f2f2f2;
+    line-height: 1.8;
+}
+
+/* CALL TO ACTION */
+.about-cta {
+    background-image:
+        linear-gradient(
+            rgba(105, 15, 25, 0.93),
+            rgba(105, 15, 25, 0.93)
+        ),
+        var(--blood-bg);
+
+    background-size: cover;
+    background-position: center;
+}
+
+.cta-content h2 {
+    color: #ffffff;
+}
+
+.cta-content p {
+    color: #f5e7e8;
+    line-height: 1.8;
+}
+
+/* MOBILE READABILITY */
+@media (max-width: 768px) {
+    .about-section,
+    .mission-section,
+    .objectives-section,
+    .process-section {
+        background-attachment: scroll;
+    }
+}
+
+/* ========================================
+   GPBD - FINAL READABILITY & BACKGROUND FIX
+======================================== */
+
+/* BLOOD DONATION ACTIVITY BACKGROUND */
+:root {
+    --blood-bg: url("https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=1920&q=85");
+}
+
+/* ABOUT SECTION */
+.about-section {
+    background:
+        linear-gradient(
+            rgba(242, 243, 245, 0.95),
+            rgba(242, 243, 245, 0.95)
+        ),
+        var(--blood-bg) center/cover no-repeat;
+}
+
+.about-text h3 {
+    color: #8f1921;
+}
+
+.about-text p {
+    color: #292929;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* MISSION AND VISION */
+.mission-section {
+    background:
+        linear-gradient(
+            rgba(232, 234, 237, 0.94),
+            rgba(232, 234, 237, 0.94)
+        ),
+        var(--blood-bg) center/cover no-repeat;
+}
+
+.purpose-card {
+    background: #ffffff;
+    border: 1px solid #dedede;
+    border-bottom: 4px solid #a51f28;
+}
+
+.purpose-card h3 {
+    color: #8f1921;
+}
+
+.purpose-card p {
+    color: #292929;
+    line-height: 1.9;
+}
+
+/* OBJECTIVES */
+.objectives-section {
+    background:
+        linear-gradient(
+            rgba(242, 243, 245, 0.95),
+            rgba(242, 243, 245, 0.95)
+        ),
+        var(--blood-bg) center/cover no-repeat;
+}
+
+.objective-card {
+    background: #ffffff;
+    border: 1px solid #dedede;
+}
+
+.objective-card h3 {
+    color: #222222;
+}
+
+.objective-card p {
+    color: #333333;
+    line-height: 1.8;
+}
+
+.objective-number {
+    color: #8f1921;
+}
+
+/* HOW IT WORKS */
+.process-section {
+    background:
+        linear-gradient(
+            rgba(232, 234, 237, 0.95),
+            rgba(232, 234, 237, 0.95)
+        ),
+        var(--blood-bg) center/cover no-repeat;
+}
+
+.process-card {
+    background: #ffffff;
+    border: 1px solid #dedede;
+}
+
+.process-card h3 {
+    color: #222222;
+}
+
+.process-card p {
+    color: #333333;
+    line-height: 1.8;
+}
+
+/* SECTION HEADINGS */
+.section-heading h2 {
+    color: #202020;
+}
+
+.section-heading p {
+    color: #3f3f3f;
+    line-height: 1.8;
+}
+
+.section-label {
+    color: #8f1921;
+}
+
+/* HERO */
+.about-hero {
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(15, 15, 20, 0.90),
+            rgba(15, 15, 20, 0.68)
+        ),
+        var(--blood-bg);
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content h1 {
+    color: #ffffff;
+}
+
+.hero-content p {
+    color: #f5f5f5;
+    line-height: 1.9;
+}
+
+/* CTA */
+.about-cta {
+    background-image:
+        linear-gradient(
+            rgba(95, 12, 22, 0.94),
+            rgba(95, 12, 22, 0.94)
+        ),
+        var(--blood-bg);
+
+    background-size: cover;
+    background-position: center;
+}
+
+.cta-content h2 {
+    color: #ffffff;
+}
+
+.cta-content p {
+    color: #ffffff;
+}
+
+/* GENERAL TEXT CONTRAST */
+.about-section,
+.mission-section,
+.objectives-section,
+.process-section {
+    color: #292929;
+}
+
+@media (max-width: 768px) {
+    .about-section,
+    .mission-section,
+    .objectives-section,
+    .process-section {
+        background-attachment: scroll;
+    }
+}
+
+/* ========================================
+   GPBD - UNIFORM FONT SIZE & READABILITY
+======================================== */
+
+/* GENERAL TEXT */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    color: #292929;
+    line-height: 1.7;
+}
+
+/* MAIN SECTION HEADINGS */
+.section-heading h2 {
+    font-size: 34px;
+    font-weight: 800;
+    color: #242424;
+    line-height: 1.3;
+    margin-bottom: 14px;
+}
+
+.section-heading p {
+    font-size: 16px;
+    color: #444444;
+    line-height: 1.7;
+}
+
+/* SECTION LABELS */
+.section-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: #941c25;
+    letter-spacing: 1.5px;
+}
+
+/* ABOUT TEXT */
+.about-text h3 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #941c25;
+    line-height: 1.4;
+}
+
+.about-text p {
+    font-size: 16px;
+    color: #333333;
+    line-height: 1.8;
+    margin-bottom: 17px;
+}
+
+/* MISSION AND VISION */
+.purpose-card h3 {
+    font-size: 22px;
+    color: #941c25;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.purpose-card p {
+    font-size: 16px;
+    color: #333333;
+    line-height: 1.8;
+}
+
+/* OBJECTIVES */
+.objective-number {
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.objective-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #292929;
+    line-height: 1.4;
+}
+
+.objective-card p {
+    font-size: 16px;
+    color: #3d3d3d;
+    line-height: 1.7;
+}
+
+/* HOW IT WORKS */
+.process-number {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.process-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #292929;
+}
+
+.process-card p {
+    font-size: 16px;
+    color: #3d3d3d;
+    line-height: 1.7;
+}
+
+/* HERO TEXT */
+.hero-label {
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.hero-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #ffffff;
+}
+
+/* BUTTONS */
+.hero-button,
+.cta-button {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* CALL TO ACTION */
+.cta-content h2 {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.cta-content p {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* NAVIGATION */
+.nav-links a {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.logo {
+    font-size: 25px;
+}
+
+/* FOOTER */
+.footer-brand h3 {
+    font-size: 25px;
+}
+
+.footer-brand p,
+.footer-links a {
+    font-size: 15px;
+}
+
+.footer-bottom p {
+    font-size: 13px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 992px) {
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 31px;
+    }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .about-text h3 {
+        font-size: 24px;
+    }
+
+    .purpose-card h3,
+    .process-card h3 {
+        font-size: 20px;
+    }
+
+    .objective-card h3 {
+        font-size: 18px;
+    }
+
+    .section-heading p,
+    .about-text p,
+    .purpose-card p,
+    .objective-card p,
+    .process-card p {
+        font-size: 15px;
+    }
+
+    .cta-content h2 {
+        font-size: 28px;
+    }
+}
+
+/* SMALL PHONES */
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 29px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .about-text h3 {
+        font-size: 22px;
+    }
+
+    .section-heading p,
+    .about-text p,
+    .purpose-card p,
+    .objective-card p,
+    .process-card p {
+        font-size: 15px;
+    }
+}
+
+/* ========================================
+   GPBD - LARGER HEADINGS AND BOX CONTENT
+======================================== */
+
+/* OUR PURPOSE / WHAT WE ARE */
+.section-label {
+    display: inline-block;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #8f1921;
+    margin-bottom: 18px;
+}
+
+/* MAIN SECTION TITLES */
+.section-heading h2 {
+    font-size: 40px;
+    font-weight: 800;
+    color: #242424;
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+
+/* SECTION DESCRIPTION */
+.section-heading p {
+    font-size: 18px;
+    color: #333333;
+    line-height: 1.8;
+    max-width: 750px;
+}
+
+/* MISSION AND VISION BOXES */
+.purpose-card {
+    padding: 50px 40px;
+    min-height: 280px;
+}
+
+.purpose-card h3 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.purpose-card p {
+    font-size: 18px;
+    color: #292929;
+    line-height: 1.9;
+}
+
+/* OBJECTIVES BOXES */
+.objective-card {
+    padding: 38px 30px;
+    min-height: 260px;
+}
+
+.objective-number {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.objective-card h3 {
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.objective-card p {
+    font-size: 17px;
+    color: #292929;
+    line-height: 1.8;
+}
+
+/* HOW IT WORKS BOXES */
+.process-card {
+    padding: 45px 35px;
+    min-height: 270px;
+}
+
+.process-number {
+    width: 65px;
+    height: 65px;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.process-card h3 {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.process-card p {
+    font-size: 17px;
+    color: #292929;
+    line-height: 1.8;
+}
+
+/* ABOUT TEXT */
+.about-text h3 {
+    font-size: 30px;
+}
+
+.about-text p {
+    font-size: 17px;
+    color: #292929;
+    line-height: 1.9;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .section-label {
+        font-size: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 32px;
+    }
+
+    .section-heading p {
+        font-size: 16px;
+    }
+
+    .purpose-card {
+        padding: 38px 28px;
+        min-height: auto;
+    }
+
+    .purpose-card h3 {
+        font-size: 25px;
+    }
+
+    .purpose-card p {
+        font-size: 16px;
+    }
+
+    .objective-card {
+        padding: 30px 24px;
+        min-height: auto;
+    }
+
+    .objective-card h3 {
+        font-size: 19px;
+    }
+
+    .objective-card p {
+        font-size: 16px;
+    }
+
+    .process-card {
+        padding: 35px 25px;
+        min-height: auto;
+    }
+
+    .process-card h3 {
+        font-size: 21px;
+    }
+
+    .process-card p {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .section-label {
+        font-size: 14px;
+    }
 }

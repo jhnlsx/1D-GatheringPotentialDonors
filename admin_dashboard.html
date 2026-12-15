@@ -11,16 +11,16 @@
 
 <div class="dashboard-container">
 
+    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
+
         <div class="sidebar-logo">
             <div class="logo-icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 21s-8-4.5-8-11a5 5 0 0 1 8-3.9A5 5 0 0 1 20 10c0 6.5-8 11-8 11Z"
-                        fill="none" stroke="currentColor" stroke-width="1.8"
-                        stroke-linejoin="round"/>
+                        fill="none" stroke="currentColor" stroke-width="1.8"/>
                     <path d="M7 13h3l2-4 2 6 2-3h1"
-                        fill="none" stroke="currentColor" stroke-width="1.8"
-                        stroke-linecap="round" stroke-linejoin="round"/>
+                        fill="none" stroke="currentColor" stroke-width="1.8"/>
                 </svg>
             </div>
             <div class="logo-text">
@@ -32,7 +32,7 @@
         <div class="sidebar-label">MAIN MENU</div>
 
         <nav class="sidebar-nav">
-            <a href="#" class="nav-link active" data-section="overview"><span>▦</span> Dashboard Overview</a>
+            <a href="#" class="nav-link active" data-section="overview"><span>▦</span> Overview</a>
             <a href="#" class="nav-link" data-section="users"><span>♙</span> User Management</a>
             <a href="#" class="nav-link" data-section="donors"><span>♡</span> Donors</a>
             <a href="#" class="nav-link" data-section="patients"><span>♧</span> Patients</a>
@@ -43,12 +43,19 @@
         </nav>
 
         <div class="sidebar-bottom">
-            <button class="logout-button" id="logoutButton"><span>↪</span> Logout</button>
+            <button class="logout-button" id="logoutButton">
+                <span>↪</span> Logout
+            </button>
         </div>
+
     </aside>
 
+    <!-- MAIN CONTENT -->
     <main class="main-content">
+
+        <!-- TOPBAR -->
         <header class="topbar">
+
             <div class="topbar-left">
                 <button class="menu-toggle" id="menuToggle">☰</button>
                 <div>
@@ -58,24 +65,37 @@
             </div>
 
             <div class="admin-profile">
-                <div class="profile-avatar" id="topbarAvatar">A</div>
+                <div class="profile-avatar" id="topbarAvatar">
+                    <img id="topbarProfileImage" alt="Admin Profile Picture">
+                    <span id="topbarAvatarInitial">A</span>
+                </div>
                 <div>
                     <strong id="adminName">Administrator</strong>
                     <span>Administrator</span>
                 </div>
             </div>
+
         </header>
 
         <div class="content-wrapper">
 
             <!-- OVERVIEW -->
             <section class="dashboard-section active" id="overview">
+
                 <div class="welcome-banner">
-                    <div>
+                    <div class="welcome-overlay"></div>
+
+                    <div class="welcome-content">
+                        <span class="welcome-tag">GPBD ADMINISTRATOR PORTAL</span>
                         <h1>Welcome, Administrator!</h1>
-                        <p>Manage users, donors, patients, and blood requests.</p>
+                        <p>
+                            Every donation matters. Manage donors, patients,
+                            blood requests, and donation activities in one place.
+                        </p>
+                        <button class="primary-button" data-go="blood-requests">
+                            Manage Blood Requests
+                        </button>
                     </div>
-                    <span class="welcome-icon">♡</span>
                 </div>
 
                 <div class="stats-grid">
@@ -84,16 +104,19 @@
                         <h2 id="totalUsers">0</h2>
                         <small>Registered accounts</small>
                     </div>
+
                     <div class="stat-card">
                         <span>Total Donors</span>
                         <h2 id="totalDonors">0</h2>
                         <small>Registered donors</small>
                     </div>
+
                     <div class="stat-card">
                         <span>Total Patients</span>
                         <h2 id="totalPatients">0</h2>
                         <small>Registered patients</small>
                     </div>
+
                     <div class="stat-card">
                         <span>Blood Requests</span>
                         <h2 id="totalRequests">0</h2>
@@ -107,8 +130,11 @@
                             <h2>Recent Blood Requests</h2>
                             <p>Latest requests submitted to the system.</p>
                         </div>
-                        <button class="primary-button" data-go="blood-requests">View All Requests</button>
+                        <button class="primary-button" data-go="blood-requests">
+                            View All Requests
+                        </button>
                     </div>
+
                     <div class="table-container">
                         <table>
                             <thead>
@@ -116,86 +142,119 @@
                                     <th>Request ID</th>
                                     <th>Patient</th>
                                     <th>Blood Type</th>
+                                    <th>Priority</th>
                                     <th>Date Needed</th>
                                     <th>Status</th>
                                 </tr>
                             </thead>
                             <tbody id="recentRequestsTable">
-                                <tr><td colspan="5" class="empty-row">No requests available.</td></tr>
+                                <tr>
+                                    <td colspan="6" class="empty-row">No requests available.</td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
+
             </section>
 
             <!-- USERS -->
             <section class="dashboard-section" id="users">
+
                 <div class="page-heading">
                     <h1>User Management</h1>
                     <p>View all registered users in the system.</p>
                 </div>
+
                 <div class="content-card">
                     <div class="section-heading">
                         <h2>Registered Users</h2>
                         <input type="search" id="userSearch" placeholder="Search users...">
                     </div>
+
                     <div class="table-container">
                         <table>
-                            <thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                </tr>
+                            </thead>
                             <tbody id="usersTable">
                                 <tr><td colspan="3" class="empty-row">No users available.</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
+
             </section>
 
             <!-- DONORS -->
             <section class="dashboard-section" id="donors">
+
                 <div class="page-heading">
                     <h1>Donors</h1>
                     <p>View registered blood donors.</p>
                 </div>
+
                 <div class="content-card">
                     <h2>Donor List</h2>
                     <div class="table-container">
                         <table>
-                            <thead><tr><th>Donor Name</th><th>Email</th><th>Blood Type</th></tr></thead>
+                            <thead>
+                                <tr>
+                                    <th>Donor Name</th>
+                                    <th>Email</th>
+                                    <th>Blood Type</th>
+                                </tr>
+                            </thead>
                             <tbody id="donorsTable">
                                 <tr><td colspan="3" class="empty-row">No donors available.</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
+
             </section>
 
             <!-- PATIENTS -->
             <section class="dashboard-section" id="patients">
+
                 <div class="page-heading">
                     <h1>Patients</h1>
                     <p>View registered patients.</p>
                 </div>
+
                 <div class="content-card">
                     <h2>Patient List</h2>
                     <div class="table-container">
                         <table>
-                            <thead><tr><th>Patient Name</th><th>Email</th></tr></thead>
+                            <thead>
+                                <tr>
+                                    <th>Patient Name</th>
+                                    <th>Email</th>
+                                </tr>
+                            </thead>
                             <tbody id="patientsTable">
                                 <tr><td colspan="2" class="empty-row">No patients available.</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
+
             </section>
 
             <!-- BLOOD REQUESTS -->
             <section class="dashboard-section" id="blood-requests">
+
                 <div class="page-heading">
                     <h1>Blood Requests</h1>
                     <p>Manage patient requests and create requests as an administrator.</p>
                 </div>
 
                 <div class="content-card">
+
                     <div class="section-heading">
                         <div>
                             <h2>Create Blood Request</h2>
@@ -206,112 +265,168 @@
 
                     <form id="adminRequestForm">
                         <div class="form-grid">
+
                             <div class="form-group">
                                 <label for="patientName">Patient Name *</label>
                                 <input type="text" id="patientName" required>
                             </div>
+
                             <div class="form-group">
                                 <label for="bloodType">Blood Type *</label>
                                 <select id="bloodType" required>
                                     <option value="">Select blood type</option>
-                                    <option>A+</option><option>A-</option>
-                                    <option>B+</option><option>B-</option>
-                                    <option>AB+</option><option>AB-</option>
-                                    <option>O+</option><option>O-</option>
+                                    <option>A+</option>
+                                    <option>A-</option>
+                                    <option>B+</option>
+                                    <option>B-</option>
+                                    <option>AB+</option>
+                                    <option>AB-</option>
+                                    <option>O+</option>
+                                    <option>O-</option>
                                 </select>
                             </div>
+
                             <div class="form-group">
                                 <label for="unitsNeeded">Units Needed *</label>
                                 <input type="number" id="unitsNeeded" min="1" required>
                             </div>
+
                             <div class="form-group">
                                 <label for="hospital">Hospital / Location *</label>
                                 <input type="text" id="hospital" required>
                             </div>
+
                             <div class="form-group">
                                 <label for="dateNeeded">Date Needed *</label>
                                 <input type="date" id="dateNeeded" required>
                             </div>
+
                             <div class="form-group">
                                 <label for="contactNumber">Contact Number *</label>
                                 <input type="tel" id="contactNumber" required>
                             </div>
+
+                            <div class="form-group">
+                                <label for="requestPriority">Request Priority *</label>
+                                <select id="requestPriority" required>
+                                    <option value="">Select priority</option>
+                                    <option value="Urgent">Urgent</option>
+                                    <option value="Normal">Normal</option>
+                                </select>
+                                <small>Priority is an administrative label.</small>
+                            </div>
+
                             <div class="form-group full-width">
                                 <label for="requestReason">Reason / Additional Information</label>
-                                <textarea id="requestReason" rows="3"></textarea>
+                                <textarea id="requestReason" rows="3"
+                                    placeholder="Enter additional information..."></textarea>
                             </div>
+
                         </div>
-                        <div class="form-note">This request will be recorded as submitted by the Administrator.</div>
-                        <button type="submit" class="primary-button">Submit Blood Request</button>
+
+                        <div class="form-note">
+                            Priority does not replace medical assessment.
+                        </div>
+
+                        <button type="submit" class="primary-button">
+                            Submit Blood Request
+                        </button>
                     </form>
+
                 </div>
 
                 <div class="content-card">
                     <div class="section-heading">
                         <div>
                             <h2>All Blood Requests</h2>
-                            <p>Review and update request statuses.</p>
+                            <p>Review and update request statuses and priorities.</p>
                         </div>
                         <input type="search" id="requestSearch" placeholder="Search requests...">
                     </div>
+
                     <div class="table-container">
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Request ID</th><th>Patient Name</th><th>Blood Type</th>
-                                    <th>Units</th><th>Hospital</th><th>Date Needed</th>
-                                    <th>Submitted By</th><th>Status</th><th>Actions</th>
+                                    <th>Request ID</th>
+                                    <th>Patient Name</th>
+                                    <th>Blood Type</th>
+                                    <th>Units</th>
+                                    <th>Hospital</th>
+                                    <th>Date Needed</th>
+                                    <th>Priority</th>
+                                    <th>Submitted By</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="requestsTable">
-                                <tr><td colspan="9" class="empty-row">No blood requests available.</td></tr>
+                                <tr>
+                                    <td colspan="10" class="empty-row">No blood requests available.</td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
+
             </section>
 
-            <!-- DONATION RECORDS -->
+            <!-- DONATIONS -->
             <section class="dashboard-section" id="donations">
+
                 <div class="page-heading">
                     <h1>Donation Records</h1>
                     <p>View recorded blood donations.</p>
                 </div>
+
                 <div class="content-card">
                     <h2>Donation History</h2>
                     <div class="table-container">
                         <table>
-                            <thead><tr><th>Donor</th><th>Blood Type</th><th>Donation Date</th><th>Status</th></tr></thead>
+                            <thead>
+                                <tr>
+                                    <th>Donor</th>
+                                    <th>Blood Type</th>
+                                    <th>Donation Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
                             <tbody id="donationsTable">
                                 <tr><td colspan="4" class="empty-row">No donation records available.</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
+
             </section>
 
             <!-- ACTIVITIES -->
             <section class="dashboard-section" id="activities">
+
                 <div class="page-heading">
                     <h1>Activity Logs</h1>
                     <p>Review recent administrator activities.</p>
                 </div>
+
                 <div class="content-card">
                     <h2>Recent Activities</h2>
                     <div id="activityList" class="activity-list">
                         <p class="empty-row">No activities recorded.</p>
                     </div>
                 </div>
+
             </section>
 
             <!-- SETTINGS -->
             <section class="dashboard-section" id="settings">
+
                 <div class="page-heading">
                     <h1>Administrator Settings</h1>
-                    <p>Manage your account, notifications, and system preferences.</p>
+                    <p>Manage your account and system preferences.</p>
                 </div>
 
                 <div class="settings-layout">
+
                     <div class="settings-menu">
                         <button class="settings-tab active" data-tab="profile-settings">♙ <span>Profile Settings</span></button>
                         <button class="settings-tab" data-tab="password-settings">🔒 <span>Change Password</span></button>
@@ -324,13 +439,17 @@
 
                         <!-- PROFILE -->
                         <div class="settings-panel active" id="profile-settings">
+
                             <div class="settings-panel-heading">
                                 <h2>Profile Settings</h2>
-                                <p>Update your administrator account information.</p>
+                                <p>Manage and update your administrator profile.</p>
                             </div>
 
                             <div class="profile-preview">
-                                <div class="profile-preview-avatar" id="settingsAvatar">A</div>
+                                <div class="profile-preview-avatar" id="settingsAvatar">
+                                    <img id="settingsProfileImage" alt="Admin Profile Picture">
+                                    <span id="settingsAvatarInitial">A</span>
+                                </div>
                                 <div>
                                     <h3 id="settingsPreviewName">Administrator</h3>
                                     <p>Administrator Account</p>
@@ -338,25 +457,43 @@
                             </div>
 
                             <form id="profileSettingsForm">
+
+                                <div class="form-group">
+                                    <label for="adminProfilePicture">Profile Picture</label>
+                                    <input type="file" id="adminProfilePicture"
+                                        accept="image/png,image/jpeg,image/webp">
+                                    <small>JPG, PNG, WEBP. Maximum 2 MB.</small>
+                                </div>
+
                                 <div class="settings-form-grid">
                                     <div class="form-group">
                                         <label for="settingsName">Full Name</label>
                                         <input type="text" id="settingsName" required>
                                     </div>
+
                                     <div class="form-group">
                                         <label for="settingsEmail">Email Address</label>
                                         <input type="email" id="settingsEmail" required>
                                     </div>
+
                                     <div class="form-group">
                                         <label for="settingsContact">Contact Number</label>
-                                        <input type="tel" id="settingsContact" placeholder="Enter contact number">
+                                        <input type="tel" id="settingsContact">
                                     </div>
+
                                     <div class="form-group">
-                                        <label>Account Role</label>
-                                        <input type="text" value="Administrator" readonly>
+                                        <label for="adminAccountRole">Account Role</label>
+                                        <input type="text" id="adminAccountRole" value="Administrator" readonly>
                                     </div>
                                 </div>
+
+                                <div class="form-note">
+                                    Save your changes after updating your information.
+                                </div>
+
                                 <button type="submit" class="primary-button">Save Profile Changes</button>
+                                <p id="profileMessage" role="status"></p>
+
                             </form>
                         </div>
 
@@ -364,26 +501,30 @@
                         <div class="settings-panel" id="password-settings">
                             <div class="settings-panel-heading">
                                 <h2>Change Password</h2>
-                                <p>Password management information for your account.</p>
+                                <p>Manage your account password.</p>
                             </div>
 
                             <div class="form-note">
-                                Password changes require a secure server-side account system. This browser-only prototype does not change your actual login password.
+                                This prototype does not change your actual login password.
+                                A secure server-side authentication system is required.
                             </div>
 
                             <form id="passwordSettingsForm">
                                 <div class="form-group">
                                     <label for="currentPassword">Current Password</label>
-                                    <input type="password" id="currentPassword" autocomplete="current-password" required>
+                                    <input type="password" id="currentPassword" required>
                                 </div>
+
                                 <div class="form-group">
                                     <label for="newPassword">New Password</label>
-                                    <input type="password" id="newPassword" autocomplete="new-password" minlength="8" required>
+                                    <input type="password" id="newPassword" minlength="8" required>
                                 </div>
+
                                 <div class="form-group">
                                     <label for="confirmPassword">Confirm New Password</label>
-                                    <input type="password" id="confirmPassword" autocomplete="new-password" minlength="8" required>
+                                    <input type="password" id="confirmPassword" minlength="8" required>
                                 </div>
+
                                 <button type="submit" class="primary-button">Validate Password Change</button>
                             </form>
                         </div>
@@ -392,31 +533,35 @@
                         <div class="settings-panel" id="notification-settings">
                             <div class="settings-panel-heading">
                                 <h2>Notification Settings</h2>
-                                <p>Choose which system notifications you want to see.</p>
+                                <p>Choose your system notification preferences.</p>
                             </div>
 
                             <form id="notificationSettingsForm">
                                 <label class="setting-option">
-                                    <span><strong>New Blood Requests</strong><small>Receive an alert when a new blood request is submitted.</small></span>
+                                    <span><strong>New Blood Requests</strong><small>Alerts for new requests.</small></span>
                                     <input type="checkbox" id="notifyRequests">
                                 </label>
+
                                 <label class="setting-option">
-                                    <span><strong>New Donor Registrations</strong><small>Receive an alert when a donor creates an account.</small></span>
+                                    <span><strong>New Donor Registrations</strong><small>Alerts for new donors.</small></span>
                                     <input type="checkbox" id="notifyDonors">
                                 </label>
+
                                 <label class="setting-option">
-                                    <span><strong>New Patient Registrations</strong><small>Receive an alert when a patient creates an account.</small></span>
+                                    <span><strong>New Patient Registrations</strong><small>Alerts for new patients.</small></span>
                                     <input type="checkbox" id="notifyPatients">
                                 </label>
+
                                 <label class="setting-option">
-                                    <span><strong>Request Status Updates</strong><small>Receive an alert when a request status changes.</small></span>
+                                    <span><strong>Request Status Updates</strong><small>Alerts when a request changes.</small></span>
                                     <input type="checkbox" id="notifyUpdates">
                                 </label>
+
                                 <button type="submit" class="primary-button">Save Notification Settings</button>
                             </form>
                         </div>
 
-                        <!-- SYSTEM PREFERENCES -->
+                        <!-- SYSTEM -->
                         <div class="settings-panel" id="system-settings">
                             <div class="settings-panel-heading">
                                 <h2>System Preferences</h2>
@@ -432,6 +577,7 @@
                                         <option value="YYYY-MM-DD">YYYY-MM-DD</option>
                                     </select>
                                 </div>
+
                                 <div class="form-group">
                                     <label for="dashboardView">Default Dashboard Page</label>
                                     <select id="dashboardView">
@@ -440,11 +586,12 @@
                                         <option value="users">User Management</option>
                                     </select>
                                 </div>
+
                                 <button type="submit" class="primary-button">Save Preferences</button>
                             </form>
                         </div>
 
-                        <!-- PRIVACY AND SECURITY -->
+                        <!-- SECURITY -->
                         <div class="settings-panel" id="security-settings">
                             <div class="settings-panel-heading">
                                 <h2>Privacy & Security</h2>
@@ -463,17 +610,20 @@
                                 <span>Account Type</span>
                                 <strong>Administrator</strong>
                             </div>
+
                             <div class="security-detail">
                                 <span>Signed-in Email</span>
                                 <strong id="securityEmail">Not available</strong>
                             </div>
+
                             <div class="security-detail">
                                 <span>Data Storage</span>
                                 <strong>Browser Local Storage</strong>
                             </div>
 
                             <div class="form-note">
-                                This is a frontend prototype. Local browser storage is not a secure database. A backend with proper authentication and access controls is needed before using real personal or medical information.
+                                This is a frontend prototype. Do not use real sensitive medical information
+                                until a secure backend and access controls are implemented.
                             </div>
                         </div>
 
@@ -491,6 +641,7 @@
         <div class="modal-icon">↪</div>
         <h2>Logout Confirmation</h2>
         <p>Are you sure you want to log out of your administrator account?</p>
+
         <div class="modal-actions">
             <button type="button" class="secondary-button" id="cancelLogout">Cancel</button>
             <button type="button" class="danger-button" id="confirmLogout">Logout</button>

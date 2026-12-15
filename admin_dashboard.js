@@ -59,26 +59,62 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ADMIN PROFILE
-    const savedProfile = readData(STORAGE.profile, {});
 
-    const adminName =
+    let savedProfile = readData(STORAGE.profile, {});
+
+    let adminName =
         localStorage.getItem("adminName") ||
         savedProfile.name ||
         "Administrator";
 
-    const adminEmail =
+    let adminEmail =
         localStorage.getItem("adminEmail") ||
         savedProfile.email ||
         "";
 
-    const adminContact = savedProfile.contact || "";
+    let adminContact = savedProfile.contact || "";
+    let adminImage = savedProfile.image || "";
+
+    function updateImageDisplay() {
+        const images = [
+            $("topbarProfileImage"),
+            $("settingsProfileImage")
+        ];
+
+        const initials = [
+            $("topbarAvatarInitial"),
+            $("settingsAvatarInitial")
+        ];
+
+        images.forEach(img => {
+            if (!img) return;
+
+            if (adminImage) {
+                img.src = adminImage;
+                img.style.display = "block";
+            } else {
+                img.removeAttribute("src");
+                img.style.display = "none";
+            }
+        });
+
+        initials.forEach(initial => {
+            if (initial) {
+                initial.style.display = adminImage ? "none" : "block";
+                initial.textContent = adminName.charAt(0).toUpperCase();
+            }
+        });
+    }
 
     function updateAdminDisplay(name, email) {
+        adminName = name;
+        adminEmail = email;
+
         $("adminName").textContent = name;
-        $("topbarAvatar").textContent = name.charAt(0).toUpperCase();
         $("settingsPreviewName").textContent = name;
-        $("settingsAvatar").textContent = name.charAt(0).toUpperCase();
         $("securityEmail").textContent = email || "Not available";
+
+        updateImageDisplay();
     }
 
     updateAdminDisplay(adminName, adminEmail);
@@ -88,6 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
     $("settingsContact").value = adminContact;
 
     // NAVIGATION
+
     const navLinks = document.querySelectorAll(".nav-link");
     const sections = document.querySelectorAll(".dashboard-section");
     const sidebar = $("sidebar");
@@ -133,6 +170,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // SETTINGS TABS
+
     const settingsTabs = document.querySelectorAll(".settings-tab");
     const settingsPanels = document.querySelectorAll(".settings-panel");
 
@@ -154,11 +192,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // ACTIVITY LOGS
+
     function addActivity(message) {
         const activities = readData(STORAGE.activities);
 
         activities.unshift({
-            message: message,
+            message,
             date: new Date().toISOString()
         });
 
@@ -172,7 +211,7 @@ document.addEventListener("DOMContentLoaded", function () {
         $("activityList").innerHTML = activities.length
             ? activities.map(activity => `
                 <div class="activity-item">
-                    ${escapeHTML(activity.message || "Activity recorded")}
+                    <p>${escapeHTML(activity.message || "Activity recorded")}</p>
                     <small>${formatDate(activity.date)}</small>
                 </div>
             `).join("")
@@ -180,14 +219,13 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // USERS
+
     function getAccounts() {
         return readData(STORAGE.accounts);
     }
 
     function renderUsers() {
-        const accounts = getAccounts();
-
-        const users = accounts.filter(account => {
+        const users = getAccounts().filter(account => {
             const role = String(account.role || "").toLowerCase();
             return role === "donor" || role === "patient";
         });
@@ -241,12 +279,26 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // BLOOD REQUESTS
+
     function getRequests() {
         return readData(STORAGE.requests);
     }
 
     function getRequestStatus(request) {
         return String(request.status || "Pending");
+    }
+
+    function getPriority(request) {
+        const value = request.priority || request.requestPriority || "Normal";
+        return String(value).toLowerCase() === "urgent" ? "Urgent" : "Normal";
+    }
+
+    function priorityHTML(priority) {
+        const className = priority.toLowerCase() === "urgent"
+            ? "urgent"
+            : "normal";
+
+        return `<span class="priority-badge ${className}">${escapeHTML(priority)}</span>`;
     }
 
     function statusHTML(status) {
@@ -257,8 +309,9 @@ document.addEventListener("DOMContentLoaded", function () {
         if (normalized === "approved") className = "approved";
         if (normalized === "rejected") className = "rejected";
         if (normalized === "completed") className = "completed";
+        if (normalized === "cancelled") className = "cancelled";
 
-        return `<span class="status ${className}">${escapeHTML(status)}</span>`;
+        return `<span class="status-badge ${className}">${escapeHTML(status)}</span>`;
     }
 
     function renderRequests() {
@@ -269,6 +322,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const rows = requests.map(request => {
             const id = request.requestId || request.id || "";
             const status = getRequestStatus(request);
+            const priority = getPriority(request);
 
             const submittedBy =
                 request.submittedBy ||
@@ -294,11 +348,12 @@ document.addEventListener("DOMContentLoaded", function () {
             return `
                 <tr>
                     <td>${escapeHTML(id || "—")}</td>
-                    <td>${escapeHTML(request.patientName || request.fullName || request.name || "—")}</td>
+                    <td>${escapeHTML(request.patientName || request.patientFullName || request.fullName || request.name || "—")}</td>
                     <td>${escapeHTML(request.bloodType || "—")}</td>
                     <td>${escapeHTML(request.units || request.unitsNeeded || "—")}</td>
                     <td>${escapeHTML(request.hospital || request.location || "—")}</td>
                     <td>${formatDate(request.dateNeeded)}</td>
+                    <td>${priorityHTML(priority)}</td>
                     <td>${escapeHTML(submittedBy)}</td>
                     <td>${statusHTML(status)}</td>
                     <td>${actions}</td>
@@ -308,7 +363,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         $("requestsTable").innerHTML = rows.length
             ? rows.join("")
-            : `<tr><td colspan="9" class="empty-row">No blood requests available.</td></tr>`;
+            : `<tr><td colspan="10" class="empty-row">No blood requests available.</td></tr>`;
 
         const recent = [...requests].reverse().slice(0, 5);
 
@@ -316,16 +371,18 @@ document.addEventListener("DOMContentLoaded", function () {
             ? recent.map(request => `
                 <tr>
                     <td>${escapeHTML(request.requestId || request.id || "—")}</td>
-                    <td>${escapeHTML(request.patientName || request.fullName || request.name || "—")}</td>
+                    <td>${escapeHTML(request.patientName || request.patientFullName || request.fullName || request.name || "—")}</td>
                     <td>${escapeHTML(request.bloodType || "—")}</td>
+                    <td>${priorityHTML(getPriority(request))}</td>
                     <td>${formatDate(request.dateNeeded)}</td>
                     <td>${statusHTML(getRequestStatus(request))}</td>
                 </tr>
             `).join("")
-            : `<tr><td colspan="5" class="empty-row">No requests available.</td></tr>`;
+            : `<tr><td colspan="6" class="empty-row">No requests available.</td></tr>`;
     }
 
     // CREATE REQUEST AS ADMIN
+
     $("adminRequestForm").addEventListener("submit", function (event) {
         event.preventDefault();
 
@@ -335,10 +392,11 @@ document.addEventListener("DOMContentLoaded", function () {
         const hospital = $("hospital").value.trim();
         const dateNeeded = $("dateNeeded").value;
         const contactNumber = $("contactNumber").value.trim();
+        const priority = $("requestPriority").value;
         const reason = $("requestReason").value.trim();
 
         if (!patientName || !bloodType || !units || units < 1 ||
-            !hospital || !dateNeeded || !contactNumber) {
+            !hospital || !dateNeeded || !contactNumber || !priority) {
             alert("Please complete all required fields.");
             return;
         }
@@ -350,9 +408,12 @@ document.addEventListener("DOMContentLoaded", function () {
             patientName,
             bloodType,
             units,
+            unitsNeeded: units,
             hospital,
             dateNeeded,
             contactNumber,
+            priority,
+            requestPriority: priority,
             reason,
             submittedBy: "Admin",
             submittedByRole: "admin",
@@ -372,6 +433,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // REQUEST STATUS ACTIONS
+
     $("requestsTable").addEventListener("click", function (event) {
         const button = event.target.closest("button[data-action]");
         if (!button) return;
@@ -394,11 +456,13 @@ document.addEventListener("DOMContentLoaded", function () {
         requests[index].updatedAt = new Date().toISOString();
 
         saveData(STORAGE.requests, requests);
+
         addActivity("Updated request " + requestId + " to " + newStatus + ".");
         renderRequests();
     });
 
     // SEARCH
+
     $("requestSearch").addEventListener("input", function () {
         const search = this.value.toLowerCase();
 
@@ -420,6 +484,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // DONATION RECORDS
+
     function renderDonations() {
         const donations = readData(STORAGE.donations);
 
@@ -435,7 +500,43 @@ document.addEventListener("DOMContentLoaded", function () {
             : `<tr><td colspan="4" class="empty-row">No donation records available.</td></tr>`;
     }
 
+    // PROFILE PICTURE
+
+    $("adminProfilePicture").addEventListener("change", function () {
+        const file = this.files[0];
+
+        if (!file) return;
+
+        const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+        if (!allowedTypes.includes(file.type)) {
+            alert("Please select a JPG, PNG, or WEBP image.");
+            this.value = "";
+            return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+            alert("Image must not exceed 2 MB.");
+            this.value = "";
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+            adminImage = event.target.result;
+            updateImageDisplay();
+        };
+
+        reader.onerror = function () {
+            alert("Unable to read the selected image.");
+        };
+
+        reader.readAsDataURL(file);
+    });
+
     // PROFILE SETTINGS
+
     $("profileSettingsForm").addEventListener("submit", function (event) {
         event.preventDefault();
 
@@ -452,10 +553,16 @@ document.addEventListener("DOMContentLoaded", function () {
             ...readData(STORAGE.profile, {}),
             name,
             email,
-            contact
+            contact,
+            image: adminImage
         };
 
-        saveData(STORAGE.profile, updatedProfile);
+        try {
+            saveData(STORAGE.profile, updatedProfile);
+        } catch (error) {
+            alert("Unable to save profile picture. Try using a smaller image.");
+            return;
+        }
 
         localStorage.setItem("adminName", name);
         localStorage.setItem("adminEmail", email);
@@ -463,10 +570,12 @@ document.addEventListener("DOMContentLoaded", function () {
         updateAdminDisplay(name, email);
         addActivity("Updated administrator profile.");
 
-        alert("Profile settings saved successfully.");
+        $("profileMessage").textContent = "Profile saved successfully.";
+        $("profileMessage").style.color = "#16834a";
     });
 
     // PASSWORD FORM
+
     $("passwordSettingsForm").addEventListener("submit", function (event) {
         event.preventDefault();
 
@@ -490,13 +599,14 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         alert(
-            "The password fields are valid, but your actual login password has not been changed. Connect a secure backend authentication system to enable password changes."
+            "The password fields are valid, but your actual login password has not been changed. A secure backend is required."
         );
 
         this.reset();
     });
 
     // NOTIFICATION SETTINGS
+
     const defaultNotifications = {
         requests: true,
         donors: true,
@@ -531,6 +641,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // SYSTEM PREFERENCES
+
     const preferences = readData(STORAGE.preferences, {
         dateFormat: "MM/DD/YYYY",
         dashboardView: "overview"
@@ -557,6 +668,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // LOGOUT
+
     $("logoutButton").addEventListener("click", () => {
         $("logoutModal").classList.add("show");
     });
@@ -580,6 +692,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // INITIAL LOAD
+
     renderUsers();
     renderDonors();
     renderPatients();
@@ -587,7 +700,6 @@ document.addEventListener("DOMContentLoaded", function () {
     renderDonations();
     renderActivities();
 
-    // OPEN SAVED DEFAULT DASHBOARD PAGE
     const savedPreferences = readData(STORAGE.preferences, {});
     const defaultPage = savedPreferences.dashboardView || "overview";
 
