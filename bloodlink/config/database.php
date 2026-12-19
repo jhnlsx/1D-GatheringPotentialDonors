@@ -5,7 +5,7 @@ declare(strict_types=1);
 $host = 'sql310.infinityfree.com';
 $db = 'if0_43701870_bloodlink';
 $user = 'if0_43701870';
-$pass = 'YOUR_INFINITYFREE_MYSQL_PASSWORD';
+$pass = 'Y92IH5aOgGUq';
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host={$host};dbname={$db};charset={$charset}";
